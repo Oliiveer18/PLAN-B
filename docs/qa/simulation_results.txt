@@ -1,0 +1,9 @@
+joyeria sigilo: éxito 8/8  botín medio $9033  alarma 4/8  t=80s  bust 0 violencia 0 caídos 0
+joyeria rapido: éxito 8/8  botín medio $10545  alarma 8/8  t=35s  bust 0 violencia 0 caídos 0
+joyeria agresivo: éxito 8/8  botín medio $9893  alarma 8/8  t=50s  bust 0 violencia 1 caídos 0
+casino sigilo: éxito 8/8  botín medio $31455  alarma 8/8  t=108s  bust 0 violencia 8 caídos 2
+casino rapido: éxito 8/8  botín medio $29426  alarma 8/8  t=97s  bust 0 violencia 8 caídos 3
+casino agresivo: éxito 8/8  botín medio $29016  alarma 8/8  t=90s  bust 0 violencia 8 caídos 1
+banco sigilo: éxito 8/8  botín medio $22720  alarma 8/8  t=91s  bust 0 violencia 8 caídos 0
+banco rapido: éxito 6/8  botín medio $21726  alarma 8/8  t=86s  bust 0 violencia 8 caídos 0
+banco agresivo: éxito 7/8  botín medio $22116  alarma 8/8  t=97s  bust 0 violencia 8 caídos 0

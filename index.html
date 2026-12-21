@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PLAN B">
+<meta name="theme-color" content="#0a0816">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>PLAN B · Atracos pixel</title>
+<meta name="claude:search" content="Plan B es un juego de atracos en pixel art nocturno. Eliges un objetivo (joyería, casino o banco), un estilo y una banda de ladrones con personalidad propia; ellos ejecutan el golpe solos y tú solo lanzas señuelos o activas el Plan B. Luces dinámicas, lluvia, guardias con conos de visión, policía y persecución final. Parecido a un heist táctico con IA autónoma.">
+<link rel="preload" href="fonts/pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- TÍTULO -->
+  <section id="title" class="screen active">
+    <canvas id="attract"></canvas>
+    <div class="title-shade"></div>
+    <div class="title-box">
+      <div class="logo"><span>PLAN</span> <b>B</b></div>
+      <div class="tag">Tu banda lo hace solo. Tú improvisas.</div>
+      <div class="title-btns">
+        <button class="btn big pink" id="btnContinue">CONTINUAR</button>
+        <button class="btn big" id="btnNew">NUEVA PARTIDA</button>
+      </div>
+      <div class="title-foot">Toca para activar el sonido · Mejor en horizontal</div>
+    </div>
+  </section>
+
+  <!-- GUARIDA -->
+  <section id="hub" class="screen">
+    <header class="hubbar">
+      <div class="brand">PLAN <b>B</b></div>
+      <div class="stat"><small>DÍA</small><span id="stDay">1/7</span></div>
+      <div class="stat money"><small>DINERO</small><span id="stMoney">$0</span></div>
+      <div class="stat heat"><small>NOTORIEDAD</small><span id="stHeat"></span></div>
+      <div class="stat"><small>LEGADO</small><span id="stLegacy">0</span></div>
+      <button class="mute" id="btnMute" aria-label="Sonido">♪</button>
+    </header>
+    <main class="hubmain" id="hubMain"></main>
+    <footer class="hubfoot" id="hubFoot"></footer>
+  </section>
+
+  <!-- GOLPE -->
+  <section id="game" class="screen">
+    <div class="gtop">
+      <div class="gcell"><small>BOTÍN</small><b id="hLoot">$0</b></div>
+      <div class="gcell grow" id="hStatusBox"><small>ESTADO</small><b id="hStatus">—</b></div>
+      <div class="gcell"><small>TIEMPO</small><b id="hTime">0:00</b></div>
+      <button class="mute" id="btnMute2" aria-label="Sonido">♪</button>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="screen"></canvas>
+      <div class="armedhint" id="armedHint">TOCA EL MAPA PARA LANZAR EL SEÑUELO</div>
+      <div class="toast" id="toast"></div>
+    </div>
+    <div class="crewrow" id="crewRow"></div>
+    <div class="ctrls">
+      <div class="main">
+        <button class="btn" id="btnDecoy">SEÑUELO <span id="decoyN">×2</span></button>
+        <button class="btn red" id="btnPlanB">PLAN B</button>
+      </div>
+      <div class="speed"><button class="btn sm" data-sp="0">II</button><button class="btn sm on" data-sp="1">×1</button><button class="btn sm" data-sp="2">×2</button><button class="btn sm" data-sp="3">×3</button></div>
+      <button class="btn sm view" id="btnView">VISTA: SEGUIR</button>
+    </div>
+    <div class="ordhint">Toca un ladrón y luego un objeto, un empleado, un guardia, el coche o el suelo</div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section id="result" class="screen"><div class="panelwrap" id="resultBox"></div></section>
+</div>
+<script src="js/data.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/visual_config.js"></script>
+<script src="js/kay_atlas.js"></script>
+<script src="js/vitrina_hd_atlas.js"></script>
+<script src="js/props_atlas.js"></script>
+<script src="js/display_variants_atlas.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/art.js"></script>
+<script src="js/deco.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js")}catch(e){}})}</script>
+</body>
+</html>

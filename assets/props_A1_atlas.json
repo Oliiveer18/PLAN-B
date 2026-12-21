@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "art_scale": 2,
+  "size": [
+    282,
+    102
+  ],
+  "sprites": {
+    "palm": {
+      "rect": [
+        2,
+        2,
+        60,
+        98
+      ],
+      "pivot": [
+        30,
+        98
+      ],
+      "source_bbox": [
+        133,
+        39,
+        405,
+        483
+      ],
+      "group": "palm"
+    },
+    "counter_intact": {
+      "rect": [
+        64,
+        2,
+        60,
+        62
+      ],
+      "pivot": [
+        30,
+        62
+      ],
+      "source_bbox": [
+        83,
+        115,
+        411,
+        455
+      ],
+      "group": "counter"
+    },
+    "counter_robbed": {
+      "rect": [
+        126,
+        2,
+        60,
+        62
+      ],
+      "pivot": [
+        30,
+        62
+      ],
+      "source_bbox": [
+        53,
+        115,
+        381,
+        456
+      ],
+      "group": "counter"
+    },
+    "sconce": {
+      "rect": [
+        188,
+        2,
+        14,
+        30
+      ],
+      "pivot": [
+        7,
+        30
+      ],
+      "source_bbox": [
+        222,
+        122,
+        334,
+        368
+      ],
+      "group": "sconce"
+    },
+    "diamond_pedestal": {
+      "rect": [
+        204,
+        2,
+        38,
+        84
+      ],
+      "pivot": [
+        19,
+        84
+      ],
+      "source_bbox": [
+        154,
+        28,
+        353,
+        471
+      ],
+      "group": "diamond_pedestal"
+    },
+    "wall_camera": {
+      "rect": [
+        244,
+        2,
+        36,
+        31
+      ],
+      "pivot": [
+        18,
+        31
+      ],
+      "source_bbox": [
+        111,
+        144,
+        350,
+        353
+      ],
+      "group": "wall_camera"
+    }
+  },
+  "image": "props_A1_atlas.png"
+}

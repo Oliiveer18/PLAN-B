@@ -1,0 +1,651 @@
+PROMPT MAESTRO — RECONSTRUCCIÓN ARTÍSTICA INTEGRAL DEL VIDEOJUEGO
+1. Misión principal
+Asume la responsabilidad completa de la producción artística y técnica de este videojuego.
+
+Actúa con las competencias de un director artístico especializado en pixel art, un artista de escenarios, un diseñador de personajes, un animador 2D, un especialista en iluminación y un ingeniero gráfico.
+
+Te adjunto una imagen que representa exactamente el nivel visual que quiero alcanzar.
+
+Esta imagen se convierte en la referencia artística principal de todo el videojuego y en el objetivo visual de producción.
+
+Mi intención es que el juego ejecutándose en tiempo real se vea lo más parecido posible a esta referencia, incluyendo su riqueza visual, nivel de detalle, materiales, iluminación, personajes, profundidad y personalidad.
+
+Quiero que te encargues autónomamente de todo el proceso, incluyendo la creación de los recursos gráficos necesarios.
+
+No quiero tener que dibujar, recortar, preparar o animar recursos manualmente.
+
+Conserva las mecánicas, sistemas de inteligencia artificial, controles, funcionalidades y lógica jugable que ya funcionan.
+
+Tienes libertad para reconstruir completamente la capa visual cuando sea necesario.
+2. Analiza la referencia como director artístico
+Antes de modificar el apartado gráfico, estudia detenidamente la imagen adjunta.
+
+Descompón visualmente la referencia en sus diferentes elementos:
+- Arquitectura.
+- Perspectiva.
+- Escala de personajes.
+- Densidad de píxeles.
+- Proporciones.
+- Materiales.
+- Paleta de colores.
+- Iluminación directa e indirecta.
+- Sombras.
+- Reflejos.
+- Profundidad.
+- Contraste.
+- Mobiliario.
+- Decoración.
+- Retratos.
+- Interfaz.
+- Efectos ambientales.
+- Jerarquía visual.
+Si tienes acceso al archivo original, utiliza herramientas de análisis de imágenes para estudiar dimensiones, colores, proporciones, regiones y distribución visual.
+
+Extrae recortes de referencia de los elementos importantes para consultarlos individualmente durante la producción.
+
+Identifica por qué la imagen parece un videojuego comercial de alta calidad y cuáles son las diferencias concretas respecto al juego actual.
+
+Genera un documento ART_DIRECTION.md que permita conservar estas decisiones durante todo el desarrollo.
+3. Regla fundamental de producción artística
+La calidad visual tiene prioridad sobre la rapidez de implementación.
+
+Queda descartado utilizar como acabado definitivo:
+- Personajes construidos mediante rectángulos básicos.
+- Mobiliario compuesto únicamente por cajas de colores.
+- Texturas de ruido aleatorio sin dirección artística.
+- Recursos provisionales presentados como definitivos.
+- Variantes de personajes creadas exclusivamente cambiando colores.
+- Escenarios planos decorados únicamente con efectos de iluminación.
+- Pixelado artificial aplicado indiscriminadamente.
+- Recursos incompatibles entre sí.
+- La captura de referencia completa utilizada como fondo para simular que el juego ha sido reconstruido.
+Cada elemento debe disponer de un diseño visual propio y estar integrado realmente en el videojuego.
+
+El escenario debe seguir siendo interactivo, modificable y funcional.
+4. Construye un sistema profesional de producción gráfica
+Antes de decidir cómo crear los recursos, inspecciona las herramientas disponibles en tu entorno.
+
+Puedes utilizar, según disponibilidad:
+- Python.
+- Pillow.
+- NumPy.
+- Canvas.
+- Aseprite CLI.
+- Editores de imágenes.
+- Herramientas de procesamiento gráfico.
+- Generación de imágenes integrada, si está disponible.
+- Scripts especializados de creación de sprites.
+- Matrices de píxeles diseñadas individualmente.
+- Máscaras de materiales.
+- Herramientas propias de producción artística.
+Selecciona el método que permita obtener el mejor resultado visual real.
+
+Si dispones de herramientas de generación de imágenes, aprovéchalas para producir recursos individuales y coherentes con la referencia, realizando posteriormente el trabajo necesario de limpieza, separación, adaptación y preparación.
+
+Si no dispones de esas herramientas, desarrolla un sistema de creación gráfica mediante código suficientemente avanzado, con intervención artística específica en cada recurso.
+
+No dependas de servicios externos de pago, suscripciones adicionales ni APIs durante la ejecución del juego.
+Separación entre producción y ejecución
+Los recursos complejos deben poder generarse durante el desarrollo y exportarse como archivos gráficos optimizados.
+
+El motor del juego debe encargarse principalmente de:
+- Cargar recursos.
+- Representarlos.
+- Animarlos.
+- Gestionar profundidad.
+- Aplicar iluminación.
+- Controlar interacciones.
+- Ejecutar efectos dinámicos.
+Evita reconstruir recursos gráficos complejos mediante miles de operaciones de dibujo en cada fotograma.
+5. Estándar de resolución y densidad gráfica
+Quiero un pixel art moderno de alta densidad y acabado artesanal, similar al de la referencia.
+
+Estudia inicialmente estas resoluciones de producción:
+Recurso	Resolución orientativa
+Personajes	96×128 o 128×160
+Retratos	128×128 o 192×192
+Baldosas	48×48 o 64×64
+Objetos pequeños	24×24 a 64×64
+Mobiliario	64×64 a 256×192
+Elementos arquitectónicos	Modular y proporcional
+Vehículos	192×128 a 384×256
+Estas medidas son orientativas. Determina la resolución definitiva mediante pruebas visuales a escala real.
+
+Establece una densidad común de píxeles para todos los elementos del mundo.
+- Escalado nearest-neighbor.
+- Posicionamiento estable de sprites.
+- Contornos definidos.
+- Agrupaciones de píxeles intencionadas.
+- Curvas y diagonales cuidadosamente construidas.
+- Ausencia de vibraciones visuales.
+- Control del aliasing.
+- Conservación de detalles importantes durante el movimiento.
+No reduzcas automáticamente la resolución por tratarse de pixel art.
+
+La referencia demuestra el nivel de riqueza visual que buscamos.
+6. Construcción artística de los recursos
+Cada recurso importante debe producirse mediante varias etapas.
+A. Silueta
+Construye una forma reconocible, proporcionada y atractiva.
+B. Volumen
+Diferencia caras superiores, frontales, laterales, bordes y profundidad según la perspectiva del juego.
+C. Materiales
+Define el comportamiento visual de cada superficie.
+D. Sombras
+Añade sombras propias, interiores, de contacto y oclusión.
+E. Iluminación
+Incorpora luces principales, secundarios, reflejos y pequeños acentos luminosos.
+F. Detalles
+Añade costuras, biseles, tornillos, pliegues, juntas, desgaste y elementos decorativos cuando corresponda.
+G. Revisión artística
+Comprueba el recurso aislado y posteriormente integrado en el escenario a su tamaño real.
+
+Evita considerar terminado un recurso simplemente porque resulta reconocible.
+
+Debe ser visualmente atractivo.
+7. Sistema de materiales
+El juego debe transmitir diferencias claras entre materiales incluso sin efectos dinámicos.
+Mármol
+- Variaciones tonales controladas.
+- Vetas irregulares diseñadas.
+- Juntas discretas.
+- Brillos localizados.
+- Reflejos parciales.
+- Bordes pulidos.
+Madera
+- Dirección coherente de las vetas.
+- Variaciones naturales.
+- Molduras.
+- Tablas y ensamblajes.
+- Zonas de desgaste.
+Oro y latón
+- Sombras marrones profundas.
+- Tonos intermedios cálidos.
+- Bordes dorados.
+- Reflejos intensos y selectivos.
+- Biseles visibles.
+Cristal
+- Bordes definidos.
+- Transparencia controlada.
+- Reflejos diagonales.
+- Destellos.
+- Diferentes estados de rotura.
+- Fragmentos independientes.
+Metal
+- Contraste entre caras.
+- Reflejos fríos.
+- Bordes iluminados.
+- Tornillería.
+- Pequeñas imperfecciones.
+Tejidos
+- Pliegues coherentes.
+- Costuras.
+- Diferentes grosores.
+- Zonas de tensión.
+- Sombras según el volumen corporal.
+Vegetación
+- Hojas agrupadas.
+- Variaciones de verde.
+- Diferencias de profundidad.
+- Siluetas orgánicas.
+Desarrolla paletas independientes y reutilizables para estos materiales.
+8. Reconstrucción completa de la joyería
+La primera escena que debes llevar al máximo nivel posible es la joyería actual.
+
+Utiliza la referencia adjunta como objetivo directo.
+
+Mantén la distribución jugable existente siempre que sea compatible con la mejora gráfica.
+Suelo
+Reconstruye el suelo con:
+- Mármol de tonalidad crema y beige.
+- Variaciones entre baldosas.
+- Vetas discretas.
+- Juntas delicadas.
+- Bordes decorativos dorados.
+- Reflejos de las vitrinas.
+- Reflejos parciales de las luces.
+- Sombras de contacto.
+- Variaciones de iluminación por zonas.
+Evita que todas las baldosas parezcan copias idénticas.
+Paredes
+Crea una arquitectura interior de establecimiento de lujo.
+- Paneles azul petróleo y azul noche.
+- Molduras doradas.
+- Zócalos.
+- Marcos.
+- Relieves.
+- Columnas.
+- Apliques de iluminación.
+- Decoración comercial.
+- Logotipos originales.
+- Elementos arquitectónicos con profundidad.
+Vitrinas
+Las vitrinas son uno de los elementos principales de esta escena. Dedícales una producción artística especialmente detallada.
+
+Cada vitrina debe incorporar:
+- Estructura de madera oscura.
+- Bordes metálicos dorados.
+- Cristal.
+- Reflejos.
+- Iluminación interior.
+- Terciopelo granate.
+- Cajones.
+- Tiradores.
+- Soportes.
+- Joyas individualmente reconocibles.
+- Sombras interiores.
+- Profundidad.
+- Reflejos sobre el suelo.
+Crea diferentes modelos de exposición para:
+- Collares.
+- Relojes.
+- Anillos.
+- Pulseras.
+- Diamantes.
+- Pendientes.
+Cada vitrina interactiva debe disponer de estados visuales coherentes:
+1. Intacta.
+2. Agrietada.
+3. Destrozada.
+4. Parcialmente saqueada.
+5. Vacía.
+Utiliza capas independientes para permitir diferentes combinaciones y estados sin duplicar innecesariamente todos los recursos.
+Mobiliario y decoración
+Diseña individualmente:
+- Mostradores.
+- Ordenadores.
+- Terminales de pago.
+- Teclados.
+- Cajas registradoras.
+- Plantas.
+- Maceteros dorados.
+- Puertas.
+- Cerraduras.
+- Paneles de seguridad.
+- Cámaras.
+- Sensores.
+- Rejillas.
+- Papeleras.
+- Carteles.
+- Escaparates.
+La decoración debe enriquecer el entorno sin obstaculizar las interacciones o la navegación.
+Exterior
+Reproduce la riqueza visual del exterior de la referencia.
+- Asfalto oscuro.
+- Pavimento urbano.
+- Acera.
+- Bordillos.
+- Bolardos.
+- Escaparates iluminados.
+- Neón rosa de JOYAS.
+- Reflejos sobre el pavimento húmedo.
+- Desagües.
+- Pequeñas grietas.
+- Sombras arquitectónicas.
+- Contraste entre exterior nocturno e interior cálido.
+9. Reconstrucción de todos los personajes
+Todos los personajes deben alcanzar una calidad visual equivalente a los personajes de la imagen adjunta.
+
+Actualmente existen diferencias importantes entre la calidad de KAY y el resto de personajes. Elimina estas diferencias.
+KAY
+- Trenzas cortas.
+- Bandana roja.
+- Sudadera negra.
+- Chaleco táctico.
+- Pantalones cargo.
+- Zapatillas blancas.
+- Equipamiento oscuro.
+- Personalidad dominante.
+VEGA
+- Identidad tecnológica.
+- Azul y cian.
+- Gorra.
+- Gafas.
+- Mochila tecnológica.
+- Equipamiento electrónico.
+- Silueta ligeramente delgada.
+BRISA
+- Cabello rosa.
+- Chaqueta urbana.
+- Accesorios metálicos.
+- Pantalones oscuros.
+- Actitud enérgica.
+- Silueta dinámica.
+TANO
+- Complexión robusta.
+- Sudadera verde.
+- Capucha.
+- Barba.
+- Equipamiento pesado.
+- Postura intimidante.
+Cada personaje debe tener anatomía estilizada, rostro, manos, calzado, volumen corporal y vestimenta claramente definidos.
+
+Aplica el mismo estándar de producción a:
+- Civiles.
+- Empleados.
+- Vigilantes.
+- Policías.
+- Enemigos.
+- Integrantes secundarios.
+No debe quedar ningún personaje provisional en la escena final.
+10. Animación de calidad profesional
+Desarrolla animaciones reales mediante fotogramas diseñados específicamente para cada acción.
+
+Evita depender únicamente de desplazamientos verticales, rotaciones de sprites enteros o deformaciones artificiales.
+
+Utiliza como referencia inicial:
+Animación	Fotogramas orientativos
+Reposo	6–10
+Caminar	8–12
+Correr	8–12
+Apuntar	4–6
+Disparar	4–6
+Recargar	10–16
+Interactuar	8–16
+Romper vitrina	10–16
+Recoger objetos	8–12
+Recibir daño	4–6
+Caer	8–12
+Adapta las cantidades a las necesidades reales de cada acción.
+
+Cuida especialmente:
+- Anticipación.
+- Distribución del peso.
+- Contacto de los pies.
+- Movimiento de brazos.
+- Inercia de la ropa.
+- Movimiento del cabello.
+- Retroceso.
+- Expresiones.
+- Transiciones entre estados.
+- Posición de las manos respecto a los objetos.
+Implementa primero las acciones necesarias para las mecánicas existentes.
+11. Iluminación cinematográfica 2D
+Reproduce el tratamiento de iluminación de la referencia mediante un sistema híbrido.
+Iluminación artística precalculada
+- Volumen de los recursos.
+- Sombras propias.
+- Oclusión.
+- Reflejos permanentes.
+- Iluminación arquitectónica.
+- Diferenciación entre materiales.
+Iluminación dinámica
+- Luces de alarma.
+- Destellos.
+- Neones.
+- Iluminación de vitrinas.
+- Luces policiales.
+- Cambios ambientales.
+- Reflejos dinámicos localizados.
+Dirección cromática
+- Interior cálido y dorado.
+- Sombras azuladas.
+- Exterior nocturno.
+- Negros ligeramente violáceos.
+- Acentos rosas y rojos.
+- Iluminación localizada de alto contraste.
+Elimina el exceso de iluminación violeta uniforme que actualmente aplana la escena.
+
+Cada fuente de luz debe tener una justificación dentro del escenario.
+
+Mantén la legibilidad de personajes, objetivos y zonas interactivas.
+
+El cono de visión de las cámaras debe conservar su función jugable mediante una representación discreta que permita apreciar los materiales que hay debajo.
+12. Profundidad y composición
+Implementa un sistema coherente de capas visuales.
+1. Suelo base.
+2. Variaciones y detalles del suelo.
+3. Reflejos.
+4. Sombras.
+5. Arquitectura.
+6. Objetos.
+7. Personajes.
+8. Elementos que pueden ocultarlos.
+9. Iluminación dinámica.
+10. Partículas.
+11. Indicadores.
+12. Interfaz.
+Utiliza ordenación por profundidad según los puntos de contacto con el suelo cuando corresponda.
+
+Los personajes deben poder pasar correctamente por delante y detrás del mobiliario.
+
+Mantén independientes las colisiones y las dimensiones visuales de los recursos.
+13. Efectos visuales y sensación de impacto
+Mejora las acciones mediante efectos de pixel art diseñados específicamente.
+- Fragmentos de cristal.
+- Destellos de joyas.
+- Pequeñas partículas.
+- Polvo.
+- Humo.
+- Chispas.
+- Impactos.
+- Casquillos.
+- Reflejos de alarma.
+- Dinero recogido.
+- Objetos desapareciendo de las vitrinas.
+- Reacciones de civiles.
+- Cambios ambientales provocados por las acciones.
+Los efectos deben tener dirección, duración, intensidad y comportamiento coherentes.
+
+Evita que oculten la acción principal.
+14. Interfaz y retratos
+Reproduce la calidad de los retratos presentes en la referencia.
+
+Cada integrante debe disponer de un retrato personalizado de alta calidad, coherente con su sprite jugable.
+
+Conserva las funcionalidades actuales de la interfaz y mejora:
+- Marcos.
+- Iconografía.
+- Tipografía.
+- Espaciado.
+- Contraste.
+- Barras de estado.
+- Indicadores de selección.
+- Estados de emergencia.
+- Botones.
+- Jerarquía de información.
+Corrige los textos cortados, superpuestos o difíciles de leer.
+
+Evita que los mensajes flotantes oculten a los personajes, problema visible actualmente en la escena.
+
+La interfaz debe complementar la dirección artística del mundo.
+15. Rendimiento y arquitectura
+El equipo objetivo es un MacBook Pro Intel de 2019 con 8 GB de RAM.
+
+El objetivo es alcanzar 60 FPS estables.
+
+Utiliza cuando resulte apropiado:
+- Atlas de texturas.
+- Sprite sheets.
+- Renderizado por lotes.
+- Caché de capas estáticas.
+- Mapas de iluminación.
+- Reutilización de recursos.
+- Culling.
+- Object pooling.
+- Generación gráfica fuera del bucle de ejecución.
+- Gestión eficiente de memoria.
+- Precarga de recursos.
+- Separación entre lógica y renderizado.
+Mide el rendimiento durante el desarrollo.
+
+No afirmes que se alcanzan 60 FPS en mi ordenador si no se ha probado en él.
+
+Optimiza primero la arquitectura y el coste de renderizado antes de sacrificar calidad visual.
+16. Método de validación visual obligatoria
+Esta sección es especialmente importante.
+
+Durante el desarrollo debes ejecutar el videojuego y capturar imágenes reales de lo que has implementado, siempre que el entorno lo permita.
+
+No evalúes la calidad gráfica únicamente leyendo el código.
+
+Compara visualmente:
+- La referencia original.
+- La captura del juego antes de los cambios.
+- La captura del juego después de los cambios.
+Realiza comparativas generales y ampliaciones individuales de:
+- KAY.
+- VEGA.
+- BRISA.
+- TANO.
+- Civiles.
+- Vitrinas.
+- Suelo.
+- Paredes.
+- Iluminación.
+- Escaparates.
+- Retratos.
+Comprueba también los elementos en movimiento.
+
+Utiliza análisis de imágenes para detectar inconsistencias de escala, densidad gráfica, contraste y distribución de colores cuando resulte útil.
+
+Las métricas automáticas son complementarias a la revisión visual.
+Preguntas de control
+- ¿El suelo realmente parece mármol?
+- ¿Las vitrinas parecen mobiliario de una joyería de lujo?
+- ¿Las joyas se reconocen?
+- ¿Todos los personajes pertenecen al mismo universo?
+- ¿Los personajes tienen suficiente riqueza visual?
+- ¿Existe profundidad real?
+- ¿Las luces aportan volumen?
+- ¿Los objetos parecen apoyados sobre el suelo?
+- ¿La escena resulta atractiva incluso sin interfaz?
+- ¿El resultado conserva su calidad durante el movimiento?
+- ¿Qué diferencias visuales importantes siguen existiendo respecto a la referencia?
+Si después de una implementación el resultado sigue siendo claramente inferior, identifica los motivos y vuelve a trabajar específicamente sobre ellos.
+
+No soluciones una carencia de dibujo añadiendo más partículas o iluminación.
+17. Orden profesional de ejecución
+Trabaja siguiendo estas fases y continúa autónomamente mientras dispongas de herramientas y contexto.
+Fase 0 — Protección del proyecto
+- Inspeccionar el proyecto existente.
+- Identificar el motor y la arquitectura.
+- Crear un punto de recuperación.
+- Capturar el estado visual actual.
+- Verificar las mecánicas existentes.
+Fase 1 — Dirección artística y herramientas
+- Analizar la referencia.
+- Extraer las paletas.
+- Definir escalas.
+- Establecer la densidad de píxeles.
+- Preparar las herramientas de producción.
+Fase 2 — Prueba de calidad artística
+Antes de producir cientos de recursos, crea una pequeña composición dentro del motor que incluya:
+- Una sección de suelo de mármol.
+- Una pared decorada.
+- Una vitrina de lujo completamente terminada.
+- Una planta.
+- Una fuente de iluminación.
+- KAY.
+Esta composición debe representar la máxima calidad gráfica que eres capaz de producir.
+
+Ejecútala, captura el resultado, compárala con la referencia y realiza las mejoras necesarias.
+
+Utiliza esta prueba para determinar qué método de creación gráfica funciona mejor.
+Fase 3 — Reconstrucción ambiental
+- Suelo completo.
+- Arquitectura.
+- Paredes.
+- Escaparates.
+- Exterior.
+- Iluminación base.
+Fase 4 — Recursos interactivos
+- Vitrinas.
+- Joyas.
+- Mostradores.
+- Terminales.
+- Puertas.
+- Seguridad.
+- Estados de destrucción.
+Fase 5 — Personajes
+- Banda completa.
+- Civiles.
+- Vigilantes.
+- Policías.
+- Retratos.
+- Animaciones necesarias.
+Fase 6 — Integración audiovisual
+- Iluminación dinámica.
+- Sombras.
+- Reflejos.
+- Partículas.
+- Efectos de interacción.
+- Interfaz.
+Fase 7 — Pulido final
+- Comparativa visual.
+- Revisión de inconsistencias.
+- Corrección de errores.
+- Optimización.
+- Pruebas de jugabilidad.
+- Preparación de una versión ejecutable.
+18. Continuidad del desarrollo
+Mantén actualizados estos documentos dentro del proyecto:
+Archivo	Función
+ART_DIRECTION.md	Dirección artística oficial
+VISUAL_TARGET.md	Objetivos y referencias visuales
+ASSET_PIPELINE.md	Método de producción gráfica
+PALETTE.md	Paletas y materiales
+ASSET_REGISTRY.md	Inventario de recursos
+VISUAL_QA.md	Comparaciones y problemas pendientes
+ROADMAP.md	Fases de desarrollo
+ESTADO.md	Estado exacto y siguiente trabajo
+Guarda las referencias visuales, los recursos originales, los archivos de producción y las capturas de validación.
+
+El proyecto debe poder continuar en futuras sesiones sin tener que reconstruir las decisiones artísticas ni repetir auditorías innecesarias.
+19. Autonomía y responsabilidad
+Tienes autorización para:
+- Crear herramientas propias.
+- Producir todos los recursos gráficos.
+- Reconstruir los sistemas visuales necesarios.
+- Mejorar la arquitectura de renderizado.
+- Experimentar con diferentes métodos artísticos.
+- Comparar resultados.
+- Descartar implementaciones visualmente deficientes.
+- Rehacer recursos que no cumplan el estándar.
+No necesitas pedirme confirmación para cada decisión técnica rutinaria.
+
+No quiero que me delegues la creación de sprites, animaciones, escenarios o texturas.
+
+Si encuentras una limitación, investiga alternativas disponibles dentro del entorno antes de detenerte.
+
+Si una herramienta resulta imprescindible y no está disponible, explica exactamente qué capacidad falta y qué partes has podido completar.
+20. Entrega y honestidad
+Al terminar, proporciona:
+- El videojuego actualizado y preparado para probar.
+- Capturas reales del videojuego ejecutándose.
+- Comparativa visual antes y después.
+- Comparativa con la referencia original.
+- Recursos gráficos creados.
+- Resumen de cambios.
+- Resultados de pruebas.
+- Limitaciones visuales pendientes.
+- Estado de rendimiento medido.
+- Siguiente fase recomendada.
+No inventes resultados, pruebas realizadas ni niveles de fidelidad.
+
+No confundas una imagen conceptual generada con una captura del videojuego funcionando.
+
+No declares alcanzada la calidad de la referencia si persisten diferencias evidentes.
+INSTRUCCIÓN FINAL Y PRIORITARIA
+Quiero que el videojuego se vea como la imagen que te he adjuntado.
+
+La imagen representa el producto visual que quiero conseguir cuando esté jugando.
+
+Dedica el tiempo y los recursos disponibles a acercarte al máximo a ese resultado.
+
+Cada personaje, cada vitrina, cada baldosa, cada objeto y cada elemento arquitectónico debe contribuir a esa calidad.
+
+No reduzcas la ambición artística para facilitar la implementación.
+
+Si el sistema gráfico actual limita el resultado, mejóralo. Si los recursos existentes son insuficientes, reconstrúyelos. Si el primer método de producción no funciona, prueba otro.
+
+Quiero que empieces ahora con el trabajo real de implementación y continúes hasta donde permitan tus capacidades, dejando el proyecto organizado y funcional.
+
+El criterio de éxito será lo que vea en pantalla cuando abra el videojuego.
+Venyi, hay algo especialmente importante en este prompt. La fase 2 es la que determinará si Sonnet puede alcanzar realmente esa calidad.
+
+Si consigue crear una vitrina, una pared, un suelo y un personaje con la calidad de la referencia, tendremos una base artística que podremos extender al resto del juego.
+
+Si no lo consigue, sabremos qué debemos cambiar antes de invertir tiempo en reconstruirlo entero.
+
+Yo le enviaría exactamente este prompt junto a la imagen de la joyería. No añadiría más instrucciones por ahora.

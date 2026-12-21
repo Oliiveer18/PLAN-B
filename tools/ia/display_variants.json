@@ -1,0 +1,158 @@
+{
+  "grid": [
+    4,
+    2
+  ],
+  "chroma": "green",
+  "tolerance": 48,
+  "alpha_threshold": 128,
+  "padding": 2,
+  "art_scale": 2,
+  "despill": true,
+  "assets": [
+    {
+      "id": "horizontal_intact",
+      "cell": [
+        0,
+        0
+      ],
+      "target": [
+        108,
+        69
+      ],
+      "group": "horizontal",
+      "body_box": [
+        26,
+        107,
+        417,
+        364
+      ]
+    },
+    {
+      "id": "horizontal_cracked",
+      "cell": [
+        1,
+        0
+      ],
+      "target": [
+        108,
+        69
+      ],
+      "group": "horizontal",
+      "body_box": [
+        27,
+        107,
+        418,
+        364
+      ]
+    },
+    {
+      "id": "horizontal_broken",
+      "cell": [
+        2,
+        0
+      ],
+      "target": [
+        108,
+        69
+      ],
+      "group": "horizontal",
+      "body_box": [
+        26,
+        107,
+        417,
+        364
+      ]
+    },
+    {
+      "id": "horizontal_empty",
+      "cell": [
+        3,
+        0
+      ],
+      "target": [
+        108,
+        69
+      ],
+      "group": "horizontal",
+      "body_box": [
+        27,
+        108,
+        418,
+        364
+      ]
+    },
+    {
+      "id": "pedestal_intact",
+      "cell": [
+        0,
+        1
+      ],
+      "target": [
+        48,
+        84
+      ],
+      "group": "pedestal",
+      "body_box": [
+        139,
+        31,
+        306,
+        400
+      ]
+    },
+    {
+      "id": "pedestal_cracked",
+      "cell": [
+        1,
+        1
+      ],
+      "target": [
+        48,
+        84
+      ],
+      "group": "pedestal",
+      "body_box": [
+        139,
+        31,
+        307,
+        400
+      ]
+    },
+    {
+      "id": "pedestal_broken",
+      "cell": [
+        2,
+        1
+      ],
+      "target": [
+        48,
+        84
+      ],
+      "group": "pedestal",
+      "body_box": [
+        139,
+        31,
+        306,
+        400
+      ]
+    },
+    {
+      "id": "pedestal_empty",
+      "cell": [
+        3,
+        1
+      ],
+      "target": [
+        48,
+        84
+      ],
+      "group": "pedestal",
+      "body_box": [
+        139,
+        31,
+        307,
+        400
+      ]
+    }
+  ]
+}

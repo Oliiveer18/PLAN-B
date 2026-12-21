@@ -1,0 +1,30 @@
+# Pipeline de sprites HD
+Fuente original: assets/ref/ia/ (PNG, nunca sobrescribir). Referencia global: assets/ref/joyeria_referencia.png. Referencia de materiales: vitrinas_lamina1_elegida.png.
+
+## Uso
+Desde PLAN-B:
+```sh
+python3 -m pip install -r tools/ia/requirements.txt
+python3 tools/ia/conv.py assets/ref/ia/joyeria_props_A1.png tools/ia/joyeria_A1.json assets/props_A1_atlas.png --js js/props_atlas.js
+python3 tools/ia/conv.py assets/ref/ia/vitrinas_lamina1_elegida.png tools/ia/vitrina_HD.json assets/vitrinas_HD_atlas.png --js js/vitrina_hd_atlas.js --symbol VIT_HD_ATLAS
+python3 tests/test_assets.py
+node tests/test_visual.js
+node test_sim.js
+```
+Python es solo de producción; el juego no necesita Python ni APIs.
+
+Configuración por lámina: grid [columnas, filas], chroma green/magenta/alpha/auto, tolerance ajustable, art_scale (2 para atlas de 60), assets con id/cell/target [máximo ancho, alto] y group para variantes. Los grupos comparten escala, frame y pivote; el opcional body_box separa la huella de las partículas. El conversor valida bordes, IDs duplicados, croma de perímetro y tamaños; ajusta proporción sin estirar. Alfa duro al reescalar. No impone 40 colores ni elimina verdes indiscriminadamente. Eliminar contaminación verde global solo con despill:true en láminas **sin** verde intencional (vitrina). Para futuros objetos verdes pedir fondo magenta o alfa. Si el mismo color exacto existe en objeto y fondo, no se puede distinguir automáticamente.
+
+Atlas PNG + JSON + JS están versionados. Reproducir estados de vitrinas legacy, si hiciera falta, con conv_legacy.py (requiere OpenCV). No sobrescribir atlas aprobado legacy; queda fallback.
+
+## Render
+visual_config.js define RENDER_Z=6 y ART_SCALE=2. TS=10, LEGACY_ART_Z=3: mismas coordenadas, escalas jugables, hitboxes y encuadre. Escena, final y capa estática son 2400×1320; luz y viñeta se mantienen en 1200×660 y bloom a baja resolución. Los atlas 2× se dibujan 1:1 en framebuffer. Los recursos legacy se amplían 2× con nearest, sin prometer detalles nuevos. Las miniaturas se cachean.
+El coste potencial de las superficies HD es superior; no confundir resolución 60 con 60 FPS. Si se necesita una prueba de calidad baja, RENDER_Z=3 (recalcula ART_SCALE al cargar); atlas HD seguirán funcionando. No se ha validado en equipo físico.
+
+## Regenerar las variantes de vitrina
+Desde la raíz del proyecto:
+```sh
+python tools/ia/conv.py assets/ref/ia/vitrinas_lamina1_elegida.png tools/ia/vitrina_HD.json assets/vitrinas_HD_atlas.png --js js/vitrina_hd_atlas.js --symbol VIT_HD_ATLAS
+python tools/ia/conv.py assets/ref/ia/joyeria_variantes_expositores.png tools/ia/display_variants.json assets/display_variants_atlas.png --js js/display_variants_atlas.js --symbol DISPLAY_ATLAS
+```
+Las medidas de cuerpo del atlas y `G.DISPLAY_BODY` deben mantenerse sincronizadas. No confundir la caja visual y sus cristales con la huella sólida del mapa.

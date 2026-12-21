@@ -1,0 +1,81 @@
+{
+  "grid": [
+    3,
+    2
+  ],
+  "chroma": "green",
+  "tolerance": 48,
+  "alpha_threshold": 128,
+  "padding": 2,
+  "assets": [
+    {
+      "id": "palm",
+      "cell": [
+        0,
+        0
+      ],
+      "target": [
+        60,
+        108
+      ]
+    },
+    {
+      "id": "counter_intact",
+      "cell": [
+        1,
+        0
+      ],
+      "target": [
+        60,
+        68
+      ],
+      "group": "counter"
+    },
+    {
+      "id": "counter_robbed",
+      "cell": [
+        2,
+        0
+      ],
+      "target": [
+        60,
+        68
+      ],
+      "group": "counter"
+    },
+    {
+      "id": "sconce",
+      "cell": [
+        0,
+        1
+      ],
+      "target": [
+        16,
+        30
+      ]
+    },
+    {
+      "id": "diamond_pedestal",
+      "cell": [
+        1,
+        1
+      ],
+      "target": [
+        48,
+        84
+      ]
+    },
+    {
+      "id": "wall_camera",
+      "cell": [
+        2,
+        1
+      ],
+      "target": [
+        36,
+        32
+      ]
+    }
+  ],
+  "art_scale": 2
+}

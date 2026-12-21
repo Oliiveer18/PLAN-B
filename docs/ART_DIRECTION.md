@@ -1,0 +1,7 @@
+# ART_DIRECTION (resumen oficial)
+- Referencia de calidad: assets/ref/joyeria_referencia.png (imagen de IA: NO es un plano; se toma calidad y ambiente, no posiciones ni fallos como el rótulo JOYAS en medio de la acera).
+- Geometría legacy a 30 unidades de arte, render 60 px/casilla, nearest-neighbor. KAY actual 64x64 antiguo; futura producción nativa HD.
+- Joyería: suelo mármol crema + filete dorado, paredes azul petróleo con molduras/apliques, vitrinas madera+oro+terciopelo granate, palmeras en maceta dorada, interior cálido y exterior nocturno.
+- Pendiente: rehacer Vega/Brisa/Tano/civiles/guardias/policías al nivel de KAY; retratos; estados de vitrina parciales; casino y banco con el mismo nivel.
+
+**Actualización 21/12/2026:** densidad objetivo y render activo 60 px/casilla, materiales anclados en vitrinas IA, referencia de escena original. Los personajes legacy siguen pendientes. No confundir densidad con FPS.

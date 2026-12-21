@@ -1,0 +1,86 @@
+{
+  "grid": [
+    2,
+    2
+  ],
+  "chroma": "green",
+  "tolerance": 48,
+  "alpha_threshold": 128,
+  "padding": 2,
+  "art_scale": 2,
+  "assets": [
+    {
+      "id": "intact",
+      "cell": [
+        0,
+        0
+      ],
+      "target": [
+        84,
+        84
+      ],
+      "group": "vitrina",
+      "body_box": [
+        207,
+        31,
+        685,
+        470
+      ]
+    },
+    {
+      "id": "cracked",
+      "cell": [
+        1,
+        0
+      ],
+      "target": [
+        84,
+        84
+      ],
+      "group": "vitrina",
+      "body_box": [
+        79,
+        31,
+        557,
+        470
+      ]
+    },
+    {
+      "id": "broken",
+      "cell": [
+        0,
+        1
+      ],
+      "target": [
+        84,
+        84
+      ],
+      "group": "vitrina",
+      "body_box": [
+        207,
+        31,
+        685,
+        470
+      ]
+    },
+    {
+      "id": "empty",
+      "cell": [
+        1,
+        1
+      ],
+      "target": [
+        84,
+        84
+      ],
+      "group": "vitrina",
+      "body_box": [
+        79,
+        31,
+        557,
+        470
+      ]
+    }
+  ],
+  "despill": true
+}
