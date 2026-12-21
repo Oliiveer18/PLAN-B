@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const ctx={console};ctx.globalThis=ctx;vm.createContext(ctx);
 for(const f of ['data','visual_config','kay_atlas','kay_hd_atlas','equipment','sprites'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..','js',f+'.js'),'utf8'),ctx);
 const G=ctx.G,m=G.KAY_HD_ATLAS;
-assert.equal(Object.keys(m.sprites).length,66);
+assert.equal(Object.keys(m.sprites).length,75);
 assert.equal(G.kayHDReady(),false);
 G.SPR.kayHD={complete:true,naturalWidth:m.size[0],naturalHeight:m.size[1]};
 assert.equal(G.kayHDReady(),true);
@@ -27,6 +27,13 @@ const cases=[
  [{state:'down',downAge:.07},'down'],
  [{state:'down',downAge:.23},'down'],
  [{state:'down',downAge:.8},'down'],
+ [{state:'down',downAge:2,rescueProgress:.90},'gettingUp'],
+ [{state:'idle',revivedAge:.08},'gettingUp'],
+ [{state:'idle',revivedAge:.20},'gettingUp'],
+ [{state:'idle',revivedAge:.28},'gettingUp'],
+ [{state:'move',walk:0,revivedAge:.08},'walk'],
+ [{state:'fight',gun:true,revivedAge:.08},'aim'],
+ [{state:'dead',downAge:20},'dead'],
  [{state:'cowered'},'cowered']
 ];
 for(const face of [Math.PI/2,0,-Math.PI/2,Math.PI])for(const [extra,state] of cases){
@@ -43,6 +50,19 @@ assert.notEqual(p1.key,p2.key);assert.notEqual(p1.flip,p2.flip);
 const base={face:Math.PI/2,masked:true,state:'idle',simT:3};
 assert.deepEqual(G.kayPose({...base,T:1}),G.kayPose({...base,T:500})); // pause/speed follows sim
 assert.equal(G.kayPose({face:0,masked:false,state:'move'}),null); // legacy fallback outside normal heist loop
+for(const dir of ['front','side','back'])for(const action of ['collapse','down','getup','dead']){
+ const e=m.sprites[dir+'_'+action];assert.equal(e.sheet,'recovery');assert.equal(Object.keys(e.sockets).length,0);
+}
+for(const face of [Math.PI/2,0,-Math.PI/2,Math.PI]){
+ const o={masked:true,state:'down',face,bag:3,downAge:0};
+ const ph=[.05,.20,.44,1.3].map(downAge=>G.kayPose({...o,downAge}));
+ assert.ok(ph[0].key.endsWith('_hurt'));assert.ok(ph[1].key.endsWith('_collapse'));assert.ok(ph[2].key.endsWith('_down'));assert.ok(ph[3].key.endsWith('_down'));
+ assert.notEqual(ph[2].scaleY,ph[3].scaleY);
+ const dead={...o,state:'dead'};assert.deepEqual(G.kayPose({...dead,simT:10,downAge:1}),G.kayPose({...dead,simT:99,downAge:100}));
+ for(const q of [dead,{...o,downAge:2,rescueProgress:.9},{...o,state:'idle',revivedAge:.1}])assert.equal(G.kayEquipmentLayers(q,G.kayPose(q)).length,0);
+ assert.equal(G.kayPose({...o,downAge:3,rescueProgress:.73}).state,'down');
+ assert.equal(G.kayPose({...o,downAge:3,rescueProgress:.75}).state,'gettingUp');
+}
 for(const dir of ['front','side','back'])for(const action of ['aim','fire','smash_ready']){
  const e=m.sprites[dir+'_'+action];assert.equal(e.sheet,'modular_hands');assert.ok(e.sockets.hand);
 }
@@ -65,4 +85,4 @@ for(const e of Object.values(m.sprites))for(const [key,p] of Object.entries(e.so
  assert.ok(p[0]>=-20&&p[0]<e.rect[2]&&p[1]>=0&&p[1]<e.rect[3],key+':'+p);
 }
 delete G.SPR.kayHD;assert.equal(G.drawKayHD({},{}),false);
-console.log('Kay: 66 atlas poses; 72 directional state cases; idle blink, gait alternation, simulation clock and legacy fallback and detachable equipment verified.');
+console.log('Kay: 75 atlas poses; 100 directional state cases; idle blink, gait alternation, simulation clock and legacy fallback and detachable equipment verified.');

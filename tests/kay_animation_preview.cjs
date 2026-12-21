@@ -43,8 +43,8 @@ const {createCanvas,loadImage}=require('@napi-rs/canvas');
    const t=f/12; c.fillStyle='#13202a';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#f6dca3';c.font='bold 25px sans-serif';c.fillText('KAY HD · '+seg.label,20,36);
    c.font='15px sans-serif';c.fillStyle='#aebeca';c.fillText('Cuerpo y equipo en capas separadas · render real · prueba controlada',20,60);
    for(let i=0;i<3;i++){
-     pc.setTransform(1,0,0,1,0,0);pc.drawImage(ground,0,0);pc.fillStyle='rgba(12,6,18,.30)';pc.beginPath();pc.ellipse(91,141,25,7,0,Math.PI*2);pc.fill();
-     const o={id:'kay',x:91/6,y:141/6,face:[Math.PI/2,0,-Math.PI/2][i],masked:true,simT:t,...seg.make(t)};
+     pc.setTransform(1,0,0,1,0,0);pc.drawImage(ground,0,0);pc.fillStyle='rgba(12,6,18,.30)';pc.beginPath();pc.ellipse(91,136,25,7,0,Math.PI*2);pc.fill();
+     const o={id:'kay',x:91/6,y:136/6,face:[Math.PI/2,0,-Math.PI/2][i],masked:true,simT:t,...seg.make(t)};
      const pose=G.kayPose(o);observed.add(pose.key);assert.equal(G.drawKayHD(pc,o),true);
      c.drawImage(panel,20+i*370,76,364,328);
      c.fillStyle='#e2e8eb';c.font='16px sans-serif';c.textAlign='center';c.fillText(['Frontal','Perfil derecho','Espalda'][i],202+i*370,424);c.textAlign='left';

@@ -674,7 +674,7 @@
       }
       case 'smash': case 'drill': case 'quiet': if (t && t.kind === 'loot') takeLoot(s, th, t.ref); break;
       case 'aim': if (w.emp && w.emp.state === 'held') { w.emp.hold = 0.01; } if (t) releaseTask(s, th); th.think = 0; break;
-      case 'revive': w.tgt.state = 'idle'; w.tgt.hp = w.tgt.maxHp * .4; w.tgt.rescuer = null; s.say(th.name + ' levanta a ' + w.tgt.name, 'good'); s.float(w.tgt.x, w.tgt.y - 10, '¡ARRIBA!', '#7dff6a'); if (t) releaseTask(s, th); th.think = 0; break;
+      case 'revive': w.tgt.revivedT = s.t; /* presentation only */ w.tgt.state = 'idle'; w.tgt.hp = w.tgt.maxHp * .4; w.tgt.rescuer = null; s.say(th.name + ' levanta a ' + w.tgt.name, 'good'); s.float(w.tgt.x, w.tgt.y - 10, '¡ARRIBA!', '#7dff6a'); if (t) releaseTask(s, th); th.think = 0; break;
     }
   }
   function takeLoot(s, th, o) {

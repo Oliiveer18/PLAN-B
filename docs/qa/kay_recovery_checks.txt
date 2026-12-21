@@ -1,0 +1,8 @@
+Kay recovery · PWA v14 · Canvas Node · 21/12/2026
+75 original body poses (12 new, 3 old KO poses retired); reproducible 1344×1290 PNG + JSON + JS.
+100 directional state cases passed: four stages of collapse, unconscious, active assistance, recovery, new order/moving and aiming priority, inert pose invariant in time; detachable equipment/fallback preserved.
+Real rescue integration: verified actual rescue order, existing revive duration, stationary get-up during final phase, restored 40% max HP, presentation-only revivedT timestamp. No gameplay death state added.
+146-frame controlled demo at 18 fps, 21 poses exercised including all 12 new poses. Ground-contact shadows drawn via actual drawPerson code.
+72 paired deterministic simulations (same RNG, 3 targets x 3 styles x 8 seeds) identical in result, map loot, crew positions/HP and stats against 72cc55bdae6629a144748b82f131b733d876449f.
+7/7 asset checks; 8/8 display targets; visual state/depth, complete Canvas smoke tests of maps/chase all passed. Syntax OK.
+Actual iPhone validation pending. Dead pose only a preview asset, not a mechanic.

@@ -10,7 +10,7 @@
 | intact/cracked/broken/empty | vitrinas_lamina1_elegida.png | En juego, cuerpo 84×77 px, cuatro verticales; fallback atlas anterior | base de vitrina compartida |
 | horizontal_intact / cracked / broken / empty | joyeria_variantes_expositores.png | En juego, tres horizontales, 105×69 px | pivote de base compartido |
 | pedestal_intact / cracked / broken / empty | joyeria_variantes_expositores.png | En juego, un pedestal, 38×84 px | pivote de base compartido |
-| Kay HD | kay/{idle,walk,run,work,combat,special,modular_hands}.png | 66 poses corporales HD sin armas, HUD y escenas | pies/pivote estable, cuerpo para caída |
+| Kay HD | kay/{idle,walk,run,work,combat,special,modular_hands,recovery}.png | 75 poses corporales HD sin armas, HUD y escenas | pies/pivote estable, cuerpo para caída |
 | Equipo de Kay | `js/equipment.js` | Pistola, compacta visual, martillo, escáner, ganzúa, taladro, bolsa; capas independientes | sockets de mano/bolsa por pose |
 | Resto de personajes y arte procedural | recursos anteriores | legacy escalado | original |
 

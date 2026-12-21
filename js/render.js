@@ -69,11 +69,15 @@
     else if (kind === 'rival') { jacket = '#7a3fa8'; jlt = '#9a5fc8'; jd = '#522a75'; pants = '#1d1530'; shoes = '#d8d8e8'; hair = '#111'; band = '#b44cff'; gang = { color: '#b44cff', emblem: 'raven' }; gc = '#b44cff'; }
     else if (kind === 'staff') { var hu = (o.hue || 0) % 4; jacket = ['#f2f2f2', '#9fd0ff', '#ffd49f', '#c8ffb0'][hu]; jlt = shade(jacket, .3); jd = shade(jacket, -.28); pants = '#3a3a4c'; shoes = '#222'; skin = STAFF_SKIN[hu]; hair = STAFF_HAIR[hu]; L.style = hu === 2 ? 'afro' : (hu === 1 ? 'ponytail' : 'short'); }
     if (L.sprite && (G.kayHDReady() || G.spriteReady())) {
-      if (st !== 'down') {
+      var pose=G.kayHDReady()?G.kayPose(o):null,frame=pose&&G.KAY_HD_ATLAS.sprites[pose.key];
+      if (st!=='down'||frame) {
         var rx=8.6,ry=2.8,opacity=.42;
-        if(G.kayHDReady()){
-          var pose=G.kayPose(o), frame=pose&&G.KAY_HD_ATLAS.sprites[pose.key];
-          if(frame){rx=Math.max(4.5,Math.min(7.5,frame.rect[2]/12));ry=2.25;if(pose.lift){rx*=.92;opacity=.34;}}
+        if(frame){
+          var grounded=/_down$|_dead$/.test(pose.key);
+          rx=grounded?Math.max(5.5,frame.rect[2]/12*.88):Math.max(4.5,Math.min(7.5,frame.rect[2]/12));
+          ry=grounded?Math.max(2.4,Math.min(4.5,frame.rect[3]/17)):2.25;
+          if(grounded)opacity=.29;
+          if(pose.lift){rx*=.92;opacity=.34;}
         }
         c.fillStyle='rgba(8,4,22,'+opacity+')';c.beginPath();c.ellipse(x,y-.5,rx,ry,0,0,6.2832);c.fill();
       }
@@ -320,7 +324,9 @@
       if (t.state === 'inCar' || t.state === 'gone' || t.state === 'arrested') return;
       ents.push({ y: t.y, f: function () {
         var aimed = (t.state === 'fight') || (t.state === 'work' && t.work && t.work.kind === 'aim');
-        G.drawPerson(c, { id: t.id, weaponVisual:t.weaponVisual||t.def.weaponVisual, T: T, simT: s.phase==='intro'?s.introT:s.t, workKind:t.work&&t.work.kind, workTime:t.work&&t.work.t, workProgress:t.work&&t.work.prog, shotAge:s.t-t.lastShotT, hurtAge:s.t-t.lastHurtT, downAge:s.t-t.downT, pickupAge:s.t-t.pickupT, smashAge:s.t-t.lastSmashT, alarm: s.alarm.on, flee: t.flee, work: t.state === 'work' && t.work && t.work.kind !== 'aim', x: t.x, y: t.y, kind: 'thief', look: t.def.look, color: t.color, mask: t.def.mask, masked: t.mask, face: t.face, walk: t.walk, state: t.state === 'work' ? (t.work && t.work.kind === 'aim' ? 'fight' : 'idle') : t.state, gun: aimed || (t.state !== 'down' && t.mask && t.state === 'move' && s.alarm.on), bag: t.bag.length });
+        var rescue=s.thieves.find(function(a){return a.state==='work'&&a.work&&a.work.kind==='revive'&&a.work.tgt===t;});
+        var rescueProgress=rescue?rescue.work.prog:0;
+        G.drawPerson(c, { id: t.id, weaponVisual:t.weaponVisual||t.def.weaponVisual, T: T, simT: s.phase==='intro'?s.introT:s.t, workKind:t.work&&t.work.kind, workTime:t.work&&t.work.t, workProgress:t.work&&t.work.prog, shotAge:s.t-t.lastShotT, hurtAge:s.t-t.lastHurtT, downAge:s.t-t.downT, revivedAge:s.t-t.revivedT, rescueProgress:rescueProgress, pickupAge:s.t-t.pickupT, smashAge:s.t-t.lastSmashT, alarm: s.alarm.on, flee: t.flee, work: t.state === 'work' && t.work && t.work.kind !== 'aim', x: t.x, y: t.y, kind: 'thief', look: t.def.look, color: t.color, mask: t.def.mask, masked: t.mask, face: t.face, walk: t.walk, state: t.state === 'work' ? (t.work && t.work.kind === 'aim' ? 'fight' : 'idle') : t.state, gun: aimed || (t.state !== 'down' && t.mask && t.state === 'move' && s.alarm.on), bag: t.bag.length });
         /* barra de vida si herido */
         if (t.state !== 'down' && t.hp < t.maxHp) { rect(c, Math.round(t.x) - 4, Math.round(t.y) - 24, 8, 1, '#00000099'); rect(c, Math.round(t.x) - 4, Math.round(t.y) - 24, Math.max(1, Math.round(8 * t.hp / t.maxHp)), 1, t.hp / t.maxHp > .4 ? '#7dff6a' : '#ff4d6a'); }
         if (t.state === 'work' && t.work) { var wcol = t.work.kind === 'hack' ? '#38e8ff' : t.work.kind === 'revive' ? '#7dff6a' : t.work.kind === 'aim' ? '#ffd23f' : '#ffd23f'; rect(c, Math.round(t.x) - 4, Math.round(t.y) - 24, 8, 2, '#00000099'); rect(c, Math.round(t.x) - 4, Math.round(t.y) - 24, Math.round(8 * t.work.prog), 2, wcol); }

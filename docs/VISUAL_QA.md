@@ -21,3 +21,9 @@
 - `tests/test_kay.js` verifica que las nueve poses antes armadas proceden de `modular_hands.png`, que los sockets se encuentran dentro de los recortes y que el equipo cambia sin cambiar el estado del cuerpo, además de caída, tareas y dirección.
 - `tests/kay_equipment_preview.cjs` compara 16 ejemplos con el render real y compara píxeles entre cuerpo vacío, pistola y compacta en la misma postura. `docs/qa/kay_equipment.png` es una composición de prueba, no una pantalla real de inventario.
 - Sin cambios de mecánicas; sigue pendiente iPhone real y la conversión de otros personajes.
+
+## Caída y recuperación (v14)
+- `tests/test_kay.js`: 75 poses, 100 combinaciones de dirección/estado, orden de impacto-caída-contacto-inconsciente, incorporación y pose inerte. Los 12 sprites nuevos están sin armas ni sockets. Verifica que `dead` sea idéntico con independencia del tiempo y que órdenes o combate no muestren una rodilla arrastrándose.
+- `tests/test_kay_recovery.js`: orden de rescate real sobre una simulación controlada, incorporación con asistencia, posición fija y 40 % de vida restaurada; marca visual registrada.
+- `tests/kay_recovery_preview.cjs`: 146 frames del renderizador real (prueba de estados), incluidos los 12 sprites nuevos. `docs/qa/kay_unconscious.png` y `kay_recovering.png`: capturas de la demostración, no juego grabado. `dead` solo existe como recurso visual.
+- Sin cambio de mecánicas; iPhone real sigue pendiente.

@@ -36,12 +36,33 @@
     var flip=dir==='side'&&cs<0, key=(o.masked?'m_':'')+dir+'_idle', sy=1, lift=0, angle=0;
     var state='idle', age, phase, speed, n, blink=false;
     // The unmasked variant is used in the intro and menus, before the heist.
-    if (!o.masked && (moving||o.work||o.gun||o.state==='fight'||o.state==='down')) return null;
-    if (o.state==='down') {
-      age=Number.isFinite(o.downAge)?o.downAge:99;
-      key=dir+(age<.13?'_hurt':age<.42?'_fall':'_down'); state='down';
+    if (!o.masked && (moving||o.work||o.gun||o.state==='fight'||o.state==='down'||o.state==='dead')) return null;
+    if (o.state==='dead') {
+      // Reserved presentation state, NOT currently a permanent-death mechanic.
+      key=dir+'_dead'; state='dead';
+    } else if (o.state==='down') {
+      age=Number.isFinite(o.downAge)?Math.max(0,o.downAge):99;
+      if(age>.48&&o.rescueProgress>=.74){
+        // The helper is actively finishing the existing 2.6 s revive action.
+        // Start rising while still stationary, so the knees do not slide across the map.
+        key=dir+(o.rescueProgress<.86?'_fall':'_getup');state='gettingUp';
+      } else {
+        key=dir+(age<.12?'_hurt':age<.28?'_collapse':age<.42?'_fall':'_down');state='down';
+        if(age>=.42){
+          // One native-pixel landing settle, then a very subtle unconscious breath.
+          // Unlike the reserved death sprite, this character may still be revived.
+          var h0=G.KAY_HD_ATLAS.sprites[key].rect[3];
+          sy=(h0+(age<.53?-1:Math.round(Math.max(0,Math.sin((age-.53)*2.1)))))/h0;
+        }
+      }
     } else if (o.masked && o.hurtAge>=0 && o.hurtAge<.29) { key=dir+'_hurt';state='hurt'; }
-    else if (o.masked && o.work && o.workKind==='revive') {
+    else if (o.masked && !moving&&!o.work&&!o.gun&&o.state!=='fight'&&o.revivedAge>=0&&o.revivedAge<.32){
+      // Complete the get-up only while stationary. Immediate new orders/combat
+      // take priority; never delay gameplay or drag a kneeling sprite across tiles.
+      key=dir+(o.revivedAge<.14?'_getup':o.revivedAge<.25?'_hurt':'_idle');
+      if(o.revivedAge>=.25){key='m_'+dir+'_idle';sy=.985;}
+      state='gettingUp';
+    } else if (o.masked && o.work && o.workKind==='revive') {
       key=dir+'_revive';state='revive';sy=1+.012*Math.sin((o.workTime||0)*8);
     } else if (o.masked && !moving && o.pickupAge>=0 && o.pickupAge<.30) {
       key=dir+'_revive';state='pickup';sy=.98;

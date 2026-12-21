@@ -93,7 +93,7 @@
   ],[4,4]);
   G.EQUIPMENT_SPRITES={pistol:{front:pistolFront,side:pistolSide,back:pistolBack},compact:{front:compactFront,side:compactSide,back:compactBack},hammer:{front:hammerUp,side:hammerUp,back:hammerUp,hit_front:hammerDown,hit_side:hammerSide,hit_back:hammerDown},scanner:{front:scanner,side:scanner,back:scanner},pick:{front:pick,side:pick,back:pick},drill:{front:drillFront,side:drillSide,back:drillFront},bag:{front:bagSide,side:bagSide,back:bagRear}};
   G.resolveKayEquipment=function(o,pose){
-    if(!pose||!o.masked||pose.state==='down'||pose.state==='cowered')return {hand:null,bag:false};
+    if(!pose||!o.masked||pose.state==='down'||pose.state==='dead'||pose.state==='gettingUp'||pose.state==='cowered')return {hand:null,bag:false};
     var hand=null;
     if(pose.state==='aim'||pose.state==='fire')hand=o.weaponVisual==='compact'?'compact':'pistol';
     else if(pose.state==='smash')hand='hammer';
