@@ -28,3 +28,10 @@ python tools/ia/conv.py assets/ref/ia/vitrinas_lamina1_elegida.png tools/ia/vitr
 python tools/ia/conv.py assets/ref/ia/joyeria_variantes_expositores.png tools/ia/display_variants.json assets/display_variants_atlas.png --js js/display_variants_atlas.js --symbol DISPLAY_ATLAS
 ```
 Las medidas de cuerpo del atlas y `G.DISPLAY_BODY` deben mantenerse sincronizadas. No confundir la caja visual y sus cristales con la huella sólida del mapa.
+
+## Regenerar Kay HD
+```sh
+python3 tools/ia/build_kay.py
+node tests/test_kay.js
+```
+Se conservan las seis láminas originales de Kay en `assets/ref/ia/kay/`. El conversor quita el croma magenta, fija escala por lámina y ancla pies; las poses derribadas se anclan al cuerpo. Exporta PNG, JSON y JS. El runtime usa el atlas HD directamente, con fallback legacy. Para revisar las animaciones mediante el Canvas real: `node tests/kay_animation_preview.cjs` (requiere @napi-rs/canvas; consulta los argumentos en el script). Es una demostración controlada, no una partida ni un benchmark.

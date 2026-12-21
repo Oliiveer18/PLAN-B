@@ -13,10 +13,10 @@ const {createCanvas,loadImage}=require('@napi-rs/canvas');
  deterministicMath.random=()=>{rng=(Math.imul(rng,1664525)+1013904223)|0;return(rng>>>0)/4294967296;};
  const ctx={console,Math:deterministicMath,Float32Array,Uint8Array,Int16Array,Array,Object,JSON,Date,document:{createElement:()=>createCanvas(1,1)},window:{devicePixelRatio:3}};
  ctx.globalThis=ctx; vm.createContext(ctx);
- for(const f of ['data','sim','visual_config','kay_atlas','vitrina_hd_atlas','props_atlas','display_variants_atlas','sprites','art','deco','scenes','render']){
+ for(const f of ['data','sim','visual_config','kay_atlas','kay_hd_atlas','vitrina_hd_atlas','props_atlas','display_variants_atlas','sprites','art','deco','scenes','render']){
    const file=path.join(root,'js',f+'.js'); if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:f});
  }
- const G=ctx.G; const sources={atlas:'kay_atlas.png',vit:'vitrina2_atlas.png',vitHD:'vitrinas_HD_atlas.png',props:'props_A1_atlas.png',displays:'display_variants_atlas.png'};
+ const G=ctx.G; const sources={atlas:'kay_atlas.png',kayHD:'kay_hd_atlas.png',vit:'vitrina2_atlas.png',vitHD:'vitrinas_HD_atlas.png',props:'props_A1_atlas.png',displays:'display_variants_atlas.png'};
  for(const [key,file] of Object.entries(sources)){
    const full=path.join(root,'assets',file);if(!fs.existsSync(full))continue;
    const im=await loadImage(full);
@@ -29,7 +29,7 @@ const {createCanvas,loadImage}=require('@napi-rs/canvas');
  const r=new G.Renderer(display);r.setSim(s);r.padL=.17;
  const observed={frames:[],props:{}};
  if(G.propReady){
-   assert.equal(G.propReady(),true); assert.equal(G.vitrinaHDReady(),true); assert.equal(G.displayAtlasReady(),true); assert.equal(r.cv.width,2400);assert.equal(r.static.height,1320);
+   assert.equal(G.kayHDReady(),true); assert.equal(G.propReady(),true); assert.equal(G.vitrinaHDReady(),true); assert.equal(G.displayAtlasReady(),true); assert.equal(r.cv.width,2400);assert.equal(r.static.height,1320);
    assert.equal(r.depthPlants.length,4); assert.ok(r.visualSconces.length>0);
    const dp=G.drawProp;G.drawProp=(c,id,x,y)=>{observed.props[id]=(observed.props[id]||0)+1;return dp(c,id,x,y)};
    const draw=G.drawAtlasSprite; observed.displays={}; G.drawAtlasSprite=(c,a,m,id,x,y)=>{if(m===G.DISPLAY_ATLAS||m===G.VIT_HD_ATLAS)observed.displays[id]=(observed.displays[id]||0)+1;return draw(c,a,m,id,x,y)};

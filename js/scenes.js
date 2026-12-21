@@ -118,10 +118,10 @@
     /* reflejos de neón en el suelo mojado */
     g.globalAlpha = .32; title.signs.forEach(function (s, k) { var w = 5 + (k * 3 % 4); for (var j = 0; j < 12; j++) { g.fillStyle = s.col; g.globalAlpha = (.24 - j * .018) * (.8 + .2 * Math.sin(T * 3 + j + k)); g.fillRect(s.x + 4 + ((j * 3 + k * 5) % w), 103 + j, 3 + (j & 1), 1); } }); g.globalAlpha = 1;
     /* KAY */
-    if (G.spriteReady()) {
+    if (G.kayHDReady() || G.spriteReady()) {
       var name = (Math.floor(T / 4.2) % 3 === 2) ? 'front_smirk' : 'front_idle', m = G.KAY_ATLAS[name], fr = name === 'front_idle' ? Math.floor(T * 4) % m[1] : 0, fx = 150, fy = 93;
       g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(fx, fy + 1, 14, 3.2, 0, 0, TAU); g.fill();
-      g.drawImage(G.SPR.atlas, fr * 64, m[0] * 64, 64, 64, fx - 32, fy - 61, 64, 64);
+      if(!G.drawKayScene(g,fx,fy,T))g.drawImage(G.SPR.atlas, fr * 64, m[0] * 64, 64, 64, fx - 32, fy - 61, 64, 64);
       /* luz cálida y borde de neón rosa sobre KAY */
       g.globalCompositeOperation = 'source-atop'; g.globalCompositeOperation = 'source-over';
     }
@@ -162,7 +162,7 @@
     /* lámpara de techo */
     ar(g, 150, 0, 1, 6, INK); ar(g, 144, 5, 13, 4, INK); ar(g, 145, 6, 11, 2, '#ffe9b0'); g.globalCompositeOperation = 'lighter'; var lg2 = g.createRadialGradient(150, 12, 1, 150, 30, 40); lg2.addColorStop(0, 'rgba(255,226,160,.30)'); lg2.addColorStop(1, 'rgba(255,226,160,0)'); g.fillStyle = lg2; g.fillRect(100, 5, 100, 50); g.globalCompositeOperation = 'source-over';
     /* KAY */
-    if (G.spriteReady()) { var m = G.KAY_ATLAS['front_idle']; g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.ellipse(52, 53, 13, 3, 0, 0, TAU); g.fill(); g.drawImage(G.SPR.atlas, 0, m[0] * 64, 64, 64, 20, -8, 64, 64); }
+    if (G.kayHDReady() || G.spriteReady()) { var m = G.KAY_ATLAS['front_idle']; g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.ellipse(52, 53, 13, 3, 0, 0, TAU); g.fill(); if(!G.drawKayScene(g,52,53,0))g.drawImage(G.SPR.atlas, 0, m[0] * 64, 64, 64, 20, -8, 64, 64); }
     var vg = g.createLinearGradient(0, 0, 0, BH); vg.addColorStop(0, 'rgba(5,3,14,.35)'); vg.addColorStop(.3, 'rgba(5,3,14,0)'); vg.addColorStop(1, 'rgba(5,3,14,.55)'); g.fillStyle = vg; g.fillRect(0, 0, BW, BH);
   };
 })();

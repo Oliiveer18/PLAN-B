@@ -10,3 +10,6 @@ Juego de atracos en pixel art. Tu banda actúa sola; tú das órdenes cuando hac
 ## Controles
 - Toca un ladrón (o su tarjeta) y luego un objeto, empleado, guardia, el coche o el suelo para darle una orden.
 - **Señuelo**, **Plan B**, **II** (pausa táctica), ×1/×2/×3 y **Vista** (seguir / cerca / todo).
+
+## Kay HD
+66 poses de Kay, movimiento e interacciones sincronizados con la simulación. Consultar `docs/ESTADO.md` y `docs/ASSET_PIPELINE.md` para detalles y pruebas.

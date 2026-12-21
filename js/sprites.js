@@ -2,7 +2,7 @@
 (function () {
   var G = globalThis.G, Z = 3, D = G.ART_SCALE || 1; G.SPR = {};
   G.loadSprites = function (done) {
-    var files = { atlas: 'assets/kay_atlas.png', vit: 'assets/vitrina2_atlas.png', vitHD: 'assets/vitrinas_HD_atlas.png', props: 'assets/props_A1_atlas.png', displays: 'assets/display_variants_atlas.png' };
+    var files = { atlas: 'assets/kay_atlas.png', kayHD: 'assets/kay_hd_atlas.png', vit: 'assets/vitrina2_atlas.png', vitHD: 'assets/vitrinas_HD_atlas.png', props: 'assets/props_A1_atlas.png', displays: 'assets/display_variants_atlas.png' };
     var keys = Object.keys(files), left = keys.length;
     keys.forEach(function (key) {
       var im = new Image(), fin = function (ok) { if (ok) G.SPR[key] = im; if (--left === 0 && done) done(); };
@@ -26,6 +26,94 @@
     return true;
   };
   G.drawProp = function (c, id, x, y) { return G.drawAtlasSprite(c,G.SPR.props,G.PROP_ATLAS,id,x,y); };
+  /* Kay HD: choose art from authoritative simulation state; no logic/physics here. */
+  G.kayHDReady = function () { return G.atlasReady(G.SPR.kayHD, G.KAY_HD_ATLAS); };
+  function cycle(n, length) { return ((Math.floor(n) % length) + length) % length; }
+  G.kayPose = function (o) {
+    var fa=o.face||0, cs=Math.cos(fa), sn=Math.sin(fa);
+    var dir=Math.abs(cs)>Math.abs(sn)*1.15?'side':(sn>0?'front':'back');
+    var moving=o.state==='move'||o.state==='patrol', t=Number.isFinite(o.simT)?o.simT:(o.T||0);
+    var flip=dir==='side'&&cs<0, key=(o.masked?'m_':'')+dir+'_idle', sy=1, lift=0, angle=0;
+    var state='idle', age, phase, speed, n, blink=false;
+    // The unmasked variant is used in the intro and menus, before the heist.
+    if (!o.masked && (moving||o.work||o.gun||o.state==='fight'||o.state==='down')) return null;
+    if (o.state==='down') {
+      age=Number.isFinite(o.downAge)?o.downAge:99;
+      key=dir+(age<.13?'_hurt':age<.42?'_fall':'_down'); state='down';
+    } else if (o.masked && o.hurtAge>=0 && o.hurtAge<.29) { key=dir+'_hurt';state='hurt'; }
+    else if (o.masked && o.work && o.workKind==='revive') {
+      key=dir+'_revive';state='revive';sy=1+.012*Math.sin((o.workTime||0)*8);
+    } else if (o.masked && !moving && o.pickupAge>=0 && o.pickupAge<.30) {
+      key=dir+'_revive';state='pickup';sy=.98;
+    } else if (o.masked && o.smashAge>=0 && o.smashAge<.12) { key=dir+'_smash_hit';state='smash';
+    } else if (o.masked && o.work && o.workKind==='smash') {
+      // Hold the windup, then strike; a repeat uses existing simulation progress.
+      phase=((o.workTime||0)*2.1)%1;
+      key=dir+(phase<.55?'_smash_ready':'_smash_hit'); state='smash';
+    } else if (o.masked && o.work) {
+      speed=o.workKind==='drill'?8:o.workKind==='hack'?6:o.workKind==='lock'?4.5:5.5;
+      n=cycle((o.workTime||0)*speed,4); key=dir+'_work'+n; state='work';
+      if(o.workKind==='drill')sy=1+.008*Math.sin((o.workTime||0)*30);
+    } else if (moving) {
+      var running=!!(o.alarm||o.flee);
+      var distance=Number.isFinite(o.walk)?o.walk:0;
+      n=cycle(distance/(running?2.45:3.1),4);
+      if(running) {
+        key=dir+'_run'+(dir==='side'?n:[0,1,3,2][n]); lift=n%2===1?2:0;state='run';
+      } else {
+        key=dir+'_walk'+n;
+        // Front/back source contact poses lead with the same leg. Mirror the
+        // second half to create a genuine alternating stride, not a limp.
+        if(dir!=='side'&&n>=2)flip=!flip;state='walk';
+      }
+    } else if (o.masked && (o.state==='fight'||o.gun)) {
+      var recoil=o.shotAge>=0&&o.shotAge<.14;
+      // Front recoil art points sideways; retain forward aim and animate a
+      // brief recoil locally to keep the visual direction truthful.
+      key=dir+(recoil&&dir!=='front'?'_fire':'_aim');
+      if(recoil&&dir==='front'){sy=1.018;lift=1;}
+      state=recoil?'fire':'aim';
+    } else if (o.state==='cowered'&&o.masked) { key=dir+'_fall';state='cowered'; }
+    else {
+      // Foot-anchored breathing. Quantize to native pixels so the sprite stays crisp.
+      var height=G.KAY_HD_ATLAS.sprites[key].rect[3];
+      sy=(height+Math.round(Math.sin(t*2.7)*1.25))/height;
+      blink=dir!=='back'&&((t+.91)%4.7)>4.55;
+    }
+    return {key:key,flip:flip,scaleY:sy,lift:lift,angle:angle,state:state,dir:dir,blink:blink};
+  };
+  function blitKay(c, pose, x, y, scale) {
+    if(!G.kayHDReady()||!pose)return false;
+    var e=G.KAY_HD_ATLAS.sprites[pose.key];if(!e)return false;
+    var r=e.rect,p=e.pivot,f=scale||1,d=G.KAY_HD_ATLAS.art_scale;
+    c.save();c.imageSmoothingEnabled=false;
+    c.translate(x,y-(pose.lift||0)*f/d);c.scale(pose.flip?-1:1,pose.scaleY||1);
+    c.drawImage(G.SPR.kayHD,r[0],r[1],r[2],r[3],-p[0]*f/d,-p[1]*f/d,r[2]*f/d,r[3]*f/d);
+    // Native-pixel eyelid, only on the approved idle head frames.
+    if(pose.blink&&pose.state==='idle'){
+      var unit=f/d,dx=-p[0]*unit,dy=-p[1]*unit;
+      var eyes=pose.dir==='front'?[[25,7],[37,5]]:[[30,5]];
+      eyes.forEach(function(a){c.fillStyle='#aa6134';c.fillRect(dx+a[0]*unit,dy+20*unit,a[1]*unit,2*unit);c.fillStyle='#54291e';c.fillRect(dx+(a[0]+1)*unit,dy+20*unit,(a[1]-2)*unit,unit);});
+    }
+    c.restore();return true;
+  }
+  G.drawKayScene = function(c,x,y,t) {
+    if(!G.kayHDReady())return false;
+    return blitKay(c,G.kayPose({face:Math.PI/2,masked:false,state:'idle',T:t}),x,y,1);
+  };
+  G.drawKayPortrait = function(canvas) {
+    if(!G.kayHDReady())return false;
+    var e=G.KAY_HD_ATLAS.sprites.front_idle,r=e.rect,c=canvas.getContext('2d');
+    var h=Math.min(r[3],Math.round(r[3]*.60)),w=r[2],dt=Math.min(canvas.width/w,canvas.height/h);
+    c.imageSmoothingEnabled=false;c.drawImage(G.SPR.kayHD,r[0],r[1],w,h,Math.round((canvas.width-w*dt)/2),Math.round(canvas.height-h*dt),Math.round(w*dt),Math.round(h*dt));return true;
+  };
+  G.drawKayHD = function(c,o) {
+    if(!G.kayHDReady())return false;
+    var pose=G.kayPose(o);if(!pose)return false;
+    c.save(); c.setTransform(D,0,0,D,0,0);
+    var ok=blitKay(c,pose,Math.round(o.x*Z*D)/D,Math.round(o.y*Z*D)/D+1,1);
+    c.restore();return ok;
+  };
   function frame(c, name, i, dx, dy, flip) {
     var m = G.KAY_ATLAS[name]; if (!m) return false; i = ((i % m[1]) + m[1]) % m[1];
     if (flip) { c.save(); c.translate(dx + 64, dy); c.scale(-1, 1); c.drawImage(G.SPR.atlas, i * 64, m[0] * 64, 64, 64, 0, 0, 64, 64); c.restore(); }
@@ -34,6 +122,7 @@
   }
   /* dibuja un personaje del atlas en la capa de escena (px de arte, sin escalar) */
   G.drawSpriteChar = function (c, o) {
+    if (G.drawKayHD(c,o)) return;
     if (!G.spriteReady()) return;
     var fa = o.face || 0, cs = Math.cos(fa), sn = Math.sin(fa), dir = Math.abs(cs) > Math.abs(sn) * 1.15 ? 'side' : (sn > 0 ? 'front' : 'back'), flip = dir === 'side' && cs < 0;
     var pre = (o.masked ? 'm_' : '') + dir + '_', st = o.state, T = o.T || 0, name, i = 0, rot = false, squash = 1;

@@ -1,0 +1,869 @@
+{
+  "version": 1,
+  "art_scale": 2,
+  "size": [
+    1240,
+    1152
+  ],
+  "sprites": {
+    "front_idle": {
+      "rect": [
+        2,
+        2,
+        61,
+        123
+      ],
+      "pivot": [
+        32,
+        123
+      ],
+      "sheet": "idle"
+    },
+    "side_idle": {
+      "rect": [
+        157,
+        2,
+        41,
+        124
+      ],
+      "pivot": [
+        21,
+        124
+      ],
+      "sheet": "idle"
+    },
+    "back_idle": {
+      "rect": [
+        312,
+        2,
+        62,
+        124
+      ],
+      "pivot": [
+        31,
+        124
+      ],
+      "sheet": "idle"
+    },
+    "m_front_idle": {
+      "rect": [
+        467,
+        2,
+        61,
+        123
+      ],
+      "pivot": [
+        32,
+        123
+      ],
+      "sheet": "idle"
+    },
+    "m_side_idle": {
+      "rect": [
+        622,
+        2,
+        41,
+        124
+      ],
+      "pivot": [
+        21,
+        124
+      ],
+      "sheet": "idle"
+    },
+    "m_back_idle": {
+      "rect": [
+        777,
+        2,
+        62,
+        124
+      ],
+      "pivot": [
+        31,
+        124
+      ],
+      "sheet": "idle"
+    },
+    "front_walk0": {
+      "rect": [
+        932,
+        2,
+        66,
+        124
+      ],
+      "pivot": [
+        33,
+        124
+      ],
+      "sheet": "walk"
+    },
+    "front_walk1": {
+      "rect": [
+        1087,
+        2,
+        65,
+        122
+      ],
+      "pivot": [
+        32,
+        124
+      ],
+      "sheet": "walk"
+    },
+    "front_walk2": {
+      "rect": [
+        2,
+        130,
+        66,
+        123
+      ],
+      "pivot": [
+        33,
+        124
+      ],
+      "sheet": "walk"
+    },
+    "front_walk3": {
+      "rect": [
+        157,
+        130,
+        62,
+        123
+      ],
+      "pivot": [
+        31,
+        124
+      ],
+      "sheet": "walk"
+    },
+    "side_walk0": {
+      "rect": [
+        312,
+        130,
+        78,
+        123
+      ],
+      "pivot": [
+        38,
+        123
+      ],
+      "sheet": "walk"
+    },
+    "side_walk1": {
+      "rect": [
+        467,
+        130,
+        52,
+        123
+      ],
+      "pivot": [
+        30,
+        123
+      ],
+      "sheet": "walk"
+    },
+    "side_walk2": {
+      "rect": [
+        622,
+        130,
+        79,
+        123
+      ],
+      "pivot": [
+        36,
+        123
+      ],
+      "sheet": "walk"
+    },
+    "side_walk3": {
+      "rect": [
+        777,
+        130,
+        51,
+        123
+      ],
+      "pivot": [
+        29,
+        123
+      ],
+      "sheet": "walk"
+    },
+    "back_walk0": {
+      "rect": [
+        932,
+        130,
+        66,
+        123
+      ],
+      "pivot": [
+        33,
+        123
+      ],
+      "sheet": "walk"
+    },
+    "back_walk1": {
+      "rect": [
+        1087,
+        130,
+        64,
+        122
+      ],
+      "pivot": [
+        32,
+        123
+      ],
+      "sheet": "walk"
+    },
+    "back_walk2": {
+      "rect": [
+        2,
+        258,
+        66,
+        123
+      ],
+      "pivot": [
+        33,
+        123
+      ],
+      "sheet": "walk"
+    },
+    "back_walk3": {
+      "rect": [
+        157,
+        258,
+        63,
+        122
+      ],
+      "pivot": [
+        32,
+        123
+      ],
+      "sheet": "walk"
+    },
+    "front_run0": {
+      "rect": [
+        312,
+        258,
+        71,
+        121
+      ],
+      "pivot": [
+        36,
+        121
+      ],
+      "sheet": "run"
+    },
+    "front_run1": {
+      "rect": [
+        467,
+        258,
+        76,
+        113
+      ],
+      "pivot": [
+        38,
+        121
+      ],
+      "sheet": "run"
+    },
+    "front_run2": {
+      "rect": [
+        622,
+        258,
+        69,
+        118
+      ],
+      "pivot": [
+        34,
+        121
+      ],
+      "sheet": "run"
+    },
+    "front_run3": {
+      "rect": [
+        777,
+        258,
+        74,
+        113
+      ],
+      "pivot": [
+        37,
+        121
+      ],
+      "sheet": "run"
+    },
+    "side_run0": {
+      "rect": [
+        932,
+        258,
+        96,
+        123
+      ],
+      "pivot": [
+        54,
+        124
+      ],
+      "sheet": "run"
+    },
+    "side_run1": {
+      "rect": [
+        1087,
+        258,
+        76,
+        117
+      ],
+      "pivot": [
+        39,
+        124
+      ],
+      "sheet": "run"
+    },
+    "side_run2": {
+      "rect": [
+        2,
+        386,
+        96,
+        124
+      ],
+      "pivot": [
+        55,
+        124
+      ],
+      "sheet": "run"
+    },
+    "side_run3": {
+      "rect": [
+        157,
+        386,
+        75,
+        118
+      ],
+      "pivot": [
+        38,
+        123
+      ],
+      "sheet": "run"
+    },
+    "back_run0": {
+      "rect": [
+        312,
+        386,
+        66,
+        123
+      ],
+      "pivot": [
+        33,
+        123
+      ],
+      "sheet": "run"
+    },
+    "back_run1": {
+      "rect": [
+        467,
+        386,
+        67,
+        103
+      ],
+      "pivot": [
+        34,
+        112
+      ],
+      "sheet": "run"
+    },
+    "back_run2": {
+      "rect": [
+        622,
+        386,
+        65,
+        123
+      ],
+      "pivot": [
+        32,
+        123
+      ],
+      "sheet": "run"
+    },
+    "back_run3": {
+      "rect": [
+        777,
+        386,
+        69,
+        110
+      ],
+      "pivot": [
+        34,
+        119
+      ],
+      "sheet": "run"
+    },
+    "front_work0": {
+      "rect": [
+        932,
+        386,
+        73,
+        114
+      ],
+      "pivot": [
+        37,
+        114
+      ],
+      "sheet": "work"
+    },
+    "front_work1": {
+      "rect": [
+        1087,
+        386,
+        71,
+        113
+      ],
+      "pivot": [
+        36,
+        113
+      ],
+      "sheet": "work"
+    },
+    "front_work2": {
+      "rect": [
+        2,
+        514,
+        71,
+        115
+      ],
+      "pivot": [
+        38,
+        115
+      ],
+      "sheet": "work"
+    },
+    "front_work3": {
+      "rect": [
+        157,
+        514,
+        73,
+        114
+      ],
+      "pivot": [
+        37,
+        114
+      ],
+      "sheet": "work"
+    },
+    "side_work0": {
+      "rect": [
+        312,
+        514,
+        61,
+        117
+      ],
+      "pivot": [
+        22,
+        117
+      ],
+      "sheet": "work"
+    },
+    "side_work1": {
+      "rect": [
+        467,
+        514,
+        65,
+        115
+      ],
+      "pivot": [
+        24,
+        115
+      ],
+      "sheet": "work"
+    },
+    "side_work2": {
+      "rect": [
+        622,
+        514,
+        65,
+        117
+      ],
+      "pivot": [
+        24,
+        117
+      ],
+      "sheet": "work"
+    },
+    "side_work3": {
+      "rect": [
+        777,
+        514,
+        58,
+        117
+      ],
+      "pivot": [
+        23,
+        117
+      ],
+      "sheet": "work"
+    },
+    "back_work0": {
+      "rect": [
+        932,
+        514,
+        70,
+        116
+      ],
+      "pivot": [
+        34,
+        116
+      ],
+      "sheet": "work"
+    },
+    "back_work1": {
+      "rect": [
+        1087,
+        514,
+        66,
+        113
+      ],
+      "pivot": [
+        28,
+        113
+      ],
+      "sheet": "work"
+    },
+    "back_work2": {
+      "rect": [
+        2,
+        642,
+        65,
+        117
+      ],
+      "pivot": [
+        28,
+        117
+      ],
+      "sheet": "work"
+    },
+    "back_work3": {
+      "rect": [
+        157,
+        642,
+        70,
+        115
+      ],
+      "pivot": [
+        34,
+        115
+      ],
+      "sheet": "work"
+    },
+    "front_aim": {
+      "rect": [
+        312,
+        642,
+        69,
+        124
+      ],
+      "pivot": [
+        34,
+        124
+      ],
+      "sheet": "combat"
+    },
+    "front_fire": {
+      "rect": [
+        467,
+        642,
+        72,
+        124
+      ],
+      "pivot": [
+        38,
+        124
+      ],
+      "sheet": "combat"
+    },
+    "front_hurt": {
+      "rect": [
+        622,
+        642,
+        70,
+        120
+      ],
+      "pivot": [
+        35,
+        120
+      ],
+      "sheet": "combat"
+    },
+    "front_fall": {
+      "rect": [
+        777,
+        642,
+        77,
+        95
+      ],
+      "pivot": [
+        38,
+        95
+      ],
+      "sheet": "combat"
+    },
+    "side_aim": {
+      "rect": [
+        932,
+        642,
+        95,
+        119
+      ],
+      "pivot": [
+        42,
+        119
+      ],
+      "sheet": "combat"
+    },
+    "side_fire": {
+      "rect": [
+        1087,
+        642,
+        75,
+        119
+      ],
+      "pivot": [
+        45,
+        119
+      ],
+      "sheet": "combat"
+    },
+    "side_hurt": {
+      "rect": [
+        2,
+        770,
+        73,
+        115
+      ],
+      "pivot": [
+        30,
+        115
+      ],
+      "sheet": "combat"
+    },
+    "side_fall": {
+      "rect": [
+        157,
+        770,
+        93,
+        92
+      ],
+      "pivot": [
+        46,
+        92
+      ],
+      "sheet": "combat"
+    },
+    "back_aim": {
+      "rect": [
+        312,
+        770,
+        70,
+        123
+      ],
+      "pivot": [
+        35,
+        123
+      ],
+      "sheet": "combat"
+    },
+    "back_fire": {
+      "rect": [
+        467,
+        770,
+        72,
+        124
+      ],
+      "pivot": [
+        39,
+        124
+      ],
+      "sheet": "combat"
+    },
+    "back_hurt": {
+      "rect": [
+        622,
+        770,
+        64,
+        118
+      ],
+      "pivot": [
+        32,
+        118
+      ],
+      "sheet": "combat"
+    },
+    "back_fall": {
+      "rect": [
+        777,
+        770,
+        83,
+        93
+      ],
+      "pivot": [
+        42,
+        93
+      ],
+      "sheet": "combat"
+    },
+    "front_smash_ready": {
+      "rect": [
+        932,
+        770,
+        90,
+        121
+      ],
+      "pivot": [
+        46,
+        121
+      ],
+      "sheet": "special"
+    },
+    "front_smash_hit": {
+      "rect": [
+        1087,
+        770,
+        92,
+        113
+      ],
+      "pivot": [
+        46,
+        113
+      ],
+      "sheet": "special"
+    },
+    "front_revive": {
+      "rect": [
+        2,
+        898,
+        88,
+        98
+      ],
+      "pivot": [
+        44,
+        98
+      ],
+      "sheet": "special"
+    },
+    "front_down": {
+      "rect": [
+        157,
+        898,
+        140,
+        54
+      ],
+      "pivot": [
+        70,
+        40
+      ],
+      "sheet": "special"
+    },
+    "side_smash_ready": {
+      "rect": [
+        312,
+        898,
+        79,
+        118
+      ],
+      "pivot": [
+        44,
+        118
+      ],
+      "sheet": "special"
+    },
+    "side_smash_hit": {
+      "rect": [
+        467,
+        898,
+        90,
+        109
+      ],
+      "pivot": [
+        45,
+        109
+      ],
+      "sheet": "special"
+    },
+    "side_revive": {
+      "rect": [
+        622,
+        898,
+        109,
+        97
+      ],
+      "pivot": [
+        46,
+        97
+      ],
+      "sheet": "special"
+    },
+    "side_down": {
+      "rect": [
+        777,
+        898,
+        147,
+        51
+      ],
+      "pivot": [
+        73,
+        38
+      ],
+      "sheet": "special"
+    },
+    "back_smash_ready": {
+      "rect": [
+        932,
+        898,
+        85,
+        124
+      ],
+      "pivot": [
+        44,
+        124
+      ],
+      "sheet": "special"
+    },
+    "back_smash_hit": {
+      "rect": [
+        1087,
+        898,
+        84,
+        113
+      ],
+      "pivot": [
+        42,
+        113
+      ],
+      "sheet": "special"
+    },
+    "back_revive": {
+      "rect": [
+        2,
+        1026,
+        93,
+        101
+      ],
+      "pivot": [
+        26,
+        101
+      ],
+      "sheet": "special"
+    },
+    "back_down": {
+      "rect": [
+        157,
+        1026,
+        151,
+        50
+      ],
+      "pivot": [
+        75,
+        38
+      ],
+      "sheet": "special"
+    }
+  },
+  "image": "kay_hd_atlas.png"
+}

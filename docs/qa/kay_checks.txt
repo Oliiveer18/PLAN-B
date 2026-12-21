@@ -1,0 +1,9 @@
+Kay HD, Canvas QA (Node), 21/12/2026
+66 unique source poses; native atlas 1240×1152; reproducible PNG/JSON/JS (SHA-256 identical).
+72 directional state cases; idle blink, gait alternation, simulation clock and legacy fallback verified.
+Visual state, depth and atlas checks passed.
+8/8 display targets reachable, targeted and looted; 3/3 horizontal second tiles select the same object; original total loot preserved.
+7/7 asset checks passed.
+72 paired deterministic simulations (same RNG, 3 targets x 3 styles x 8 seeds, Kay/Vega/Brisa/Tano) identical in result, map loot, crew positions/HP and stats against a2be206cf44cae607c8b8f38a02b0032b2bab20e.
+Canvas renderer QA complete; broken/empty states captured; prop states, other levels and chase smoke checked.
+kay_scene_14_near.png: actual Canvas render with Kay HD; same seed/time as scene_14_near.png (previous legacy character). Not browser or iPhone.

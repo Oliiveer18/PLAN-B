@@ -9,3 +9,10 @@
 - `render_qa.cjs` ejercita las 12 imágenes de estado sobre una escena de prueba controlada. `display_layout.png` es un render de esa escena sin personajes, no una partida.
 - Capturas obtenidas con @napi-rs/canvas, no navegador. Tipografía y HUD no validados. El renderer de Node no reproduce exactamente el rasterizador ni las fuentes de Safari.
 - Pendiente: iPhone real, ritmo, tactilidad, PWA, rendimiento. El proyecto aún se ve claramente por debajo de la referencia; la diferencia más grande es la calidad de personajes y paredes. No se declara nivel comercial alcanzado.
+
+## Kay HD
+- `tests/test_kay.js`: 66 poses y 72 casos direccionales; comprueba el reloj de simulación, alternancia de paso, parpadeo y fallback.
+- `tests/kay_animation_preview.cjs`: demostración controlada del renderizador Canvas real con idle, movimiento, tareas, combate, daño, caída y rescate; compara contra legacy. No es una grabación de partida.
+- Las capturas anteriores de esta página corresponden a la fase de vitrinas y muestran al Kay legacy.
+- Pendiente validar en Safari/iPhone real, incluido el rendimiento; no se declara 60 FPS sostenidos.
+- `docs/qa/kay_scene_14_near.png`: render posterior a Kay HD, misma semilla y tiempo que `scene_14_near.png`. `docs/qa/kay_checks.txt`: resultados comprobados de atlas, simulación y Canvas.

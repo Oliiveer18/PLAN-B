@@ -212,16 +212,18 @@
   /* ================= daño / disparos ================= */
   function damage(s, tgt, dmg, from, kind) {
     if (tgt.hp <= 0) return; tgt.hp -= dmg;
+    if (kind === 'thief') tgt.lastHurtT = s.t;
     s.spark(tgt.x, tgt.y - 3, '#ff4d6a', 4, 30, .35);
     if (tgt.hp > 0) return;
     if (kind === 'thief') {
-      tgt.state = 'down'; tgt.hp = 0; tgt.task = null; tgt.path = null; tgt.work = null; s.stats.downs++;
+      tgt.state = 'down'; tgt.downT = s.t; tgt.hp = 0; tgt.task = null; tgt.path = null; tgt.work = null; s.stats.downs++;
       if (tgt.bag.length) { s.drops.push({ x: tgt.x, y: tgt.y, items: tgt.bag, claimed: null }); tgt.bag = []; }
       s.emit('down', { x: tgt.x, y: tgt.y }); s.slowT = 1.2; s.shake_(4);
       s.say(tgt.name + ' ha caído!', 'bad'); s.float(tgt.x, tgt.y - 10, '¡CAÍDO!', '#ff4d6a');
     } else { tgt.state = 'ko'; tgt.koT = 999; s.stats.kos++; s.spark(tgt.x, tgt.y, '#ffffff', 5, 25, .3); }
   }
   function fire(s, from, to, dmg, acc, color, kind) {
+    from.lastShotT = s.t; // presentation-only recoil timestamp
     var d = dist(from.x, from.y, to.x, to.y), hit = s.rnd() < acc * (1 - clamp(d / (16 * TS), 0, 1) * .55);
     var ex = to.x + (hit ? 0 : (s.rnd() - .5) * 18), ey = to.y + (hit ? 0 : (s.rnd() - .5) * 18);
     s.bullets.push({ x1: from.x, y1: from.y - 3, x2: ex, y2: ey - 3, life: .1, max: .1, color: color });
@@ -649,7 +651,7 @@
       case 'recover': {
         var dr = t.ref;
         if (dist(th.x, th.y, dr.x, dr.y) < 8) {
-          dr.items.forEach(function (i) { th.bag.push(i); }); s.drops.splice(s.drops.indexOf(dr), 1); s.float(th.x, th.y - 10, 'RECUPERADO', '#7dff6a'); releaseTask(s, th);
+          dr.items.forEach(function (i) { th.bag.push(i); }); th.pickupT=s.t; s.drops.splice(s.drops.indexOf(dr), 1); s.float(th.x, th.y - 10, 'RECUPERADO', '#7dff6a'); releaseTask(s, th);
         } else moveThief(s, th, dr.x, dr.y, dt, 1.1);
         return;
       }
@@ -657,7 +659,7 @@
   }
 
   function finishWork(s, th) {
-    var w = th.work, t = th.task; th.work = null; th.state = 'idle';
+    var w = th.work, t = th.task; if(w.kind==='smash')th.lastSmashT=s.t; th.work = null; th.state = 'idle';
     switch (w.kind) {
       case 'lock': {
         s.tiles[w.ty][w.tx] = 'o'; s.solid[w.ty * W + w.tx] = 0; s.opaque[w.ty * W + w.tx] = 0; s.spark(w.x, w.y, '#ffd23f', 8, 30, .4);
