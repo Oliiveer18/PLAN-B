@@ -1,15 +1,21 @@
 # PLAN B · Atracos pixel
 
-Juego de atracos en pixel art. Tu banda actúa sola; tú das órdenes cuando hace falta.
+Juego original de atracos en pixel art para navegador/PWA. Tu banda actúa autónomamente; tú das órdenes cuando hace falta.
 
-## Jugar en iPhone (pantalla completa)
-1. Abre la URL de GitHub Pages en Safari.
-2. Compartir → **Añadir a pantalla de inicio**.
-3. Ábrelo desde el icono: se ve a pantalla completa y funciona sin conexión.
+**Jugar:** [GitHub Pages](https://oliiveer18.github.io/PLAN-B/). Runtime v14: Kay HD modular, 75 poses, caída y recuperación. El resto de la reconstrucción visual continúa en fases.
+
+## Continuar el proyecto
+
+Leer primero **[CONTINUIDAD.md](docs/CONTINUIDAD.md)** (documento maestro). Resume decisiones, arquitectura, estado confirmado, pruebas, limitaciones y siguiente tarea. Después consultar [ESTADO](docs/ESTADO.md), [ROADMAP](docs/ROADMAP.md), [dirección artística](docs/ART_DIRECTION.md), [pipeline](docs/ASSET_PIPELINE.md) y [QA](docs/VISUAL_QA.md).
+
+## iPhone (pantalla completa)
+1. Abre GitHub Pages en Safari, en horizontal.
+2. Compartir → **Añadir a pantalla de inicio** → abrir desde el icono.
+3. El proyecto dispone de manifest y precache PWA; la instalación, funcionamiento offline y fluidez están pendientes de validar en un iPhone real. No borrar datos del sitio sin respaldar el progreso.
 
 ## Controles
 - Toca un ladrón (o su tarjeta) y luego un objeto, empleado, guardia, el coche o el suelo para darle una orden.
 - **Señuelo**, **Plan B**, **II** (pausa táctica), ×1/×2/×3 y **Vista** (seguir / cerca / todo).
 
-## Kay HD
-75 poses corporales de Kay, equipamiento modular con sprites independientes, movimiento, caída e incorporación sincronizados con la simulación. Consultar `docs/ESTADO.md` y `docs/ASSET_PIPELINE.md` para detalles y pruebas.
+## Desarrollo y QA
+Web estática sin build ni servidor de juego; `python3 -m http.server 8000` desde raíz para inspección local. Python y Node solo se usan para producción y validación. En entorno de desarrollo capaz: `python3 -m pip install -r tools/ia/requirements.txt` y `bash tests/run_checks.sh`. Canvas QA y comparación determinista se detallan en CONTINUIDAD. No medir rendimiento en el Mac de Venyi.

@@ -1,12 +1,14 @@
 # Estado · 21 diciembre 2026 — Fase 1 · Kay HD modular · caída y recuperación
 
-## Confirmado en esta entrega
+> Estado vigente v14. Para retomar el trabajo, leer primero [CONTINUIDAD.md](CONTINUIDAD.md).
+
+## Confirmado en entregas anteriores y conservado en v14
 - Densidad visual predeterminada: **60 píxeles reales por casilla** (2400 × 1320), simulación de 10 unidades/casilla y geometría artística legacy de 30 unidades/casilla.
 - Las vitrinas verticales pasan de 120 × 110 a 84 × 77 px de cuerpo: reducción del 30% lineal, con margen separado para cristales. Cuatro unidades.
 - Tres vitrinas horizontales (105 × 69 px, dos casillas de huella) y un pedestal de diamante (38 × 84 px, una casilla de huella). Proporciones de la fuente respetadas, sin deformar. Cada modelo dispone de cuatro estados con pivote común. Las dos variantes nuevas mantienen cristal roto al quedar vacías.
 - Ocho objetivos de joyas en total, con mismo valor, peso y tiempo de saqueo. Se liberan cinco casillas sólidas; ruta de aproximación, órdenes manuales, selección, destellos, luces y efectos de rotura usan el centro correspondiente. Sin cambios en casino/banco ni economía.
 - A1: palmeras, cajas intactas/saqueadas y apliques; ordenación por profundidad Y y luces decorativas. El pedestal fijo de A1 queda como referencia; el interactivo usa el atlas nuevo de cuatro estados.
-- Conversión reproducible, alfa binario, metadatos de atlas y fallback. Reloj de rotura sincronizado con simulación. Nuevo precache PWA v11.
+- Conversión reproducible, alfa binario, metadatos de atlas y fallback. Reloj de rotura sincronizado con simulación. El precache v11 correspondió a este hito; el vigente es v14.
 
 ## Kay HD
 - Kay sustituye su antiguo sprite por un atlas nativo de 75 poses originales (8 láminas fuente), con anclaje común de pies y tres vistas, lateral reflejada para el cuarto sentido.
@@ -31,4 +33,9 @@
 - La vitrina vertical vacía original vuelve a mostrar cristal intacto: falta corregir ese arte. En horizontales/pedestal el vidrio roto persiste.
 - Cámara mural A1 pendiente: requiere orientación compatible con las cámaras giratorias.
 - Validar Safari/iPhone real en horizontal (HUD, toques, fluidez, PWA offline). No se ha medido rendimiento en ningún dispositivo real.
-- Siguiente: validar Kay a tamaño real en iPhone, extender la identidad HD a Vega y al resto de la banda; arquitectura modular y suelo de joyería.
+- Siguiente: validar Kay a tamaño real en iPhone cuando se pueda; preparar comparación visual Vega actual/HD antes de generar sus animaciones e integrar, generalizar atlas y sockets de personajes, terminar arquitectura modular y suelo de joyería.
+
+## Cierre de continuidad
+- GitHub Pages de runtime v14 (`222bfa81ded72288489846696e130cb60089a14f`) confirmado con Actions exitoso.
+- Nuevas herramientas de QA ejecutadas sin modificar el runtime: `tests/run_checks.sh`, `tests/test_project.cjs`, `tests/test_kay_asset.py` y `tests/test_sim_equivalence.cjs`.
+- 31 rutas precache verificadas, reconstrucción aislada byte a byte del atlas corporal, 7+1 tests de assets, 100 casos Kay, 8/8 objetivos, rescate real de prueba y 72 partidas deterministas idénticas a v13. No son pruebas Safari/iPhone ni benchmark.

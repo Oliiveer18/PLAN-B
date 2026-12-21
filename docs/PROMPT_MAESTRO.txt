@@ -1,3 +1,6 @@
+ARCHIVO HISTÓRICO — Prompt inicial de reconstrucción visual.
+El documento maestro vigente para comenzar otra sesión es docs/CONTINUIDAD.md. La arquitectura modular, densidad 60 px/casilla, Kay HD y las decisiones de pruebas allí descritas sustituyen cualquier instrucción previa contradictoria.
+
 PROMPT MAESTRO — RECONSTRUCCIÓN ARTÍSTICA INTEGRAL DEL VIDEOJUEGO
 1. Misión principal
 Asume la responsabilidad completa de la producción artística y técnica de este videojuego.

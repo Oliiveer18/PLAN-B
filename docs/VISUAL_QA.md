@@ -1,4 +1,4 @@
-# Control de calidad visual: Fase 0 + A1 HD + vitrinas proporcionadas
+# Control de calidad visual: cronología de Fase 0 a Kay v14
 
 - `docs/qa/density_comparison.png`: prueba aislada de 30/40/60 con igual tamaño en pantalla. El oro, las hojas y el cristal son claramente más legibles a 60. No es captura del juego.
 - `docs/qa/before_displays_near.png` y `scene_14_near.png`: antes/después ejecutando el renderizador Canvas real con la misma semilla y tiempo, sin DOM/HUD ni Safari.
@@ -11,8 +11,8 @@
 - Pendiente: iPhone real, ritmo, tactilidad, PWA, rendimiento. El proyecto aún se ve claramente por debajo de la referencia; la diferencia más grande es la calidad de personajes y paredes. No se declara nivel comercial alcanzado.
 
 ## Kay HD
-- `tests/test_kay.js`: 66 poses y 72 casos direccionales; comprueba el reloj de simulación, alternancia de paso, parpadeo y fallback.
-- `tests/kay_animation_preview.cjs`: demostración controlada del renderizador Canvas real con idle, movimiento, tareas, combate, daño, caída y rescate; compara contra legacy. No es una grabación de partida.
+- En v12, `tests/test_kay.js`: 66 poses y 72 casos direccionales; comprueba el reloj de simulación, alternancia de paso, parpadeo y fallback.
+- `tests/kay_animation_preview.cjs`: demostración controlada del renderizador Canvas real con idle, movimiento, tareas, combate, daño, caída y rescate; la comparación con legacy se hizo en el checkpoint de densidad/Kay anterior. No es una grabación de partida.
 - Las capturas anteriores de esta página corresponden a la fase de vitrinas y muestran al Kay legacy.
 - Pendiente validar en Safari/iPhone real, incluido el rendimiento; no se declara 60 FPS sostenidos.
 - `docs/qa/kay_scene_14_near.png`: render posterior a Kay HD, misma semilla y tiempo que `scene_14_near.png`. `docs/qa/kay_checks.txt`: resultados comprobados de atlas, simulación y Canvas.
@@ -27,3 +27,8 @@
 - `tests/test_kay_recovery.js`: orden de rescate real sobre una simulación controlada, incorporación con asistencia, posición fija y 40 % de vida restaurada; marca visual registrada.
 - `tests/kay_recovery_preview.cjs`: 146 frames del renderizador real (prueba de estados), incluidos los 12 sprites nuevos. `docs/qa/kay_unconscious.png` y `kay_recovering.png`: capturas de la demostración, no juego grabado. `dead` solo existe como recurso visual.
 - Sin cambio de mecánicas; iPhone real sigue pendiente.
+
+## Herramientas de continuidad
+- `bash tests/run_checks.sh` reúne las pruebas rápidas y sintaxis; `test_project.cjs` verifica 31 rutas del precache y scripts/iconos (no prueba offline real); `test_kay_asset.py` recompone en temporal y comprueba bytes PNG/JSON/JS, alfa y metadatos.
+- `test_sim_equivalence.cjs BASELINE [CANDIDATE]`: 72 partidas emparejadas con RNG fijo; ver `docs/CONTINUIDAD.md`.
+- Se ejecutaron con éxito contra v13 tras preparar el handoff; código de juego y assets v14 no se modificaron en este cierre.

@@ -1,8 +1,8 @@
 # PLAN B · Plan visual para terminar el juego con la IA de imágenes
 
-> **Actualización 21/12/2026:** Fase 0 y prueba A1 HD integradas. Densidad predeterminada 60 px/casilla (2400×1320). Para estado, orden de trabajo y proceso vigentes, consultar ESTADO.md, ROADMAP.md y ASSET_PIPELINE.md. Las fases y prompts de este documento son catálogo de producción, no el orden obligatorio. A1 ya procesada: palmera, cajas y aplique en juego; pedestal interactivo integrado con su atlas de estados; cámara mural pendiente de diseño de integración. Mantener fuente original, proporciones y pivotes. La referencia de ambiente y calidad es joyeria_referencia.png; la lámina de vitrinas es ancla de materiales.
+> **Catálogo vigente de producción (21/12/2026).** Leer [CONTINUIDAD.md](CONTINUIDAD.md) primero. Fase 0 + vitrinas proporcionadas + A1 activos; Kay HD v14 integrado con 75 poses corporales y equipo modular. La densidad es 60 px/casilla, 2400×1320. Las fases y prompts de este catálogo no son el orden obligatorio. A1 ya procesada (cámara mural pendiente). Usar el estándar de Kay actual y material de vitrinas; no volver a generar su identidad de cero.
 
-Documento de trabajo. Lo sigue la IA de imágenes (la que generó las vitrinas) junto con Claude.
+Catálogo de producción artística; el agente de implementación gestiona generación, selección, conversión, integración y QA de principio a fin.
 Objetivo: que todo el juego tenga el nivel visual de las vitrinas nuevas (`assets/ref/ia/vitrinas_lamina1_elegida.png`) o mejor.
 
 ---------------------------------------------------------------------
@@ -14,14 +14,14 @@ Objetivo: que todo el juego tenga el nivel visual de las vitrinas nuevas (`asset
 - Entrega láminas PNG con las piezas separadas sobre fondo de croma (ver sección 3).
 - Mantiene SIEMPRE el estilo de la lámina ancla (las vitrinas elegidas).
 
-**Claude**
-- Convierte cada lámina a píxeles reales y paleta cerrada (`tools/ia/conv.py`).
+**Agente de implementación**
+- Convierte cada lámina a píxeles reales con alfa duro, preservando colores intencionales (`tools/ia/conv.py`).
 - Integra las piezas en el motor: atlas, tamaños, orden de dibujo, luz, sombras, animación.
-- Prueba en pantalla de iPhone horizontal y compara con la referencia.
+- Prueba con render real disponible y compara con la referencia; valida iPhone horizontal solo si se dispone de un dispositivo.
 - Dice con honestidad qué falta o qué no se ha probado.
 
 **Usuario**
-- Pasa las láminas de la IA a Claude (una cada vez) y decide qué pieza va después.
+- Revisa comparativas y aprueba decisiones de identidad o calidad; no necesita preparar ni recortar láminas manualmente.
 
 ---------------------------------------------------------------------
 
@@ -45,22 +45,22 @@ Paleta guía: oro (#d4a037 a #ffe08a), madera (#2a1c14 a #7a4b2a), burdeos (#5a0
 
 ## 2. Escala (importante)
 
-El motor usa casillas. **1 casilla = 60 píxeles nativos de render**. Las medidas de la tabla son del sistema legacy de 30: multiplicar píxeles de producción por 2 en los nuevos atlas, conservando el tamaño en casillas.
+El motor usa casillas. **1 casilla = 60 píxeles nativos de render**. La tabla indica medidas nativas orientativas del arte de producción activo, no la huella de colisión.
 En cada prompt hay que dar el tamaño RELATIVO en casillas para que las piezas casen entre sí.
 
 | Pieza | Tamaño en casillas (ancho x alto) | Píxeles finales aprox. |
 |---|---|---|
-| Vitrina vertical | 1,4 × 1,28 | 42 × 38,5 |
-| Vitrina horizontal | 1,75 × 1,15 | 52,5 × 34,5 |
-| Pedestal interactivo | 0,63 × 1,4 | 19 × 42 |
-| Personaje | 0,9 x 1,8 | marco 64 x 64 |
-| Mostrador con caja | 1,2 x 1 | 36 x 30 |
-| Palmera con maceta | 1 x 1,8 | 30 x 54 |
-| Coche (vista cenital) | 1,2 x 2 | 36 x 60 |
-| Caja fuerte | 1 x 1 | 30 x 30 |
-| Puerta de local | 1 x 1,4 | 30 x 42 |
+| Vitrina vertical | 1,4 × 1,28 | 84 × 77 |
+| Vitrina horizontal | 1,75 × 1,15 | 105 × 69 |
+| Pedestal interactivo | 0,63 × 1,4 | 38 × 84 |
+| Kay de pie | ~2,07 de altura | ~124 px de altura; ancho variable según pose |
+| Mostrador con caja | ~1 x 1 | consultar atlas A1 (misma huella) |
+| Palmera con maceta | 1 x 1,8 | ~60 x 108 máx. de producción |
+| Coche (vista cenital) | 1,2 x 2 | ~72 x 120 objetivo (pendiente HD) |
+| Caja fuerte | 1 x 1 | ~60 x 60 objetivo (pendiente HD) |
+| Puerta de local | 1 x 1,4 | ~60 x 84 objetivo (pendiente HD) |
 
-Regla: **cuanto menor sea el objeto, más simple debe ser el dibujo**. Si cabe en 30 px, no pedir detalles finos.
+Regla: **cuanto menor sea el objeto, más simple debe ser el dibujo**. Si cabe en pocos píxeles, no pedir detalles finos.
 
 ---------------------------------------------------------------------
 
@@ -78,12 +78,12 @@ Regla: **cuanto menor sea el objeto, más simple debe ser el dibujo**. Si cabe e
 
 ## 4. Proceso para cada lámina
 
-1. Usuario pega la **lámina ancla** (vitrinas) como imagen de estilo y el prompt de la lámina.
+1. El agente usa la **lámina ancla** (vitrinas o personaje HD canónico) como imagen de estilo y prepara el prompt.
 2. IA de imágenes genera. Antes de enviar, revisar la lista de control (sección 8).
-3. Usuario manda la lámina a Claude.
+3. El agente revisa la lámina, descarta errores y conserva la fuente original.
 4. Convertir con `python3 tools/ia/conv.py lámina.png CONFIG.json salida.png --js js/metadatos_atlas.js`; ver ASSET_PIPELINE.md para configuración de densidad y pivotes.
-5. Claude integra la pieza en el motor y prueba con capturas de iPhone horizontal.
-6. Claude actualiza el artefacto y manda capturas antes/después.
+5. El agente integra la pieza y prueba con Canvas real; si hay iPhone, valida en ese dispositivo.
+6. El agente actualiza el proyecto y muestra capturas o demos antes/después, claramente etiquetadas.
 7. Se corrige lo que falle (regenerar solo la pieza mala, nunca toda la lámina si no hace falta).
 
 Una lámina → una integración → una validación. No acumular.
@@ -130,7 +130,7 @@ gold inlay border strip; (3) wall panel in deep teal with gold moldings, 2 units
 wall panel with a gold diamond-shaped plaque; (5) wall base corner piece in dark wood with gold trim;
 (6) glass shop window segment with warm interior glow, 2 units wide.
 ```
-Nota: las piezas seamless (suelo) son lo más difícil para una IA. Si salen con costuras, Claude las repara o las genera por código.
+Nota: las piezas seamless (suelo) son lo más difícil para una IA. Si salen con costuras, el agente de implementación las repara o las genera por código.
 
 **A3 · Exterior y calle**
 ```
@@ -162,23 +162,23 @@ sparkles, frame 6 a last few shards falling. Transparent look, crisp highlights.
 
 ### Fase B · Personajes
 
-**Decisión previa (importante):** KAY es el único personaje ya terminado, dibujado por piezas (`assets/kay_atlas.png`) y NO tiene el estilo pintado de las vitrinas.
-Hay dos caminos:
-1. (Recomendado) La IA regenera a KAY con el nuevo estilo y todos los demás se hacen igual.
-2. Se mantiene KAY y los demás se adaptan a su hoja de referencia (`assets/ref/kay_referencia.png`).
+**Decisión consolidada:** Kay ya es HD (75 poses), y es el estándar de producción. Empezar por la comparación de Vega. Respetar identidad diferenciada, altura comparable (~124 px nativos para Kay de pie) y estilo. Cuerpo sin equipamiento intercambiable; usar `equipment.js` y sockets de mano/bolsa por personaje. No pedir armas o herramientas incrustadas en las poses.
 
-**B1 · Hoja de personaje (una por personaje)**: KAY, VEGA, BRISA, TANO, NICO.
+**B1 · Producción por personaje**: comparar identidad previa/HD antes de generar el set completo. Varias láminas consistentes para idle, caminar, correr, trabajar, manos vacías de combate/interacción y recuperación. Ejemplo de bloque adicional para prompts (adaptar a cada hoja):
 ```
-Character sheet of [NOMBRE: descripción, ropa, máscara, color de banda], heist game, height 1.8 units.
-Row 1: front, back, right-side view, standing idle. Row 2: right-side walk cycle, 4 frames.
-Row 3: side run cycle 4 frames, working/lockpicking pose, aiming pose with pistol.
-Row 4: 6 face expressions in a bust crop (neutral, smirk, angry, scared, shouting, focused).
-Same proportions and same pixel-art style in every frame.
+Same approved original character identity and painted pixel-art style, full body, consistent
+clothing, silhouette and proportions. Three directional rows: front, right-side profile,
+back (left side mirrored in runtime). Empty hands for independently composited equipment.
+Distinct key poses with alternating feet in the locomotion cycles; no duplicated contact poses.
+Aiming, recoil and striking poses hold invisible grips, NO guns, tools, hammers or accessories
+in hands. Fall off-balance, sprawled unconscious (not curled up sleeping), braced get-up and
+reserved completely inert pose, non-graphic. Pure magenta #FF00FF, generous cell margins,
+no floor, cast shadow, text or cropped limbs. Keep approved character unchanged.
 ```
-Consistencia entre fotogramas: pedir siempre la misma lámina entera, no frames sueltos. Si la IA no mantiene la consistencia en la animación, avisar a Claude: la animación se interpola con 2 poses clave y movimiento por código.
+Consultar `ASSET_PIPELINE.md` y `CONTINUIDAD.md` para conversión, validación y capas. No declarar 60 FPS ni inventar fotogramas: revisar ciclos con el renderizador real y marcar límites.
 
 **B2 · Personal del local y policía**: empleado (3 variantes), guardia de seguridad, policía, SWAT, rival de banda.
-Misma estructura que B1 pero con menos filas (idle 3 direcciones + caminar 4 frames + caído/KO).
+Adaptar a las acciones existentes, con menos poses si procede, siempre cuerpo y equipo separados.
 
 **B3 · Civiles** (opcional, ambiente): 6 transeúntes distintos.
 
@@ -202,7 +202,7 @@ Carretera nocturna, coches civiles (6 colores), patrullas, pórticos de matrícu
 
 ---------------------------------------------------------------------
 
-## 7. Lo que hace Claude con cada lámina (referencia técnica)
+## 7. Lo que hace el agente de implementación con cada lámina (referencia técnica)
 
 1. `python3 tools/ia/conv.py INPUT.png CONFIG.json OUTPUT.png --js js/metadatos_atlas.js`
    - Croma configurable o alfa, detección de caja por celda, escala propia por recurso y compartida entre estados, pivotes comunes. PNG+JSON+JS. Ver ASSET_PIPELINE.md.
@@ -228,7 +228,7 @@ Actual: escena y capa final de 2400×1320 (60 px/casilla); luces y viñeta perma
 - [ ] Tamaños relativos correctos según la sección 2.
 - [ ] Detalle legible a 30–60 px de ancho (si no, simplificar).
 
-## 9. Lista de control después de integrar (Claude)
+## 9. Lista de control después de integrar (el agente de implementación)
 
 - [ ] Captura iPhone horizontal sin errores de código.
 - [ ] La pieza se ve nítida (sin bruma de bloom ni tinte encima).
