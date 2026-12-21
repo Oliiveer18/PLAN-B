@@ -16,3 +16,8 @@
 - Las capturas anteriores de esta página corresponden a la fase de vitrinas y muestran al Kay legacy.
 - Pendiente validar en Safari/iPhone real, incluido el rendimiento; no se declara 60 FPS sostenidos.
 - `docs/qa/kay_scene_14_near.png`: render posterior a Kay HD, misma semilla y tiempo que `scene_14_near.png`. `docs/qa/kay_checks.txt`: resultados comprobados de atlas, simulación y Canvas.
+
+## Kay modular (v13)
+- `tests/test_kay.js` verifica que las nueve poses antes armadas proceden de `modular_hands.png`, que los sockets se encuentran dentro de los recortes y que el equipo cambia sin cambiar el estado del cuerpo, además de caída, tareas y dirección.
+- `tests/kay_equipment_preview.cjs` compara 16 ejemplos con el render real y compara píxeles entre cuerpo vacío, pistola y compacta en la misma postura. `docs/qa/kay_equipment.png` es una composición de prueba, no una pantalla real de inventario.
+- Sin cambios de mecánicas; sigue pendiente iPhone real y la conversión de otros personajes.

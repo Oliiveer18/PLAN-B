@@ -5,3 +5,5 @@
 - Pendiente: rehacer Vega/Brisa/Tano/civiles/guardias/policías al nivel de KAY; retratos; estados de vitrina parciales; casino y banco con el mismo nivel.
 
 **Actualización 21/12/2026:** densidad objetivo y render activo 60 px/casilla, materiales anclados en vitrinas IA, referencia de escena original. Kay ya es HD; los demás personajes legacy siguen pendientes. No confundir densidad con FPS.
+
+**Regla de personajes modulares:** armas y herramientas nunca incrustadas en el atlas corporal. Diseñar manos vacías para agarres; los elementos se crean aparte con luz superior izquierda y silueta clara. La bolsa de botín se dibuja como accesorio independiente; la vestimenta canónica permanece en el cuerpo.

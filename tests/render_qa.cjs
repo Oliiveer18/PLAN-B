@@ -13,7 +13,7 @@ const {createCanvas,loadImage}=require('@napi-rs/canvas');
  deterministicMath.random=()=>{rng=(Math.imul(rng,1664525)+1013904223)|0;return(rng>>>0)/4294967296;};
  const ctx={console,Math:deterministicMath,Float32Array,Uint8Array,Int16Array,Array,Object,JSON,Date,document:{createElement:()=>createCanvas(1,1)},window:{devicePixelRatio:3}};
  ctx.globalThis=ctx; vm.createContext(ctx);
- for(const f of ['data','sim','visual_config','kay_atlas','kay_hd_atlas','vitrina_hd_atlas','props_atlas','display_variants_atlas','sprites','art','deco','scenes','render']){
+ for(const f of ['data','sim','visual_config','kay_atlas','kay_hd_atlas','vitrina_hd_atlas','props_atlas','display_variants_atlas','equipment','sprites','art','deco','scenes','render']){
    const file=path.join(root,'js',f+'.js'); if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),ctx,{filename:f});
  }
  const G=ctx.G; const sources={atlas:'kay_atlas.png',kayHD:'kay_hd_atlas.png',vit:'vitrina2_atlas.png',vitHD:'vitrinas_HD_atlas.png',props:'props_A1_atlas.png',displays:'display_variants_atlas.png'};

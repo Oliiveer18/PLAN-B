@@ -1,0 +1,9 @@
+Kay modular v13 · QA Canvas Node · 21/12/2026
+66 unique body poses (nine empty-hand replacements), version-2 atlas 1240×1161; PNG/JSON/JS reproducible byte-for-byte.
+72 direction/state cases: idle, movement, actions, damage, fall, mirrored sockets; equipment selection, hand/loot bag slots and fallback verified.
+16 rendered examples; comparing actual Canvas pixels confirms identical body pose with no gear, pistol or compact visual alternative and distinct layer outputs.
+262-frame animation showcase, 63 source poses exercised; menu portrait/title/hub OK.
+72 paired deterministic simulations (same RNG, 3 targets x 3 styles x 8 seeds) identical in result, map loot, crew positions/HP and stats against 9dab86a9ea39353fdda1799c57d8021915179c1e.
+Visual state, depth and atlas checks passed. 8/8 display targets reachable and looted; 3/3 horizontal second tiles select the same object; original total loot preserved.
+7/7 asset checks passed. Full Canvas smoke of jewelry states, other maps, chase and center hit-test passed.
+The prototype has interchangeable visual equipment only; no new weapon inventory/UI/damage mechanics. Device validation remains pending.

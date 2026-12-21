@@ -68,10 +68,9 @@
       }
     } else if (o.masked && (o.state==='fight'||o.gun)) {
       var recoil=o.shotAge>=0&&o.shotAge<.14;
-      // Front recoil art points sideways; retain forward aim and animate a
-      // brief recoil locally to keep the visual direction truthful.
-      key=dir+(recoil&&dir!=='front'?'_fire':'_aim');
-      if(recoil&&dir==='front'){sy=1.018;lift=1;}
+      // The new empty-hand recoil poses keep the same direction.
+      key=dir+(recoil?'_fire':'_aim');
+      if(recoil){sy=1.012;}
       state=recoil?'fire':'aim';
     } else if (o.state==='cowered'&&o.masked) { key=dir+'_fall';state='cowered'; }
     else {
@@ -82,13 +81,32 @@
     }
     return {key:key,flip:flip,scaleY:sy,lift:lift,angle:angle,state:state,dir:dir,blink:blink};
   };
-  function blitKay(c, pose, x, y, scale) {
+  // Resolve independent attachment descriptors. Coordinates are native art pixels
+  // relative to the body crop. All layers share the identical mirrored/scaled transform.
+  G.kayEquipmentLayers=function(o,pose){
+    if(!G.resolveKayEquipment||!pose)return [];
+    var meta=G.KAY_HD_ATLAS.sprites[pose.key],s=meta&&meta.sockets;
+    if(!s)return [];
+    var eq=G.resolveKayEquipment(o||{},pose),layers=[];
+    if(eq.bag&&s.bag)layers.push({item:'bag',variant:pose.dir,socket:s.bag,order:pose.dir==='back'?'over':'under',scale:Math.min(1.18,.92+Math.min(4,Number(o.bag)||1)*.055)});
+    if(eq.hand&&s.hand){
+      var raised=pose.key.indexOf('smash_ready')!==-1;
+      var variant=eq.hand==='hammer'&&pose.key.indexOf('smash_hit')!==-1?'hit_'+pose.dir:pose.dir;
+      layers.push({item:eq.hand,variant:variant,socket:s.hand,order:pose.dir==='back'&&!raised?'under':'over',scale:1});
+    }
+    return layers;
+  };
+  function blitKay(c, pose, x, y, scale, o) {
     if(!G.kayHDReady()||!pose)return false;
     var e=G.KAY_HD_ATLAS.sprites[pose.key];if(!e)return false;
     var r=e.rect,p=e.pivot,f=scale||1,d=G.KAY_HD_ATLAS.art_scale;
     c.save();c.imageSmoothingEnabled=false;
     c.translate(x,y-(pose.lift||0)*f/d);c.scale(pose.flip?-1:1,pose.scaleY||1);
-    c.drawImage(G.SPR.kayHD,r[0],r[1],r[2],r[3],-p[0]*f/d,-p[1]*f/d,r[2]*f/d,r[3]*f/d);
+    var layers=G.kayEquipmentLayers(o||{},pose),unit=f/d;
+    function drawLayer(layer){G.drawEquipmentSprite(c,layer.item,layer.variant,(layer.socket[0]-p[0])*unit,(layer.socket[1]-p[1])*unit,unit,layer.scale);}
+    layers.filter(function(a){return a.order==='under'}).forEach(drawLayer);
+    c.drawImage(G.SPR.kayHD,r[0],r[1],r[2],r[3],-p[0]*unit,-p[1]*unit,r[2]*unit,r[3]*unit);
+    layers.filter(function(a){return a.order==='over'}).forEach(drawLayer);
     // Native-pixel eyelid, only on the approved idle head frames.
     if(pose.blink&&pose.state==='idle'){
       var unit=f/d,dx=-p[0]*unit,dy=-p[1]*unit;
@@ -111,7 +129,7 @@
     if(!G.kayHDReady())return false;
     var pose=G.kayPose(o);if(!pose)return false;
     c.save(); c.setTransform(D,0,0,D,0,0);
-    var ok=blitKay(c,pose,Math.round(o.x*Z*D)/D,Math.round(o.y*Z*D)/D+1,1);
+    var ok=blitKay(c,pose,Math.round(o.x*Z*D)/D,Math.round(o.y*Z*D)/D+1,1,o);
     c.restore();return ok;
   };
   function frame(c, name, i, dx, dy, flip) {
@@ -130,7 +148,7 @@
     if (st === 'down') { name = pre + 'ko'; if (!G.KAY_ATLAS[name]) name = pre + 'idle'; rot = true; }
     else if (st === 'cowered') { name = G.KAY_ATLAS[pre + 'scared'] ? pre + 'scared' : pre + 'idle'; squash = .86; }
     else if (o.work) { name = pre + 'work'; i = Math.floor(T * 5 + (o.id ? o.id.length : 0)); }
-    else if (st === 'fight' || o.gun) { name = G.KAY_ATLAS[pre + 'aim'] ? pre + 'aim' : (G.KAY_ATLAS[pre + 'angry'] ? pre + 'angry' : pre + 'idle'); }
+    else if (st === 'fight' || o.gun) { name = pre + 'idle'; } // no baked weapon even in legacy fallback
     else if (moving) { var run = o.alarm || o.flee; name = pre + (run ? 'run' : 'walk'); i = Math.floor((o.walk || 0) * (run ? .6 : .86)); }
     else if (o.alarm && G.KAY_ATLAS[pre + 'worried']) { name = pre + 'worried'; }
     else { name = pre + 'idle'; i = Math.floor(T * 4 + (o.id ? o.id.charCodeAt(0) : 0)); }

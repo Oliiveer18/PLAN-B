@@ -8,7 +8,7 @@ const {createCanvas,loadImage}=require('@napi-rs/canvas');
  const root=path.resolve(__dirname,'..'),out=path.resolve(process.argv[2]||'kay-preview-frames');fs.mkdirSync(out,{recursive:true});
  const ctx={console,Math,Float32Array,Uint8Array,Int16Array,Array,Object,JSON,Date,document:{createElement:()=>createCanvas(1,1)},window:{devicePixelRatio:3}};
  ctx.globalThis=ctx;vm.createContext(ctx);
- for(const f of ['data','sim','visual_config','kay_atlas','kay_hd_atlas','vitrina_hd_atlas','props_atlas','display_variants_atlas','sprites','art','deco','scenes','render'])vm.runInContext(fs.readFileSync(path.join(root,'js',f+'.js'),'utf8'),ctx,{filename:f});
+ for(const f of ['data','sim','visual_config','kay_atlas','kay_hd_atlas','vitrina_hd_atlas','props_atlas','display_variants_atlas','equipment','sprites','art','deco','scenes','render'])vm.runInContext(fs.readFileSync(path.join(root,'js',f+'.js'),'utf8'),ctx,{filename:f});
  const G=ctx.G;
  for(const [key,file] of Object.entries({atlas:'kay_atlas.png',kayHD:'kay_hd_atlas.png',vit:'vitrina2_atlas.png',vitHD:'vitrinas_HD_atlas.png',props:'props_A1_atlas.png',displays:'display_variants_atlas.png'})){
    const im=await loadImage(path.join(root,'assets',file));for(const [k,v] of [['naturalWidth',im.width],['naturalHeight',im.height],['complete',true]])if(!im[k])Object.defineProperty(im,k,{value:v});G.SPR[key]=im;
@@ -29,17 +29,19 @@ const {createCanvas,loadImage}=require('@napi-rs/canvas');
  const segments=[
  {label:'Respiración y parpadeo',frames:31,make:t=>({state:'idle',simT:t+2.6})},
  {label:'Caminar',frames:24,make:t=>({state:'move',walk:t*26})},
+ {label:'Correr con bolsa independiente',frames:24,make:t=>({state:'move',alarm:true,walk:t*30,bag:3})},
  {label:'Correr',frames:24,make:t=>({state:'move',alarm:true,walk:t*30})},
  {label:'Manipular / abrir / hackear',frames:24,make:t=>({state:'idle',work:true,workKind:'hack',workTime:t})},
  {label:'Romper cristal',frames:24,make:t=>({state:'idle',work:true,workKind:'smash',workTime:t})},
  {label:'Apuntar y retroceso',frames:25,make:t=>({state:'fight',gun:true,shotAge:t%0.8})},
+ {label:'Cambiar equipo sin cambiar pose',frames:42,make:t=>({state:'fight',equipment:{hand:t<1.17?null:t<2.34?'pistol':'compact',bag:false}})},
  {label:'Daño y caída',frames:22,make:t=>t<.42?({state:'idle',hurtAge:t%0.29}):({state:'down',downAge:t-.42})},
  {label:'Auxiliar y recuperar',frames:22,make:t=>({state:'idle',work:true,workKind:'revive',workTime:t})}
  ];
  let n=0;const observed=new Set();
  for(const seg of segments)for(let f=0;f<seg.frames;f++){
    const t=f/12; c.fillStyle='#13202a';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#f6dca3';c.font='bold 25px sans-serif';c.fillText('KAY HD · '+seg.label,20,36);
-   c.font='15px sans-serif';c.fillStyle='#aebeca';c.fillText('Ciclos reales del renderizador · prueba controlada · 60 px por casilla',20,60);
+   c.font='15px sans-serif';c.fillStyle='#aebeca';c.fillText('Cuerpo y equipo en capas separadas · render real · prueba controlada',20,60);
    for(let i=0;i<3;i++){
      pc.setTransform(1,0,0,1,0,0);pc.drawImage(ground,0,0);pc.fillStyle='rgba(12,6,18,.30)';pc.beginPath();pc.ellipse(91,141,25,7,0,Math.PI*2);pc.fill();
      const o={id:'kay',x:91/6,y:141/6,face:[Math.PI/2,0,-Math.PI/2][i],masked:true,simT:t,...seg.make(t)};

@@ -1,4 +1,4 @@
-# Estado · 21 diciembre 2026 — Fase 1 · Kay HD animado
+# Estado · 21 diciembre 2026 — Fase 1 · Kay HD modular
 
 ## Confirmado en esta entrega
 - Densidad visual predeterminada: **60 píxeles reales por casilla** (2400 × 1320), simulación de 10 unidades/casilla y geometría artística legacy de 30 unidades/casilla.
@@ -12,7 +12,13 @@
 - Kay sustituye su antiguo sprite por un atlas nativo de 66 poses originales (6 láminas fuente), con anclaje común de pies y tres vistas, lateral reflejada para el cuarto sentido.
 - Idle con respiración y parpadeos, caminar/correr, manipular y saquear, romper cristal, apuntar/disparar, recibir daño, caída y estado derribado; asistencia y recogida. El reloj sigue la simulación (pausa y velocidad). Retrato, portada y guarida actualizados.
 - Los ciclos de movimiento y trabajo usan cuatro poses y movimientos secundarios calculados; hackeo, cerraduras, saqueo y taladro comparten el bucle de manipulación con distinto ritmo. Las vistas sin máscara tienen idle HD; otras acciones sin máscara conservan el fallback legacy. No implica animación dibujada a 60 FPS.
-- PWA precache v12. La sim conserva su lógica; los eventos visuales solo guardan marcas de tiempo.
+- PWA precache v13. La sim conserva su lógica; los eventos visuales solo guardan marcas de tiempo.
+
+## Kay modular (equipamiento)
+- Las seis poses de apuntar/retroceso y tres poses de preparación del martillo se redibujaron con manos vacías. El atlas corporal de 66 poses no incluye armas ni herramientas incrustadas. Se conservan las láminas anteriores como fuentes históricas, no se usan sus armas en el atlas activo.
+- `js/equipment.js`: biblioteca independiente de sprites nativos en mapas de píxeles, cacheados: pistola, variante compacta visual, martillo, escáner, ganzúa, taladro y bolsa. Metadatos de mano y bolsa por pose, dibujo bajo/sobre cuerpo, espejo y escala común. La bolsa aparece si hay botín; se oculta al caer.
+- Se elige el elemento por tarea; las armas se guardan al cambiar a otra acción. `weaponVisual` permite cambiar el aspecto del arma en combate sin alterar el cuerpo. No se añade todavía un inventario de armas, elección en UI, ni estadísticas de armas nuevas. La ropa/chaleco son parte del diseño corporal; la bolsa es independiente.
+- El equipo de los demás personajes sigue siendo el renderer legacy hasta su conversión.
 
 ## Pendiente
 - Resto de personajes de la banda y PNJ, arquitectura, suelo, escaparates, vehículos, UI y transiciones: siguen siendo principalmente legacy. Escalar el lienzo no aumenta su detalle nativo.
