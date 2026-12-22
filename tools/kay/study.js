@@ -102,44 +102,59 @@ function motion(t){
   return {n,weight,running,distance,left:n===2,aim:n===3};
 }
 function render(t){
+  const continuous=$('mode').selectedIndex===4;
+  const returning=continuous && t>=10;
+  if(continuous)t%=10;
+  const turning=continuous && t>=8.75 && t<9.05;
+  const facingLeft=returning!==(t>=9.05);
+  const r=continuous?kaySequence(t):null;
   const escape=$('mode').selectedIndex===3;
-  const sample=motion(escape?5+t%2.5:t);
+  const sample=continuous?{n:0,running:r.speed>155,left:facingLeft,aim:r.aim>.5,
+    distance:r.distance,weight:r.speed}:motion(escape?5+t%2.5:t);
   const {n,running,left,aim}=sample;
 
   const mode=$('mode').selectedIndex, rhythm=mode===2;
   out.imageSmoothingEnabled=false;
   out.fillStyle='#202232';out.fillRect(0,0,1080,510);
   out.font='bold 20px system-ui';out.fillStyle='#ffcb74';
-  out.fillText(escape?"KAY    /    CARRERA DE HUIDA":['01   REPOSO','02   MARCHA','03   CARRERA','04   MARCHA APUNTANDO'][n],22,32);
-  out.fillText(t.toFixed(2)+' s',963,32);
+  const label=turning?'GIRO':t<.6?'REPOSO':t<2.2?'MARCHA':t<2.9?'ACELERACIÓN':t<4.2?'HUIDA':
+    t<4.9?'FRENADA':t<5.1?'MARCHA':t<6.8?'MARCHA APUNTANDO':t<7.65?'ALTO':t<8.2?'BAJAR ARMA':'REPOSO';
+  out.fillText(continuous?label+'    /    '+Math.round(r.speed)+' px/s':escape?"KAY    /    CARRERA DE HUIDA":['01   REPOSO','02   MARCHA','03   CARRERA','04   MARCHA APUNTANDO'][n],22,32);
+  out.fillText((t+(returning?10:0)).toFixed(2)+' s',963,32);
   for(let i=0;i<2;i++){
     const a=540*i;
     const {weight,distance}=escape&&!i?runSample(t%2.5,1):sample;
-    const x=270+(left?-1:1)*(distance-(n?(running?198:108):0));
+    const travel=returning?860.8-distance:distance;
+    const camera=continuous?Math.round(travel*.78):0;
+    const x=continuous?165+travel-camera:270+(left?-1:1)*(distance-(n?(running?198:108):0));
     c.clearRect(0,0,180,148);c.imageSmoothingEnabled=false;
-    if(escape)hybrid(sprint(distance,weight,t),false,left,false);
+    if(turning){
+      G.drawKayHD(c,{masked:true,x:15,y:23,face:Math.PI/2,simT:t,state:'idle'});
+    }else if(continuous&&i)hybrid(r,false,left,false);
+    else if(escape)hybrid(sprint(distance,weight,t),false,left,false);
     else if((i&&!rhythm)||(!i&&mode===0))hybrid(skeleton(distance,weight,running,t,!i),aim,left,!i);
     else G.drawKayHD(c,{masked:true,x:15,y:23,face:left?Math.PI:0,simT:t,
       state:weight?'move':'idle',gun:aim,alarm:running,
       walk:distance/(i?(running?112:74)/(4*(running?2.45:3.1)):6)});
-    out.drawImage(scene,380,475,540,170,a,48,540,170);
+    out.drawImage(scene,380+camera,continuous?538:475,540,170,a,48,540,170);
     out.fillStyle='#210f2455';out.beginPath();out.ellipse(a+x,201,34,8,0,0,tau);out.fill();
     out.drawImage(layer,a+Math.round(x)-90,61);
     out.fillStyle='#151624';out.fillRect(a,218,538,292);
     out.fillStyle='#383646';out.fillRect(a,493,538,1);
     out.drawImage(layer,a+90,213,360,296);
-    out.fillStyle='#fff';out.fillText(escape?(i?'v16   +30 %':'Base'):i?(rhythm?'Ritmo':'v16'):(mode?'v14':'v15'),a+18,249);
+    out.fillStyle='#fff';out.fillText(continuous?(i?'v17':'v14'):escape?(i?'v16   +30 %':'Base'):i?(rhythm?'Ritmo':'v16'):(mode?'v14':'v15'),a+18,249);
     out.fillStyle='#a5a9bd';out.fillText('2×',a+486,249);
   }
   out.fillStyle='#36384c';out.fillRect(539,48,2,462);
 }
+$('mode').onchange=()=>{time=0};
 $('pause').onclick=()=>{$('pause').textContent=(playing=!playing)?'Pausa':'Reproducir'};
 $('bones').onclick=()=>{$('bones').textContent=(showBones=!showBones)?'Ocultar huesos':'Ver huesos'};
 $('time').oninput=e=>{time=+e.target.value;playing=false;$('pause').textContent='Reproducir'};
 Promise.all([atlas.decode(),scene.decode()]).then(()=>{
   let last=performance.now();
   function frame(now){
-    const duration=$('mode').selectedIndex===3?2.5:10;
+    const duration=[10,10,10,2.5,20][$('mode').selectedIndex];
     $('time').max=duration-.01;
     time=(time+(playing?(now-last)*.001*Number($('speed').value):0))%duration;
     last=now;$('time').value=time;render(time);requestAnimationFrame(frame);

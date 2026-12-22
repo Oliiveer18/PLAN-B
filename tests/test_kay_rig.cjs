@@ -75,3 +75,28 @@ for(let i=0;i<150;i++){
   const {distance,weight}=runSample(i/60);
   assert.deepEqual(skeleton(distance,weight,true,i/60),sprint(distance,weight,i/60));
 }
+
+// Scrub the v17 trip at 1 ms intervals, including both speed ramps.
+const {sequence}=require('../tools/kay/sequence');
+assert.equal(sequence(3).speed,228.8);
+assert.equal(sequence(6).speed,96);
+assert.equal(sequence(6).aim,1);
+assert.deepEqual(sequence(8).legs,sequence(10).legs);
+let prev=sequence(0),drift=0;
+for(let i=1;i<=10000;i++){
+  const now=sequence(i/1000);
+  assert(now.distance>=prev.distance-1e-8);
+  now.legs.forEach(({ankle,knee,tilt},j)=>{
+    const [x,y]=prev.legs[j].ankle;
+    assert(Math.hypot(ankle[0]-x,ankle[1]-y)<1.2);
+    for(const point of [now.hip,ankle])
+      assert(Math.abs(Math.hypot(knee[0]-point[0],knee[1]-point[1])-23)<1e-6);
+    for(const toe of [-9,24])
+      assert(ankle[1]+10*Math.cos(tilt)+toe*Math.sin(tilt)<.001);
+    if(y===-10 && ankle[1]===-10)
+      drift+=Math.abs(x+prev.distance-ankle[0]-now.distance);
+  });
+  prev=now;
+}
+console.log('Total planted ankle drift (px)',drift);
+assert(drift<.1);

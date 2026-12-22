@@ -35,8 +35,9 @@ function cargoLeg(hip,{knee,ankle,tilt},far){
 }
 function sleeve(r,far){
   const swing=far?-r.swing:r.swing;
-  const angle=.06+r.bend*.20+swing-(r.sprint||0)*.43;
-  const flex=.16+r.bend-.16*swing;
+  const raise=r.aim||0;
+  const angle=(1-raise)*(.06+r.bend*.20+swing-(r.sprint||0)*.43)-raise*(far?1.13:1.28);
+  const flex=(1-raise)*(.16+r.bend-.16*swing)+raise*(far?.89:.53);
   c.save(); c.translate(far?3:-2,-23); c.rotate(angle);
   if(far)c.filter='brightness(64%)';
   piece('m_side_idle',8,40,22,32,-11,-6,
@@ -46,6 +47,11 @@ function sleeve(r,far){
   panel('#46263e',[[-8,-2],[5,-3],[7,3],[-5,9],[-8,5]]);
   piece('m_side_idle',12,62,20,22,-8,-2,
     [[14,62],[27,62],[31,79],[28,84],[19,83],[12,70]]);
+  if(!far && raise>.08){
+    c.translate(2,14);
+    c.rotate(-r.lean-angle+flex+(1-raise)*1.25);
+    G.drawEquipmentSprite(c,'pistol','side',0,0,1,1);
+  }
   c.restore();
 }
 function vest(){

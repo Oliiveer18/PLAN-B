@@ -2,7 +2,7 @@
 **Actualizado: 21 de diciembre de 2026 · responsable/usuario: Venyi**  
 **Estado:** base HD y vitrinas proporcionadas implementadas; Kay HD modular con caída/recuperación integrado; resto de la reconstrucción visual pendiente.
 
-**Prioridad vigente.** [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Huida es la única carrera de v16, con un 30 % más de velocidad en el laboratorio. Siguen las transiciones de v17. El juego sigue en v14.
+**Prioridad vigente.** [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Huida es la única carrera de v16, con un 30 % más de velocidad en el laboratorio. [Transiciones v17](KAY_V17.md) listas para revisión visual de Venyi antes del editor v18. El juego sigue en v14.
 
 ## 0. Cómo retomar el trabajo
 
@@ -13,7 +13,7 @@
 
 ### Instrucción para la próxima sesión
 
-> Continúa PLAN B desde el último `main` de Oliiveer18/PLAN-B. Lee primero `docs/CONTINUIDAD.md` y los documentos vigentes enlazados. Conserva todas las mecánicas actuales. Lee [Animación híbrida](ANIMACION_HIBRIDA.md). Conservar la huida aprobada a 228,8 px/s en el laboratorio y preparar las transiciones de v17. Validar en iPhone si hay acceso. Aplica la arquitectura modular de cuerpo sin equipo, anclajes y sprites independientes. Prioriza calidad y vida de los personajes; muestra arte y animaciones reales comparables, no conceptos como si fueran capturas. No hagas pruebas de rendimiento en el Mac de Venyi. Trabaja de forma autónoma, valida cada cambio en el entorno disponible, documenta las limitaciones sin inventar resultados y actualiza GitHub cuando corresponda.
+> Continúa PLAN B desde el último `main` de Oliiveer18/PLAN-B. Lee primero `docs/CONTINUIDAD.md` y los documentos vigentes enlazados. Conserva todas las mecánicas actuales. Lee [Animación híbrida](ANIMACION_HIBRIDA.md). Conservar la huida aprobada a 228,8 px/s en el laboratorio y revisar la comparativa v17 con Venyi antes de iniciar el editor v18. Validar en iPhone si hay acceso. Aplica la arquitectura modular de cuerpo sin equipo, anclajes y sprites independientes. Prioriza calidad y vida de los personajes; muestra arte y animaciones reales comparables, no conceptos como si fueran capturas. No hagas pruebas de rendimiento en el Mac de Venyi. Trabaja de forma autónoma, valida cada cambio en el entorno disponible, documenta las limitaciones sin inventar resultados y actualiza GitHub cuando corresponda.
 
 ## 1. Objetivo del producto y preferencias
 
@@ -97,7 +97,7 @@ Hito previo del repositorio tras proporciones: `a2be206cf44cae607c8b8f38a02b0032
 |---|---|---|
 | 0 · Fundamentos HD y props | Implementada; QA Canvas, iPhone pendiente | atlas reproducibles, escala y objetivos accesibles |
 | 1 · Vertical slice joyería | Parcial: Kay HD hecho; arquitectura/suelo/encuadre pendientes | escena jugable coherente y validación real en iPhone |
-| 1.5 · Animación híbrida | Dirección v15 aprobada, perfil v16 en laboratorio | comparativa aceptada, regresiones descartadas y validación móvil |
+| 1.5 · Animación híbrida | Huida v16 aprobada, transiciones v17 en revisión | comparativa aceptada, regresiones descartadas y validación móvil |
 | 2 · Banda y PNJ | Kay ya integrado; Vega siguiente, Brisa/Tano/Nico/Mimi/Rex y empleados/guardias/policías pendientes | personajes vivos, retratos, equipo modular y estados |
 | 3 · Joyería completa | Parcial, 8 objetivos + A1; falta cámara mural, vidrio vertical vacío, exterior/acabados | materiales, escala y luces coherentes |
 | 4 · Impacto, HUD y control | Pendiente mejorar | efectos, audio, HUD, toques, feedback, pruebas de flujo |
