@@ -18,4 +18,4 @@ sequence.js integra curvas de velocidad y frecuencia de paso para compartir la f
 
 Validación con bash tests/run_checks.sh y revisión de fotogramas Chromium. tests/test_kay_rig.cjs muestrea cada milisegundo de la ida, comprueba velocidad, alcance, contacto y desplazamiento acumulado del tobillo en apoyo inferior a 0,1 px. El resultado matemático no mide vibración del dibujo redondeado a píxeles.
 
-**Siguiente decisión** · Pedir a Venyi revisión de la secuencia antes del editor v18. Mantener intactos el juego, el inventario, las colisiones y los guardados.
+**Alcance** · Esto es un laboratorio de reproducción y comparación, no el editor de animación. **Siguiente paso** · Revisar con Venyi la secuencia. El editor v18 aún no está construido. Mantener intactos el juego, el inventario, las colisiones y los guardados.

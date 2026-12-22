@@ -33,7 +33,7 @@
 - La vitrina vertical vacía original vuelve a mostrar cristal intacto: falta corregir ese arte. En horizontales/pedestal el vidrio roto persiste.
 - Cámara mural A1 pendiente: requiere orientación compatible con las cámaras giratorias.
 - Validar Safari/iPhone real en horizontal (HUD, toques, fluidez, PWA offline). No se ha medido rendimiento en ningún dispositivo real.
-- [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Huida es la única carrera de v16, con un 30 % más de velocidad en el laboratorio. [Transiciones v17](KAY_V17.md) listas para revisión visual de Venyi antes del editor v18. El juego sigue en v14. Siguen pendientes iPhone y la escena completa de joyería.
+- [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Huida es la única carrera de v16, con un 30 % más de velocidad en el laboratorio. [Transiciones v17](KAY_V17.md) publicadas en laboratorio, pendientes de revisión visual. La demo no es el editor v18, que aún no está construido. El juego sigue en v14. Siguen pendientes iPhone y la escena completa de joyería.
 
 ## Cierre de continuidad
 - GitHub Pages de runtime v14 (`222bfa81ded72288489846696e130cb60089a14f`) confirmado con Actions exitoso.

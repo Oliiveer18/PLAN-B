@@ -6,7 +6,7 @@
 
 Venyi detectó movimientos poco convincentes y preocupa repetir la producción de 75 poses por personaje. La causa concreta queda por identificar. Antes de producir a Vega, comparar a Kay v14 con una versión articulada en reposo, marcha, carrera y marcha apuntando con pistola.
 
-Entregar una comparación sincronizada en bucle a velocidad normal y lenta, dentro de la joyería, con el mismo recorrido, cámara, escala, orientación y equipo. Mostrar el tamaño de juego y un detalle ampliado. Identificar versión, vista y acción. Incluir arranque, frenada y cambio de sentido. La primera prueba puede limitarse al perfil y al apuntado básico, indicando esa limitación. Reservar el editor completo y la producción en serie hasta revisar el resultado con Venyi.
+Entregar una comparación sincronizada en bucle a velocidad normal y lenta, dentro de la joyería, con el mismo recorrido, cámara, escala, orientación y equipo. Mostrar el tamaño de juego y un detalle ampliado. Identificar versión, vista y acción. Incluir arranque, frenada y cambio de sentido. La primera prueba puede limitarse al perfil y al apuntado básico, indicando esa limitación. La demo v17 no es un editor. Reservar la implementación del editor v18 y la producción en serie hasta revisar el resultado con Venyi.
 
 ## Diagnóstico antes de construir
 
