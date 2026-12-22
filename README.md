@@ -19,3 +19,5 @@ Leer primero **[CONTINUIDAD.md](docs/CONTINUIDAD.md)** (documento maestro). Resu
 
 ## Desarrollo y QA
 Web estática sin build ni servidor de juego; `python3 -m http.server 8000` desde raíz para inspección local. Python y Node solo se usan para producción y validación. En entorno de desarrollo capaz: `python3 -m pip install -r tools/ia/requirements.txt` y `bash tests/run_checks.sh`. Canvas QA y comparación determinista se detallan en CONTINUIDAD. No medir rendimiento en el Mac de Venyi.
+
+[Fase 1.5 — Animación híbrida](docs/ANIMACION_HIBRIDA.md) aprobada para prototipar. Empezar por la auditoría de Kay v14 y comparar reposo, marcha, carrera y marcha apuntando antes de producir a Vega.

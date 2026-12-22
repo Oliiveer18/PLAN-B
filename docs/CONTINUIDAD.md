@@ -2,6 +2,8 @@
 **Actualizado: 21 de diciembre de 2026 · responsable/usuario: Venyi**  
 **Estado:** base HD y vitrinas proporcionadas implementadas; Kay HD modular con caída/recuperación integrado; resto de la reconstrucción visual pendiente.
 
+**Prioridad vigente.** [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. Empezar por la auditoría de Kay v14 y comparar reposo, marcha, carrera y marcha apuntando antes de producir a Vega.
+
 ## 0. Cómo retomar el trabajo
 
 - Repositorio y única fuente de verdad: [Oliiveer18/PLAN-B](https://github.com/Oliiveer18/PLAN-B), rama `main`.
@@ -11,7 +13,7 @@
 
 ### Instrucción para la próxima sesión
 
-> Continúa PLAN B desde el último `main` de Oliiveer18/PLAN-B. Lee primero `docs/CONTINUIDAD.md` y los documentos vigentes enlazados. Conserva todas las mecánicas actuales. El siguiente paso es validar Kay en iPhone si hay acceso al dispositivo y preparar la comparación visual de Vega con su diseño actual, antes de integrar su nueva versión. Aplica la arquitectura modular de cuerpo sin equipo, anclajes y sprites independientes. Prioriza calidad y vida de los personajes; muestra arte y animaciones reales comparables, no conceptos como si fueran capturas. No hagas pruebas de rendimiento en el Mac de Venyi. Trabaja de forma autónoma, valida cada cambio en el entorno disponible, documenta las limitaciones sin inventar resultados y actualiza GitHub cuando corresponda.
+> Continúa PLAN B desde el último `main` de Oliiveer18/PLAN-B. Lee primero `docs/CONTINUIDAD.md` y los documentos vigentes enlazados. Conserva todas las mecánicas actuales. Lee [Animación híbrida](ANIMACION_HIBRIDA.md). El siguiente paso es auditar Kay v14 y preparar el prototipo aislado v15. Validar en iPhone si hay acceso. Aplica la arquitectura modular de cuerpo sin equipo, anclajes y sprites independientes. Prioriza calidad y vida de los personajes; muestra arte y animaciones reales comparables, no conceptos como si fueran capturas. No hagas pruebas de rendimiento en el Mac de Venyi. Trabaja de forma autónoma, valida cada cambio en el entorno disponible, documenta las limitaciones sin inventar resultados y actualiza GitHub cuando corresponda.
 
 ## 1. Objetivo del producto y preferencias
 
@@ -79,7 +81,7 @@ Hito previo del repositorio tras proporciones: `a2be206cf44cae607c8b8f38a02b0032
 
 ## 6. Proceso profesional para el siguiente personaje (Vega)
 
-**Siguiente incremento recomendado, no realizado:** mostrar una comparación de Vega actual/HD en la misma escala que Kay y aprobar identidad visual antes de producir toda la animación. Datos reales de `G.CREW`: Hacker, color cian `#38e8ff`, gafas/visor, pelo oscuro, pantalón azul oscuro. La referencia de escena lo muestra con vestimenta azul y gorra; el diseño procedural actual usa `style:'bun'`. Es una discrepancia a resolver artísticamente en la comparación, no un diseño canónico ya aprobado. No copiar a Kay recoloreándolo; Vega requiere propia silueta, actitud y estilo coherente.
+**Tras validar la fase 1.5:** mostrar una comparación de Vega actual/HD en la misma escala que Kay y aprobar identidad visual antes de adaptar la biblioteca compartida y producir poses específicas. Datos reales de `G.CREW`: Hacker, color cian `#38e8ff`, gafas/visor, pelo oscuro, pantalón azul oscuro. La referencia de escena lo muestra con vestimenta azul y gorra; el diseño procedural actual usa `style:'bun'`. Es una discrepancia a resolver artísticamente en la comparación, no un diseño canónico ya aprobado. No copiar a Kay recoloreándolo; Vega requiere propia silueta, actitud y estilo coherente.
 
 1. Leer datos y art direction, mostrar comparación a tamaño real; usar Kay HD como estándar de detalle y proporción. No empezar 8 láminas de todos a la vez.
 2. Definir poses base sin máscara y con máscara/visor, perfil, espalda, frontal. Animaciones con pasos alternos reales, apoyos y respiración; cuidar consistencia por plano. Hoja de manos vacías para apuntar, retroceder, manipular y golpear, sin armas ni accesorios intercambiables incorporados.
@@ -95,6 +97,7 @@ Hito previo del repositorio tras proporciones: `a2be206cf44cae607c8b8f38a02b0032
 |---|---|---|
 | 0 · Fundamentos HD y props | Implementada; QA Canvas, iPhone pendiente | atlas reproducibles, escala y objetivos accesibles |
 | 1 · Vertical slice joyería | Parcial: Kay HD hecho; arquitectura/suelo/encuadre pendientes | escena jugable coherente y validación real en iPhone |
+| 1.5 · Animación híbrida | Prototipo aprobado, pendiente de desarrollo | comparativa aceptada, regresiones descartadas y validación móvil |
 | 2 · Banda y PNJ | Kay ya integrado; Vega siguiente, Brisa/Tano/Nico/Mimi/Rex y empleados/guardias/policías pendientes | personajes vivos, retratos, equipo modular y estados |
 | 3 · Joyería completa | Parcial, 8 objetivos + A1; falta cámara mural, vidrio vertical vacío, exterior/acabados | materiales, escala y luces coherentes |
 | 4 · Impacto, HUD y control | Pendiente mejorar | efectos, audio, HUD, toques, feedback, pruebas de flujo |
