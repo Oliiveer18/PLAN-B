@@ -27,6 +27,7 @@ function leg(phase, weight, running, hipY,classic) {
     tilt:weight*tilt,d};
 }
 function skeleton(distance,weight,running,t,classic=false) {
+  if(running && !classic)return sprint(distance,weight,t);
   const p=distance/(running?112:74)%1;
   const wave=Math.cos(tau*p);
   let y=-55+weight*((running?5.5:2)+2*Math.cos(2*tau*p));
@@ -77,3 +78,12 @@ function sprint(distance,weight,t){
     sprint:w,swing:w*1.23*Math.cos(tau*(p+.105)),bend:1.28*w};
 }
 if(typeof module!=='undefined') module.exports.sprint=sprint;
+
+// Same 396px course at both rates. Scale the ramps with the travel clock.
+function runSample(seconds,rate=1.3){
+  const u=Math.min(2.5,Math.max(0,seconds*rate));
+  const edge=Math.min(u,2.5-u);
+  const travel=edge<.25?2*edge*edge:edge-.125;
+  return {distance:176*(u>1.25?2.25-travel:travel),weight:Math.min(1,edge*4)};
+}
+if(typeof module!=='undefined') module.exports.runSample=runSample;

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const {skeleton}=require('../tools/kay/rig');
 for(const running of [false,true]){
-  const stride=running?112:74, support=running?.35:.5;
+  const stride=running?112:74, support=running?.25:.5;
   let max=0;
   for(let i=0;i<1000;i++){
     const distance=i*stride/1000;
@@ -14,7 +14,7 @@ for(const running of [false,true]){
         assert(ankle[1]<=-10);
       }
       if(weight===1 && i/1000<support)
-        assert(Math.abs(distance+legs[1].ankle[0]-stride*support/2)<1e-6);
+        assert(Math.abs(distance+legs[1].ankle[0]-(running?12:stride*support/2))<1e-6);
     }
   }
   assert.deepEqual(skeleton(stride,1,running,0),skeleton(0,1,running,0));
@@ -28,7 +28,7 @@ for(const run of [false,true]){
     const [a,b]=skeleton(x,1,run,0).legs[1].ankle;
     return [a+x,b];
   };
-  for(const join of [stride,stride*(run?.35:.5)]){
+  for(const join of [stride,stride*(run?.25:.5)]){
     const eps=.0001;
     for(const dir of [-1,1]){
       const delta=foot(join+dir*eps).map((v,i)=>v-foot(join)[i]);
@@ -63,3 +63,15 @@ for(let i=0;i<1000;i++){
 }
 assert(airborne>=495 && airborne<=500);
 assert.deepEqual(sprint(0,1,0),sprint(112,1,0));
+
+const {runSample}=require('../tools/kay/rig');
+for(const rate of [1,1.3]){
+  assert.equal(runSample(2.5/rate,rate).distance,396);
+  assert.equal(runSample(2.5,rate).weight,0);
+  const delta=runSample(1,rate).distance-runSample(.5,rate).distance;
+  assert(Math.abs(2*delta-176*rate)<1e-8);
+}
+for(let i=0;i<150;i++){
+  const {distance,weight}=runSample(i/60);
+  assert.deepEqual(skeleton(distance,weight,true,i/60),sprint(distance,weight,i/60));
+}

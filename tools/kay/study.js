@@ -97,23 +97,27 @@ function motion(t){
   const s=Math.min(u,2.5-u), weight=n?Math.min(1,s/ramp):0;
   let d=s<ramp?s*s/(2*ramp):s-ramp/2;
   if(u>1.25)d=2.25-d;
-  const distance=n?d*(running?176:96):0;
+  if(running)return {n,running,left:true,aim:false,...runSample(u)};
+  const distance=n?d*96:0;
   return {n,weight,running,distance,left:n===2,aim:n===3};
 }
 function render(t){
   const escape=$('mode').selectedIndex===3;
-  const {n,weight,running,distance,left,aim}=motion(escape?5+t%2.5:t);
-  const x=270+(left?-1:1)*(distance-(n?(running?198:108):0));
+  const sample=motion(escape?5+t%2.5:t);
+  const {n,running,left,aim}=sample;
+
   const mode=$('mode').selectedIndex, rhythm=mode===2;
   out.imageSmoothingEnabled=false;
   out.fillStyle='#202232';out.fillRect(0,0,1080,510);
   out.font='bold 20px system-ui';out.fillStyle='#ffcb74';
-  out.fillText(escape?"HUIDA    /    MISMA VELOCIDAD":['01   REPOSO','02   MARCHA','03   CARRERA','04   MARCHA APUNTANDO'][n],22,32);
+  out.fillText(escape?"KAY    /    CARRERA DE HUIDA":['01   REPOSO','02   MARCHA','03   CARRERA','04   MARCHA APUNTANDO'][n],22,32);
   out.fillText(t.toFixed(2)+' s',963,32);
   for(let i=0;i<2;i++){
     const a=540*i;
+    const {weight,distance}=escape&&!i?runSample(t%2.5,1):sample;
+    const x=270+(left?-1:1)*(distance-(n?(running?198:108):0));
     c.clearRect(0,0,180,148);c.imageSmoothingEnabled=false;
-    if(escape)hybrid(i?sprint(distance,weight,t):skeleton(distance,weight,true,t),false,left,false);
+    if(escape)hybrid(sprint(distance,weight,t),false,left,false);
     else if((i&&!rhythm)||(!i&&mode===0))hybrid(skeleton(distance,weight,running,t,!i),aim,left,!i);
     else G.drawKayHD(c,{masked:true,x:15,y:23,face:left?Math.PI:0,simT:t,
       state:weight?'move':'idle',gun:aim,alarm:running,
@@ -124,7 +128,7 @@ function render(t){
     out.fillStyle='#151624';out.fillRect(a,218,538,292);
     out.fillStyle='#383646';out.fillRect(a,493,538,1);
     out.drawImage(layer,a+90,213,360,296);
-    out.fillStyle='#fff';out.fillText(escape?(i?'Huida':'v16'):i?(rhythm?'Ritmo':'v16'):(mode?'v14':'v15'),a+18,249);
+    out.fillStyle='#fff';out.fillText(escape?(i?'v16   +30 %':'Base'):i?(rhythm?'Ritmo':'v16'):(mode?'v14':'v15'),a+18,249);
     out.fillStyle='#a5a9bd';out.fillText('2×',a+486,249);
   }
   out.fillStyle='#36384c';out.fillRect(539,48,2,462);
