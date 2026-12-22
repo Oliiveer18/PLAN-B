@@ -1,6 +1,6 @@
 # Fase 1.5 — Animación híbrida de Kay
 
-**Decisión aprobada para prototipar.** La versión jugable sigue siendo v14 Kay Recovery. [Estudio v15 de Kay](KAY_V15.md) disponible para revisión. El juego sigue en v14. Pendiente de aprobación visual antes de ampliar el prototipo. Los números v15–v23 son hitos propuestos, sin fechas ni publicaciones garantizadas.
+**Decisión aprobada para prototipar.** La versión jugable sigue siendo v14 Kay Recovery. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Siguiente hito v17, transiciones entre acciones. El juego sigue en v14. Los números v15–v23 son hitos propuestos, sin fechas ni publicaciones garantizadas.
 
 ## Objetivo y primera entrega
 

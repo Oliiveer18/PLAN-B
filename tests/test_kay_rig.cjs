@@ -20,3 +20,24 @@ for(const running of [false,true]){
   assert.deepEqual(skeleton(stride,1,running,0),skeleton(0,1,running,0));
   console.log({running,max});
 }
+
+// Finite differences on either side of landing and takeoff, in world space.
+for(const run of [false,true]){
+  const stride=run?112:74;
+  const foot=x=>{
+    const [a,b]=skeleton(x,1,run,0).legs[1].ankle;
+    return [a+x,b];
+  };
+  for(const join of [stride,stride*(run?.35:.5)]){
+    const eps=.0001;
+    for(const dir of [-1,1]){
+      const delta=foot(join+dir*eps).map((v,i)=>v-foot(join)[i]);
+      assert(Math.hypot(...delta)/eps<.001,'abrupt foot contact');
+    }
+  }
+  for(let i=0;i<1000;i++){
+    const l=skeleton(stride*i/1000,1,run,0).legs[1];
+    for(const x of [-9,24])
+      assert(l.ankle[1]+10*Math.cos(l.tilt)+x*Math.sin(l.tilt)<.001,'shoe below floor');
+  }
+}

@@ -1,5 +1,7 @@
 # Kay · Estudio de perfil v15
 
+> Historial de v15. El laboratorio actual abre la [comparativa v15 y v16](KAY_V16.md). Venyi aprobó la dirección de v15.
+
 Base 35128c1, juego v14 sin cambios. [Abrir comparativa en Pages](https://oliiveer18.github.io/PLAN-B/tools/kay/). En local servir la raíz con `python3 -m http.server 8123` y abrir /tools/kay/. El laboratorio usa la captura kay_scene_14_near.png como fondo, el dibujante real G.drawKayHD a la izquierda y el prototipo a la derecha. Las entradas son sintéticas y compartidas. No representa una partida.
 
 | Tiempo | Observación de v14 | Prueba del candidato |

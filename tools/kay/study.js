@@ -57,22 +57,23 @@ function arm(angle,far){
     [[14,62],[27,62],[31,79],[28,84],[19,83],[12,70]]);
   c.restore();
 }
-function hybrid(r,aim,left){
+function hybrid(r,aim,left,classic){
+  const legPainter=classic?drawLeg:cargoLeg;
   c.save();c.translate(90,140);if(left)c.scale(-1,1);
-  drawLeg(r.hip,r.legs[0],true);
-  drawLeg(r.hip,r.legs[1],false);
+  legPainter(r.hip,r.legs[0],true);
+  legPainter(r.hip,r.legs[1],false);
   c.save();c.translate(...r.hip);c.rotate(aim?0:r.lean);
   c.translate(0,-r.breath);
   if(aim){
     piece('side_aim',0,0,83,68,-39,-67);
     G.drawEquipmentSprite(c,'pistol','side',34,-20,1,1);
   }else{
-    arm(-r.shoulder,true);
+    if(classic)arm(-r.shoulder,true);else sleeve(r,true);
     piece('m_side_idle',0,0,41,71,-21,-70);
     // Cover the sleeve baked into the reference jacket.
     panel('#26172c',[[-12,-26],[4,-23],[5,-2],[-12,-2]]);
     c.fillStyle='#442c46';c.fillRect(-10,-19,11,10);
-    arm(r.shoulder,false);
+    if(classic)arm(r.shoulder,false);else {vest();sleeve(r,false);}
   }
   c.restore();
   if(showBones){
@@ -96,7 +97,7 @@ function motion(t){
 function render(t){
   const {n,weight,running,distance,left,aim}=motion(t);
   const x=270+(left?-1:1)*(distance-(n?(running?198:108):0));
-  const rhythm=$('mode').selectedIndex===1;
+  const mode=$('mode').selectedIndex, rhythm=mode===2;
   out.imageSmoothingEnabled=false;
   out.fillStyle='#202232';out.fillRect(0,0,1080,510);
   out.font='bold 20px system-ui';out.fillStyle='#ffcb74';
@@ -105,7 +106,7 @@ function render(t){
   for(let i=0;i<2;i++){
     const a=540*i;
     c.clearRect(0,0,180,148);c.imageSmoothingEnabled=false;
-    if(i&&!rhythm)hybrid(skeleton(distance,weight,running,t),aim,left);
+    if((i&&!rhythm)||(!i&&mode===0))hybrid(skeleton(distance,weight,running,t,!i),aim,left,!i);
     else G.drawKayHD(c,{masked:true,x:15,y:23,face:left?Math.PI:0,simT:t,
       state:weight?'move':'idle',gun:aim,alarm:running,
       walk:distance/(i?(running?112:74)/(4*(running?2.45:3.1)):6)});
@@ -115,7 +116,7 @@ function render(t){
     out.fillStyle='#151624';out.fillRect(a,218,538,292);
     out.fillStyle='#383646';out.fillRect(a,493,538,1);
     out.drawImage(layer,a+90,213,360,296);
-    out.fillStyle='#fff';out.fillText(i?(rhythm?'Ritmo':'Híbrido'):'v14',a+18,249);
+    out.fillStyle='#fff';out.fillText(i?(rhythm?'Ritmo':'v16'):(mode?'v14':'v15'),a+18,249);
     out.fillStyle='#a5a9bd';out.fillText('2×',a+486,249);
   }
   out.fillStyle='#36384c';out.fillRect(539,48,2,462);
