@@ -35,7 +35,7 @@ function cargoLeg(hip,{knee,ankle,tilt},far){
 }
 function sleeve(r,far){
   const swing=far?-r.swing:r.swing;
-  const angle=.06+r.bend*.20+swing;
+  const angle=.06+r.bend*.20+swing-(r.sprint||0)*.43;
   const flex=.16+r.bend-.16*swing;
   c.save(); c.translate(far?3:-2,-23); c.rotate(angle);
   if(far)c.filter='brightness(64%)';

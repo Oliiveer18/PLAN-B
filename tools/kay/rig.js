@@ -42,3 +42,38 @@ function skeleton(distance,weight,running,t,classic=false) {
     breath:(1-weight)*Math.sin(t*2.7)*1.3};
 }
 if(typeof module!=='undefined') module.exports={skeleton};
+
+// Escape study. Phase, ankle X/Y, toe angle, then derivatives per cycle.
+// Both ends of stance travel backwards at exactly the speed of the ground.
+const escapeKeys=[
+  [0,12,-10,0,-112,0,0],
+  [.25,-16,-10,0,-112,0,0],
+  [.38,-34,-28,.76,-63,-172,5],
+  [.52,-31,-41,1.15,87,-35,0],
+  [.65,-13,-34,1,190,52,-3],
+  [.79,15,-30,.22,181,70,-7],
+  [.89,26,-24,-.24,0,156,0],
+  [1,12,-10,0,-112,0,0]
+];
+function sprintLeg(p,y,w){
+  const i=escapeKeys.findIndex(k=>k[0]>p);
+  const a=escapeKeys[i-1],b=escapeKeys[i],dt=b[0]-a[0],u=(p-a[0])/dt;
+  function channel(j){
+    return a[j]+(b[j]-a[j])*u*u*(3-2*u)
+      +dt*u*(1-u)*((1-u)*a[j+3]-u*b[j+3]);
+  }
+  const x=w*channel(1)-3*(1-w), lift=w*(-10-channel(2));
+  const tilt=Math.max(-lift/9,Math.min(lift/24,w*channel(3)));
+  const dy=-10-lift-y, d=Math.hypot(x,dy);
+  const h=Math.sqrt(Math.max(0,529-d*d/4))/d;
+  return {ankle:[x,-10-lift],knee:[x/2+dy*h,y+dy/2-x*h],tilt,d};
+}
+function sprint(distance,weight,t){
+  const p=distance/112%1,w=weight*weight*(3-2*weight);
+  const bounce=Math.cos(2*tau*(p-.125));
+  const y=-55+w*(5+5*bounce);
+  return {hip:[0,y],legs:[sprintLeg((p+.5)%1,y,w),sprintLeg(p,y,w)],
+    breath:(1-w)*Math.sin(t*2.7)*1.3,lean:w*(.44+.04*bounce),
+    sprint:w,swing:w*1.23*Math.cos(tau*(p+.105)),bend:1.28*w};
+}
+if(typeof module!=='undefined') module.exports.sprint=sprint;

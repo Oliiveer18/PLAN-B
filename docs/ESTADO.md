@@ -33,7 +33,7 @@
 - La vitrina vertical vacía original vuelve a mostrar cristal intacto: falta corregir ese arte. En horizontales/pedestal el vidrio roto persiste.
 - Cámara mural A1 pendiente: requiere orientación compatible con las cámaras giratorias.
 - Validar Safari/iPhone real en horizontal (HUD, toques, fluidez, PWA offline). No se ha medido rendimiento en ningún dispositivo real.
-- [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Siguiente hito v17, transiciones entre acciones. El juego sigue en v14. Siguen pendientes iPhone y la escena completa de joyería.
+- [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Revisar la variante Huida frente al trote de v16 antes de las transiciones de v17. El juego sigue en v14. Siguen pendientes iPhone y la escena completa de joyería.
 
 ## Cierre de continuidad
 - GitHub Pages de runtime v14 (`222bfa81ded72288489846696e130cb60089a14f`) confirmado con Actions exitoso.

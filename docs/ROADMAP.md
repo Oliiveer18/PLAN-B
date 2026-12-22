@@ -3,7 +3,7 @@
 El detalle y criterios de salida están en [CONTINUIDAD.md](CONTINUIDAD.md).
 1. **Fase 0 — Base de producción HD + A1 + vitrinas proporcionadas (implementada y validada en Canvas Node; pendiente iPhone).** Conversor, densidad 60, vitrinas HD (verticales, horizontales y pedestal), palmeras/cajas/apliques, orden por profundidad, relojes.
 2. **Fase 1 — Prueba vertical jugable.** Kay HD implementado (75 poses corporales, caída y recuperación, retrato y equipamiento independiente); arquitectura modular, mármol y escaparate, cámara/encuadre y comparación en iPhone pendientes.
-   - **Fase 1.5** · [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Siguiente hito v17, transiciones entre acciones. El juego sigue en v14.
+   - **Fase 1.5** · [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Revisar la variante Huida frente al trote de v16 antes de las transiciones de v17. El juego sigue en v14.
 3. **Fase 2 — Banda.** Vega, Brisa, Tano, Nico; luego Mimi, Rex; retratos y estados críticos. PNJ empleados, guardias y policías.
 4. **Fase 3 — Joyería completa.** Refinar acabado de vitrinas, seguridad, exterior y coherencia de materiales.
 5. **Fase 4 — Impacto y HUD.** Acciones, cristal, sombras, luces, controles, retratos, audio y pruebas de flujo.

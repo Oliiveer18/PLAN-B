@@ -69,7 +69,13 @@ function hybrid(r,aim,left,classic){
     G.drawEquipmentSprite(c,'pistol','side',34,-20,1,1);
   }else{
     if(classic)arm(-r.shoulder,true);else sleeve(r,true);
-    piece('m_side_idle',0,0,41,71,-21,-70);
+    if(r.sprint){
+      // Counter-rotate at the neck to keep the gaze ahead during the drive.
+      piece('m_side_idle',0,32,41,39,-21,-38);
+      c.save();c.translate(0,-36);c.rotate(-.30*r.sprint);
+      piece('m_side_idle',0,0,41,39,-21,-34);
+      c.restore();
+    }else piece('m_side_idle',0,0,41,71,-21,-70);
     // Cover the sleeve baked into the reference jacket.
     panel('#26172c',[[-12,-26],[4,-23],[5,-2],[-12,-2]]);
     c.fillStyle='#442c46';c.fillRect(-10,-19,11,10);
@@ -95,18 +101,20 @@ function motion(t){
   return {n,weight,running,distance,left:n===2,aim:n===3};
 }
 function render(t){
-  const {n,weight,running,distance,left,aim}=motion(t);
+  const escape=$('mode').selectedIndex===3;
+  const {n,weight,running,distance,left,aim}=motion(escape?5+t%2.5:t);
   const x=270+(left?-1:1)*(distance-(n?(running?198:108):0));
   const mode=$('mode').selectedIndex, rhythm=mode===2;
   out.imageSmoothingEnabled=false;
   out.fillStyle='#202232';out.fillRect(0,0,1080,510);
   out.font='bold 20px system-ui';out.fillStyle='#ffcb74';
-  out.fillText(['01   REPOSO','02   MARCHA','03   CARRERA','04   MARCHA APUNTANDO'][n],22,32);
+  out.fillText(escape?"HUIDA    /    MISMA VELOCIDAD":['01   REPOSO','02   MARCHA','03   CARRERA','04   MARCHA APUNTANDO'][n],22,32);
   out.fillText(t.toFixed(2)+' s',963,32);
   for(let i=0;i<2;i++){
     const a=540*i;
     c.clearRect(0,0,180,148);c.imageSmoothingEnabled=false;
-    if((i&&!rhythm)||(!i&&mode===0))hybrid(skeleton(distance,weight,running,t,!i),aim,left,!i);
+    if(escape)hybrid(i?sprint(distance,weight,t):skeleton(distance,weight,true,t),false,left,false);
+    else if((i&&!rhythm)||(!i&&mode===0))hybrid(skeleton(distance,weight,running,t,!i),aim,left,!i);
     else G.drawKayHD(c,{masked:true,x:15,y:23,face:left?Math.PI:0,simT:t,
       state:weight?'move':'idle',gun:aim,alarm:running,
       walk:distance/(i?(running?112:74)/(4*(running?2.45:3.1)):6)});
@@ -116,7 +124,7 @@ function render(t){
     out.fillStyle='#151624';out.fillRect(a,218,538,292);
     out.fillStyle='#383646';out.fillRect(a,493,538,1);
     out.drawImage(layer,a+90,213,360,296);
-    out.fillStyle='#fff';out.fillText(i?(rhythm?'Ritmo':'v16'):(mode?'v14':'v15'),a+18,249);
+    out.fillStyle='#fff';out.fillText(escape?(i?'Huida':'v16'):i?(rhythm?'Ritmo':'v16'):(mode?'v14':'v15'),a+18,249);
     out.fillStyle='#a5a9bd';out.fillText('2×',a+486,249);
   }
   out.fillStyle='#36384c';out.fillRect(539,48,2,462);
@@ -127,7 +135,9 @@ $('time').oninput=e=>{time=+e.target.value;playing=false;$('pause').textContent=
 Promise.all([atlas.decode(),scene.decode()]).then(()=>{
   let last=performance.now();
   function frame(now){
-    if(playing)time=(time+(now-last)*.001*Number($('speed').value))%10;
+    const duration=$('mode').selectedIndex===3?2.5:10;
+    $('time').max=duration-.01;
+    time=(time+(playing?(now-last)*.001*Number($('speed').value):0))%duration;
     last=now;$('time').value=time;render(time);requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

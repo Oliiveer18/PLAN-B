@@ -2,7 +2,7 @@
 **Actualizado: 21 de diciembre de 2026 · responsable/usuario: Venyi**  
 **Estado:** base HD y vitrinas proporcionadas implementadas; Kay HD modular con caída/recuperación integrado; resto de la reconstrucción visual pendiente.
 
-**Prioridad vigente.** [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Siguiente hito v17, transiciones entre acciones. El juego sigue en v14.
+**Prioridad vigente.** [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Revisar la variante Huida frente al trote de v16 antes de las transiciones de v17. El juego sigue en v14.
 
 ## 0. Cómo retomar el trabajo
 
@@ -13,7 +13,7 @@
 
 ### Instrucción para la próxima sesión
 
-> Continúa PLAN B desde el último `main` de Oliiveer18/PLAN-B. Lee primero `docs/CONTINUIDAD.md` y los documentos vigentes enlazados. Conserva todas las mecánicas actuales. Lee [Animación híbrida](ANIMACION_HIBRIDA.md). Continuar desde el perfil v16 con las transiciones de v17. Validar en iPhone si hay acceso. Aplica la arquitectura modular de cuerpo sin equipo, anclajes y sprites independientes. Prioriza calidad y vida de los personajes; muestra arte y animaciones reales comparables, no conceptos como si fueran capturas. No hagas pruebas de rendimiento en el Mac de Venyi. Trabaja de forma autónoma, valida cada cambio en el entorno disponible, documenta las limitaciones sin inventar resultados y actualiza GitHub cuando corresponda.
+> Continúa PLAN B desde el último `main` de Oliiveer18/PLAN-B. Lee primero `docs/CONTINUIDAD.md` y los documentos vigentes enlazados. Conserva todas las mecánicas actuales. Lee [Animación híbrida](ANIMACION_HIBRIDA.md). Revisar primero la carrera de huida del laboratorio de perfil v16. Después preparar las transiciones de v17. Validar en iPhone si hay acceso. Aplica la arquitectura modular de cuerpo sin equipo, anclajes y sprites independientes. Prioriza calidad y vida de los personajes; muestra arte y animaciones reales comparables, no conceptos como si fueran capturas. No hagas pruebas de rendimiento en el Mac de Venyi. Trabaja de forma autónoma, valida cada cambio en el entorno disponible, documenta las limitaciones sin inventar resultados y actualiza GitHub cuando corresponda.
 
 ## 1. Objetivo del producto y preferencias
 

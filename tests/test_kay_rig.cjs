@@ -41,3 +41,25 @@ for(const run of [false,true]){
       assert(l.ankle[1]+10*Math.cos(l.tilt)+x*Math.sin(l.tilt)<.001,'shoe below floor');
   }
 }
+
+// Escape cycle uses the exact v16 stride length and translational speed.
+const {sprint}=require('../tools/kay/rig');
+let airborne=0;
+for(let i=0;i<1000;i++){
+  const distance=112*i/1000;
+  for(const w of [0,.25,.5,.75,1]){
+    const {hip,legs}=sprint(distance,w,0);
+    for(const {ankle,knee,tilt} of legs){
+      for(const end of [hip,ankle])
+        assert(Math.abs(Math.hypot(knee[0]-end[0],knee[1]-end[1])-23)<1e-6);
+      for(const x of [-9,24])
+        assert(ankle[1]+10*Math.cos(tilt)+x*Math.sin(tilt)<.001);
+    }
+    if(w===1){
+      if(i<250)assert(Math.abs(distance+legs[1].ankle[0]-12)<1e-6);
+      if(legs.every(l=>l.ankle[1]<-10))airborne++;
+    }
+  }
+}
+assert(airborne>=495 && airborne<=500);
+assert.deepEqual(sprint(0,1,0),sprint(112,1,0));
