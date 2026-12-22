@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAN B · Kay en movimiento</title>
+<style>
+body{background:#12131c;color:#eee;font:16px system-ui;margin:5vh auto;width:min(96%,1080px)}
+h1{font-size:clamp(21px,4vw,36px)} canvas{width:100%;display:block;border-radius:12px}
+button,select{background:#282b3c;color:white;border:1px solid #494b61;padding:10px;border-radius:7px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:18px 0}
+input{flex:1;accent-color:#ffc65c}p{color:#babccc}
+</style>
+<h1>PLAN B · Kay en movimiento</h1>
+<canvas id="screen" width="1080" height="510"></canvas>
+<nav><button id="pause">Pausa</button>
+<select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<select id="mode" aria-label="Candidato"><option>Híbrido</option><option>Solo ritmo</option></select>
+<button id="bones">Ver huesos</button><input id="time" type="range" min="0" max="9.99" step=".01" value="0" aria-label="Tiempo"></nav>
+<p>Perfil · Secuencia de prueba sobre una captura de la joyería. Arrastra la barra para revisar un apoyo. «Solo ritmo» conserva los dibujos de v14 y ajusta la distancia entre cambios.</p>
+<script>globalThis.G={ART_SCALE:2}</script>
+<script src="../../js/kay_hd_atlas.js"></script><script src="../../js/equipment.js"></script>
+<script src="../../js/sprites.js"></script><script src="rig.js"></script><script src="study.js"></script>
+</html>

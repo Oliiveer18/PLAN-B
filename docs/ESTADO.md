@@ -33,7 +33,7 @@
 - La vitrina vertical vacía original vuelve a mostrar cristal intacto: falta corregir ese arte. En horizontales/pedestal el vidrio roto persiste.
 - Cámara mural A1 pendiente: requiere orientación compatible con las cámaras giratorias.
 - Validar Safari/iPhone real en horizontal (HUD, toques, fluidez, PWA offline). No se ha medido rendimiento en ningún dispositivo real.
-- [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. Empezar por la auditoría de Kay v14 y comparar reposo, marcha, carrera y marcha apuntando antes de producir a Vega. Siguen pendientes iPhone y la escena completa de joyería.
+- [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) disponible para revisión. El juego sigue en v14. Pendiente de aprobación visual antes de ampliar el prototipo. Siguen pendientes iPhone y la escena completa de joyería.
 
 ## Cierre de continuidad
 - GitHub Pages de runtime v14 (`222bfa81ded72288489846696e130cb60089a14f`) confirmado con Actions exitoso.

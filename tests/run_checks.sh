@@ -8,6 +8,7 @@ node tests/test_project.cjs
 node tests/test_visual.js
 node tests/test_displays.js
 node tests/test_kay.js
+node tests/test_kay_rig.cjs
 node tests/test_kay_recovery.js
 "$PYTHON" tests/test_assets.py
 "$PYTHON" tests/test_kay_asset.py
