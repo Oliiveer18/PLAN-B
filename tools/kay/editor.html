@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAN B · Estudio de animación</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:2vw;background:#101118;color:#f5f2ea;font:14px system-ui;accent-color:#ffc561}
+header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{margin-bottom:16px}strong{font:900 23px system-ui;letter-spacing:-1px}small,output{font: bold 13px monospace;color:#ffc561}b{margin-right:auto}
+button,select,.file{cursor:pointer;font:inherit;background:#292c39;color:inherit;padding:9px 12px;border:1px solid #414452;border-radius:7px}
+button:hover,.file:hover{border-color:#ffc561}button:disabled{opacity:.42}
+.primary{background:#ffc561;color:#211709;font-weight:bold}
+main{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px}
+section,aside{background:#1b1d28;border:1px solid #313543;padding:14px;border-radius:12px}
+canvas{width:100%;display:block;touch-action:none;cursor:crosshair;margin:12px 0;border-radius:8px}
+aside label{display:block;color:#cdd0df;margin:10px 0}aside input,aside select,#time{width:100%;margin:5px 0}output{float:right}
+#track{position:relative;height:21px;margin:0 10px;background:repeating-linear-gradient(90deg,#555969 0 1px,transparent 1px 5%)}
+#track button{position:absolute;transform:translateX(-50%);padding:0 4px;color:#ffc561;background:#101118}
+footer{margin-top:12px}p{color:#afb5cb;line-height:1.55}#notice{color:#74e5d0}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr) 190px}body,button,select{font-size:12px}section,aside,button,select,.file{padding:6px}header{margin-bottom:6px}}
+@media(max-width:640px){main{display:block}aside{margin-top:10px}}
+</style>
+<header><strong>PLAN B</strong><small>V18.1</small><b>Estudio de animación</b>
+<button id="undo">Deshacer</button><button id="redo">Rehacer</button>
+<label class="file">Abrir JSON<input hidden type="file" id="file" accept=".json"></label><button class="primary" id="save">Exportar JSON ↓</button></header>
+<main><section>
+<nav><b>Kay · Perfil</b><select id="side" aria-label="Brazo editable"><option value="main">Brazo principal</option><option value="support">Brazo de apoyo</option></select><label><input id="bones" type="checkbox" checked> Huesos</label>
+<label><input id="ghost" type="checkbox"> Poses vecinas</label>
+<label><input id="compare" type="checkbox"> Comparar</label>
+<label><input id="room" type="checkbox" checked> Joyería</label></nav>
+<canvas id="screen" width="1000" height="480"></canvas>
+<nav><button class="primary" id="play">▶ Reproducir</button>
+<select aria-label="Velocidad" id="speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<small id="clock"></small><b></b><button id="add">+ Clave</button><button id="remove">Eliminar</button></nav>
+<input id="time" type="range" min="0" max="9999" aria-label="Tiempo en milisegundos">
+<div id="track"></div><footer id="actions"></footer>
+<p id="notice" role="status"></p></section>
+<aside><small>POSE · AJUSTES</small><div id="controls"></div>
+<label>Equipo al apuntar<select id="item"><option value="pistol">Pistola</option><option value="compact">Compacta</option><option value="none">Sin equipo</option></select></label>
+<label>Giro en reposo<select id="turn"><option>450</option><option>320</option><option>300</option><option>220</option></select> ms</label>
+<p>Arrastra los puntos turquesa del codo y la mano o los dorados de cadera y pies. Cada ajuste crea una clave. Añade claves antes y después para acotar un cambio. El giro usa poses completas.</p></aside></main>
+<script>globalThis.G={ART_SCALE:2}</script>
+<script src="../../js/kay_hd_atlas.js"></script><script src="../../js/equipment.js"></script><script src="../../js/sprites.js"></script>
+<script src="rig.js"></script><script src="tailoring.js"></script><script src="sequence.js"></script><script src="motion.js"></script><script src="study.js"></script><script src="editor.js"></script></html>

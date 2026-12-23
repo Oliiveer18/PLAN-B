@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAN B · Kay v20.5</title>
+<style>
+*{box-sizing:border-box}body{margin:2vh auto;width:min(96%,1080px);background:#101119;color:#faf3e6;font:15px system-ui;accent-color:#ffc765}
+header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+strong{font-size:23px;letter-spacing:-1px}b,output{color:#ffc765;font: bold 14px monospace}
+output{margin-left:auto}canvas{width:100%;display:block;border-radius:12px;touch-action:none;cursor:crosshair}
+button,select{background:#252738;color:inherit;padding:10px;border:1px solid #44475c;border-radius:8px;cursor:pointer;font:inherit}
+#fire{background:#ffc765;color:#191421;font-weight:bold}#time{width:100%}p{color:#bcc0d1}
+@media(orientation:landscape) and (max-height:540px){
+body{display:grid;grid-template-columns:1fr 154px;gap:8px}
+header{grid-column:1/3;margin:0}canvas{max-width:180vh}
+nav{margin:0;align-content:start}button,select{padding:7px;font-size:13px}p{display:none}
+}
+</style>
+<header><strong>PLAN B</strong><b>V20.5 · KAY</b> Golpe en la joyería <output id="clock"></output></header>
+<canvas id="screen" width="1080" height="480"></canvas>
+<nav><button id="fire">Repetir</button><button id="pause">Pausa</button>
+<select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<button data-t="0">Martillo</button>
+<button data-t="1.53">Rotura</button><button data-t="2.53">Diamante</button>
+<button data-t="3.53">Recogida</button><label><input id="rig" type="checkbox"> Anclajes</label></nav>
+<input id="time" type="range" min="0" max="4999" value="0" aria-label="Tiempo">
+<p>Arrastra la barra para revisar el contacto. Activa los anclajes para ver la mano y el punto de impacto. Secuencia de laboratorio sobre una captura de la joyería.</p>
+<script src="../../js/display_variants_atlas.js"></script>
+<script>G.ART_SCALE=2</script>
+<script src="../../js/kay_hd_atlas.js"></script><script src="../../js/equipment.js"></script>
+<script src="../../js/sprites.js"></script><script src="rig.js"></script><script src="tailoring.js"></script><script src="sequence.js"></script><script src="motion.js"></script><script src="study.js"></script>
+<script src="jewelry.js"></script><script src="heist.js"></script></html>

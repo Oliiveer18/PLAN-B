@@ -1,0 +1,99 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAN B · Kay · Equipo</title>
+<style>body{background:#10111b;margin:0 auto;width:min(100%,1260px)}canvas{width:100%;display:block}</style>
+<canvas id="sheet" width="1260" height="850"></canvas>
+<script src="../../js/kay_hd_atlas.js"></script>
+<script>
+const atlas=new Image(),board=document.querySelector('canvas'),out=board.getContext('2d');
+const tile=document.createElement('canvas');tile.width=98;tile.height=134;
+const ctx=tile.getContext('2d');
+const ink='#100d1c',rim='#796585',gold='#ecb574',shadow='#242033',fabric='#40364f';
+function box(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+function webbing(x,y,X,Y,width=4){
+  const n=Math.max(Math.abs(X-x),Math.abs(Y-y));
+  for(let i=0;i<=n;i++){
+    const a=x+Math.round((X-x)*i/n),b=y+Math.round((Y-y)*i/n);
+    box(a,b,width,2,ink);box(a+1,b,width-2,1,fabric);box(a+1,b,1,1,rim);
+  }
+}
+function buckle(x,y){
+  box(x,y,5,5,ink);box(x+1,y+1,3,3,gold);box(x+1,y+2,3,1,shadow);
+}
+// Stepped corners and two planes of cool graphite fabric.
+function pack(x,y,w,h,kind){
+  const face=w-4;
+  box(x+3,y,w-6,h,ink);box(x+1,y+1,w-2,h-2,ink);box(x,y+3,w,h-6,ink);
+  box(x+2,y+3,w-4,h-6,shadow);box(x+3,y+1,w-6,3,fabric);
+  box(x+4,y+1,w-9,1,rim);box(x+2,y+3,2,h-7,fabric);
+  box(x+1,y+4,1,5,rim);box(x+2,y+3,3,1,'#c28a83');
+  box(x+face,y+4,1,h-8,ink);
+  box(x+3,y+4,face-3,1,ink);box(x+4,y+5,face-6,1,'#62536e');
+  box(x+5,y+4,2,1,gold);box(x+5,y+5,1,2,'#b17a56');
+  if(kind===1){
+    for(let i=0;i<face-5;i++){
+      const top=y+7+Math.floor(i*.25);
+      box(x+3+i,top,1,y+h-4-top,fabric);
+      box(x+3+i,top,1,1,rim);box(x+3+i,top+2,1,1,ink);
+    }
+    buckle(x+face-6,y+7+Math.floor((face-8)*.25));
+  }else{
+    const top=y+(kind===2?14:7);
+    box(x+3,top,face-4,y+h-top-2,ink);
+    box(x+4,top+1,face-6,y+h-top-5,fabric);
+    box(x+4,top+1,face-6,1,rim);
+    box(x+4,top+3,face-6,1,shadow);
+    if(w>18)buckle(x+Math.floor(w/2)-3,top+1);
+    if(kind===2)for(let i=0;i<3;i++)box(x+4,y+7+i*2,face-6,1,'#584a63');
+  }
+  box(x+4,y+h-3,4,1,'#58475d');
+}
+function sprite(kind,view){
+  ctx.clearRect(0,0,98,134);
+  const frame=G.KAY_HD_ATLAS.sprites['m_'+view+'_idle'];
+  ctx.save();ctx.translate(49-frame.pivot[0],130-frame.pivot[1]);
+  if(view==='side'){
+    if(kind===0)pack(-5,54,17,16,0);
+    if(kind===1)pack(-6,45,20,22,1);
+    if(kind===2)pack(-8,35,22,32,2);
+  }
+  ctx.drawImage(atlas,...frame.rect,0,0,frame.rect[2],frame.rect[3]);
+  if(view==='side'&&kind===1)webbing(7,40,1,48,4);
+  if(view==='front'){
+    if(kind===0){box(14,64,34,4,ink);buckle(29,63)}
+    if(kind===1){webbing(43,38,13,64,5);buckle(32,47)}
+    if(kind===2){webbing(15,38,17,60);webbing(43,38,41,60);buckle(15,47);buckle(42,47)}
+  }
+  if(view==='back'){
+    if(kind===0){box(9,58,43,5,ink);pack(15,54,32,16,0)}
+    if(kind===1){webbing(14,37,42,58,6);pack(21,46,30,22,1)}
+    if(kind===2){webbing(13,38,20,60);webbing(44,38,40,60);pack(15,35,32,33,2)}
+  }
+  ctx.restore();
+}
+function text(s,x,y,size,color='#eeeaf4',font='sans-serif'){
+  out.font='bold '+size+'px '+font;out.fillStyle=color;out.fillText(s,x,y);
+}
+function render(){
+  out.fillStyle='#10111b';out.fillRect(0,0,1260,850);out.imageSmoothingEnabled=false;
+  text('PLAN B',36,53,32);text('KAY   /   BOLSA DE BOTÍN',200,51,19,gold,'monospace');
+  text('ESTUDIO DE SILUETA     01 / 01',897,49,16,'#a9a7bc','monospace');
+  ['Lumbar','Bandolera','Mochila'].forEach((name,k)=>{
+    const x=24+k*408;
+    out.fillStyle=k===1?'#292938':'#1c1e2b';out.fillRect(x,88,396,726);
+    out.fillStyle=k===1?gold:'#39394a';out.fillRect(x,88,396,4);
+    text('ABC'[k],x+22,139,23,gold,'monospace');text(name,x+62,139,24);
+    text('1×   /   124 PX',x+22,179,14,'#b5b3c9','monospace');
+    ['front','side','back'].forEach((view,i)=>{
+      sprite(k,view);
+      out.drawImage(tile,x+17+i*132,190);
+      out.drawImage(tile,x+66+i*132-98,385,196,268);
+    });
+    text('2×   /   DETALLE',x+22,368,14,'#b5b3c9','monospace');
+    out.fillStyle='#414054';out.fillRect(x+22,675,352,1);
+    text(['Cinturón bajo','Correa diagonal','Doble tirante'][k],x+22,718,19);
+    text(['32 × 16 px','30 × 22 px','32 × 33 px'][k],x+22,753,17,gold,'monospace');
+    text('VISTA TRASERA',x+22,783,13,'#b5b3c9','monospace');
+  });
+}
+atlas.onload=render;atlas.src='../../assets/kay_hd_atlas.png';
+</script></html>

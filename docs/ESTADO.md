@@ -1,5 +1,15 @@
 # Estado · 21 diciembre 2026 — Fase 1 · Kay HD modular · caída y recuperación
 
+> [**Kay v21 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
+
+> [**Kay v20.5 · Joyería**](../tools/kay/heist.html) · Martillazo aprobado. Inicio directo con martillo y recogida del diamante. Escáner reservado para acciones específicas. Recogida hacia el abdomen aprobada en el laboratorio.
+
+> [**Kay v19.2 · Apuntado dinámico**](../tools/kay/aim.html) · Perfil aprobado por Venyi. Juego v14.
+
+> [**Editor v18.1**](../tools/kay/editor.html) · Perfil de Kay, arrastre de codos y manos, ángulo del arma y JSON compatible con v18.
+
+> **Actualización v17.3** · El laboratorio abre v17.2 frente a v17.3 (giro de cuerpo completo). La comparación v14/v17 sigue en el selector. Venyi aprobó el giro en reposo de nueve poses (450 ms) como referencia para el editor v18. Juego v14 intacto.
+
 > Estado vigente v14. Para retomar el trabajo, leer primero [CONTINUIDAD.md](CONTINUIDAD.md).
 
 ## Confirmado en entregas anteriores y conservado en v14
@@ -33,7 +43,7 @@
 - La vitrina vertical vacía original vuelve a mostrar cristal intacto: falta corregir ese arte. En horizontales/pedestal el vidrio roto persiste.
 - Cámara mural A1 pendiente: requiere orientación compatible con las cámaras giratorias.
 - Validar Safari/iPhone real en horizontal (HUD, toques, fluidez, PWA offline). No se ha medido rendimiento en ningún dispositivo real.
-- [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Huida es la única carrera de v16, con un 30 % más de velocidad en el laboratorio. [Transiciones v17](KAY_V17.md) publicadas en laboratorio, pendientes de revisión visual. La demo no es el editor v18, que aún no está construido. El juego sigue en v14. Siguen pendientes iPhone y la escena completa de joyería.
+- [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Huida es la única carrera de v16, con un 30 % más de velocidad en el laboratorio. [Transiciones v17](KAY_V17.md) con giro en reposo v17.3 aprobado. El editor v18 funciona por separado. El juego sigue en v14. Siguen pendientes iPhone y la escena completa de joyería.
 
 ## Cierre de continuidad
 - GitHub Pages de runtime v14 (`222bfa81ded72288489846696e130cb60089a14f`) confirmado con Actions exitoso.

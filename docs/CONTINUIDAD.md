@@ -1,8 +1,18 @@
 # PLAN B — Documento maestro de continuidad
-**Actualizado: 22 de diciembre de 2026 · responsable/usuario: Venyi**
+
+> [**Kay v21 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
+
+> [**Kay v20.5 · Joyería**](../tools/kay/heist.html) · Martillazo aprobado. Inicio directo con martillo y recogida del diamante. Escáner reservado para acciones específicas. Recogida hacia el abdomen aprobada en el laboratorio.
+
+> [**Kay v19.2 · Apuntado dinámico**](../tools/kay/aim.html) · Perfil aprobado por Venyi. Juego v14.
+
+> [**Editor v18.1**](../tools/kay/editor.html) · Perfil de Kay, arrastre de codos y manos, ángulo del arma y JSON compatible con v18.
+
+> **Actualización v17.3** · El laboratorio abre v17.2 frente a v17.3 (giro de cuerpo completo). La comparación v14/v17 sigue en el selector. Venyi aprobó el giro en reposo de nueve poses (450 ms) como referencia para el editor v18. Juego v14 intacto.
+**Actualizado: 23 de diciembre de 2026 · responsable/usuario: Venyi**
 **Estado:** base HD y vitrinas proporcionadas implementadas; Kay HD modular con caída/recuperación integrado; resto de la reconstrucción visual pendiente.
 
-**Prioridad vigente.** [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Huida es la única carrera de v16, con un 30 % más de velocidad en el laboratorio. [Transiciones v17](KAY_V17.md) publicadas en laboratorio y pendientes de revisión de Venyi. El editor v18 aún no existe. El juego sigue en v14.
+**Prioridad vigente.** [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Huida es la única carrera de v16, con un 30 % más de velocidad en el laboratorio. [Transiciones v17](KAY_V17.md) con giro en reposo v17.3 aprobado. El editor v18 está disponible en herramientas. El juego sigue en v14.
 
 ## 0. Cómo retomar el trabajo
 
@@ -13,7 +23,16 @@
 
 ### Instrucción para la próxima sesión
 
-> Continúa PLAN B desde el último `main` de Oliiveer18/PLAN-B. Lee primero `docs/CONTINUIDAD.md` y los documentos vigentes enlazados. Conserva todas las mecánicas actuales. Lee [Animación híbrida](ANIMACION_HIBRIDA.md). Revisar el laboratorio v17 con Venyi. Es una demo para comparar y reproducir transiciones, no un editor de animación. Si se aprueba, diseñar e implementar el editor v18. Mantener la huida a 228,8 px/s. Validar en iPhone si hay acceso. Aplica la arquitectura modular de cuerpo sin equipo, anclajes y sprites independientes. Prioriza calidad y vida de los personajes; muestra arte y animaciones reales comparables, no conceptos como si fueran capturas. No hagas pruebas de rendimiento en el Mac de Venyi. Trabaja de forma autónoma, valida cada cambio en el entorno disponible, documenta las limitaciones sin inventar resultados y actualiza GitHub cuando corresponda.
+> Continúa PLAN B desde el último main de Oliiveer18/PLAN-B. Lee AGENTS.md, CONTINUIDAD.md y la documentación vigente enlazada. Retoma la evaluación de Kay v21 en la joyería. Conserva v14 y las animaciones aprobadas. Antes de integrar el control directo, comprueba la decisión de Venyi tras probarlo en iPhone con táctil y DualSense.
+
+### Punto de reanudación · Kay v21
+
+- **Decisión abierta.** El diseño original se basa en órdenes. Venyi quería probar el control individual antes de decidir si conservarlo. La aprobación de la recogida v20.5 no autoriza sustituir las órdenes. Si descarta el control, conservar las animaciones para las acciones autónomas.
+- **Referencias aprobadas.** Giro en reposo v17.3 de 450 ms, perfil de apuntado v19.2 y martillazo y recogida v20.5. La gema se oculta contra el abdomen. Se descartaron la bandolera móvil y el bolsillo cerrado. Mantener el brazo de apoyo detrás de la cadera. Evitar el barrido visual al detenerse y comprobar pies y rodillas en carrera y al girar.
+- **Alcance.** La [prueba v21](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html) usa un recorte estático, un pedestal y límites propios. No hay disparo, IA, guardado ni inventario real. El giro detiene el desplazamiento y la secuencia de robo bloquea el control cinco segundos. Revisar la respuesta al invertir dirección, el ajuste a la vitrina y la vuelta a la carrera. El desplazamiento libre usa rig.js con mezcla de marcha y carrera en play.js, no la trayectoria prefijada de motion.js.
+- **Prueba real pendiente.** Safari horizontal, comprobar zonas seguras, dos dedos, apuntado y precisión del joystick. Emparejar el DualSense, pulsar cruz, mover con stick izquierdo, correr con R2, apuntar con L2 o stick derecho, robar con cruz y regresar a la izquierda. Comprobar desconexión, reconexión y repetición. Registrar modelo, iOS y problemas observados. No atribuir resultados de Chromium a hardware real.
+- **Verificación reproducible.** Desde la raíz ejecutar `bash tests/run_checks.sh` y, con Playwright para Python y Chromium, `python3 tests/kay_play_qa.py`. Esta última sirve el repositorio en un puerto local temporal, abre los laboratorios y prueba mando simulado y táctil a 844 × 390. Publicar las pruebas aprobadas para compartir en GitHub Pages y proporcionar el enlace directo. Evitar depender de archivos temporales de otra sesión.
+
 
 ## 1. Objetivo del producto y preferencias
 
@@ -97,7 +116,7 @@ Hito previo del repositorio tras proporciones: `a2be206cf44cae607c8b8f38a02b0032
 |---|---|---|
 | 0 · Fundamentos HD y props | Implementada; QA Canvas, iPhone pendiente | atlas reproducibles, escala y objetivos accesibles |
 | 1 · Vertical slice joyería | Parcial: Kay HD hecho; arquitectura/suelo/encuadre pendientes | escena jugable coherente y validación real en iPhone |
-| 1.5 · Animación híbrida | V17 publicada en laboratorio; pendiente aprobación visual | animaciones y transiciones aprobadas, regresiones descartadas y validación móvil |
+| 1.5 · Animación híbrida | V21 experimental, pendiente decisión sobre control directo | animaciones y transiciones aprobadas, regresiones descartadas y validación móvil |
 | 2 · Banda y PNJ | Kay ya integrado; Vega siguiente, Brisa/Tano/Nico/Mimi/Rex y empleados/guardias/policías pendientes | personajes vivos, retratos, equipo modular y estados |
 | 3 · Joyería completa | Parcial, 8 objetivos + A1; falta cámara mural, vidrio vertical vacío, exterior/acabados | materiales, escala y luces coherentes |
 | 4 · Impacto, HUD y control | Pendiente mejorar | efectos, audio, HUD, toques, feedback, pruebas de flujo |
