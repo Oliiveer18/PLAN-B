@@ -1,6 +1,8 @@
 # PLAN B · Atracos pixel
 
-> [**Kay v21.1 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1) · Control directo experimental. Juego v14 intacto.
+> **Próxima tarea** · [Comparar tres perspectivas de la joyería en iPhone](docs/JOYERIA_ABC.md). Se mantiene la estrategia por órdenes de v14. El control directo queda aparcado.
+
+[Laboratorio v21.1 archivado](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1)
 
 > [**Kay v20.5 · Joyería**](tools/kay/heist.html) · Martillazo aprobado. Inicio directo con martillo y recogida del diamante. Escáner reservado para acciones específicas. Recogida hacia el abdomen aprobada en el laboratorio.
 

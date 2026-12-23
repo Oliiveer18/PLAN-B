@@ -1,6 +1,8 @@
 # PLAN B — Documento maestro de continuidad
 
-> [**Kay v21.1 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
+> **Próxima tarea** · [Comparar tres perspectivas de la joyería en iPhone](JOYERIA_ABC.md). Se mantiene la estrategia por órdenes de v14. El control directo queda aparcado.
+
+[Laboratorio v21.1 archivado](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1)
 
 > [**Kay v20.5 · Joyería**](../tools/kay/heist.html) · Martillazo aprobado. Inicio directo con martillo y recogida del diamante. Escáner reservado para acciones específicas. Recogida hacia el abdomen aprobada en el laboratorio.
 
@@ -12,7 +14,7 @@
 **Actualizado: 23 de diciembre de 2026 · responsable/usuario: Venyi**
 **Estado:** base HD y vitrinas proporcionadas implementadas; Kay HD modular con caída/recuperación integrado; resto de la reconstrucción visual pendiente.
 
-**Prioridad vigente.** [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Huida es la única carrera de v16, con un 30 % más de velocidad en el laboratorio. [Transiciones v17](KAY_V17.md) con giro en reposo v17.3 aprobado. El editor v18 está disponible en herramientas. El juego sigue en v14.
+**Historial de animación.** [Fase 1.5 — Animación híbrida](ANIMACION_HIBRIDA.md) aprobada para prototipar. [Estudio v15 de Kay](KAY_V15.md) aprobado. [Perfil v16](KAY_V16.md) disponible en el laboratorio. Huida es la única carrera de v16, con un 30 % más de velocidad en el laboratorio. [Transiciones v17](KAY_V17.md) con giro en reposo v17.3 aprobado. El editor v18 está disponible en herramientas. El juego sigue en v14.
 
 ## 0. Cómo retomar el trabajo
 
@@ -23,14 +25,14 @@
 
 ### Instrucción para la próxima sesión
 
-> Continúa PLAN B desde el último main de Oliiveer18/PLAN-B. Lee AGENTS.md, CONTINUIDAD.md y la documentación vigente enlazada. Retoma la evaluación de Kay v21.1 en la joyería. Conserva v14 y las animaciones aprobadas. Antes de integrar el control directo, comprueba la decisión de Venyi tras probarlo en iPhone con táctil y DualSense.
+> Continúa PLAN B desde el último main de Oliiveer18/PLAN-B. Lee AGENTS.md, CONTINUIDAD.md y los documentos vigentes enlazados. Ejecuta la comparación visual de [JOYERIA_ABC.md](JOYERIA_ABC.md). Presenta las tres opciones y espera la elección de Venyi antes de modificar el juego.
 
-### Punto de reanudación · Kay v21.1
+### Punto de reanudación · Perspectiva y profundidad de la joyería
 
-- **Decisión abierta.** El diseño original se basa en órdenes. Venyi quería probar el control individual antes de decidir si conservarlo. La aprobación de la recogida v20.5 no autoriza sustituir las órdenes. Si descarta el control, conservar las animaciones para las acciones autónomas.
+- **Decisión tomada.** Priorizar las órdenes y la coordinación de personajes autónomos. Conservar v21.1 solo como experimento. Venyi observó cambios bruscos de pose, incoherencia del pañuelo y confusión sobre distancias en el suelo. La siguiente entrega es visual. Aún no se ha elegido entre 2D corregido, isométrica y 2.5D.
 - **Referencias aprobadas.** Giro en reposo v17.3 de 450 ms, perfil de apuntado v19.2 y martillazo y recogida v20.5. La gema se oculta contra el abdomen. Se descartaron la bandolera móvil y el bolsillo cerrado. Mantener el brazo de apoyo detrás de la cadera. Evitar el barrido visual al detenerse y comprobar pies y rodillas en carrera y al girar.
 - **Alcance.** La [prueba v21.1](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1) usa un recorte estático, un pedestal y límites propios. No hay disparo, IA, guardado ni inventario real. El giro responde sin pausa y la secuencia de robo bloquea el control cinco segundos. Revisar la respuesta al invertir dirección, el ajuste a la vitrina y la vuelta a la carrera. El desplazamiento libre usa rig.js con mezcla de marcha y carrera en play.js, no la trayectoria prefijada de motion.js.
-- **Prueba real pendiente.** Safari horizontal, comprobar zonas seguras, dos dedos, apuntado y precisión del joystick. Emparejar el DualSense, pulsar cruz, mover con stick izquierdo, correr pulsando L3, apuntar con L2 o stick derecho, robar con cruz y regresar a la izquierda. Comprobar desconexión, reconexión y repetición. Registrar modelo, iOS y problemas observados. No atribuir resultados de Chromium a hardware real.
+- **Pruebas anteriores.** Chromium con mando simulado y táctil. Sin validación física de DualSense ni Safari en iPhone. Las pruebas del mando quedan fuera de la tarea de perspectiva.
 - **Verificación reproducible.** Desde la raíz ejecutar `bash tests/run_checks.sh` y, con Playwright para Python y Chromium, `python3 tests/kay_play_qa.py`. Esta última sirve el repositorio en un puerto local temporal, abre los laboratorios y prueba mando simulado y táctil a 844 × 390. Publicar las pruebas aprobadas para compartir en GitHub Pages y proporcionar el enlace directo. Evitar depender de archivos temporales de otra sesión.
 
 
@@ -116,7 +118,7 @@ Hito previo del repositorio tras proporciones: `a2be206cf44cae607c8b8f38a02b0032
 |---|---|---|
 | 0 · Fundamentos HD y props | Implementada; QA Canvas, iPhone pendiente | atlas reproducibles, escala y objetivos accesibles |
 | 1 · Vertical slice joyería | Parcial: Kay HD hecho; arquitectura/suelo/encuadre pendientes | escena jugable coherente y validación real en iPhone |
-| 1.5 · Animación híbrida | V21 experimental, pendiente decisión sobre control directo | animaciones y transiciones aprobadas, regresiones descartadas y validación móvil |
+| 1.5 · Animación híbrida | Control directo aparcado. Conservar referencias aprobadas | animaciones y transiciones aprobadas, regresiones descartadas y validación móvil |
 | 2 · Banda y PNJ | Kay ya integrado; Vega siguiente, Brisa/Tano/Nico/Mimi/Rex y empleados/guardias/policías pendientes | personajes vivos, retratos, equipo modular y estados |
 | 3 · Joyería completa | Parcial, 8 objetivos + A1; falta cámara mural, vidrio vertical vacío, exterior/acabados | materiales, escala y luces coherentes |
 | 4 · Impacto, HUD y control | Pendiente mejorar | efectos, audio, HUD, toques, feedback, pruebas de flujo |

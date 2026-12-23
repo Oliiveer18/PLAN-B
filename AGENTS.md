@@ -1,5 +1,8 @@
 # PLAN B — guía de continuidad para agentes
 
+> **Próxima tarea** · [Comparar tres perspectivas de la joyería en iPhone](docs/JOYERIA_ABC.md). Se mantiene la estrategia por órdenes de v14. El control directo queda aparcado.
+
+
 Antes de trabajar, leer `docs/CONTINUIDAD.md`, `docs/ESTADO.md`, `docs/ROADMAP.md`, `docs/ART_DIRECTION.md`, `docs/ASSET_PIPELINE.md`. Esta documentación representa el estándar actual; los archivos históricos no deben prevalecer sobre ella.
 
 - Preservar mecánicas, guardados y colisiones en cambios visuales. No introducir muerte permanente ni inventario jugable de armas por el simple hecho de existir recursos visuales.

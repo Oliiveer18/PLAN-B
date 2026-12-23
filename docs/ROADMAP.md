@@ -1,6 +1,8 @@
 # Roadmap visual vigente · 23/12/2026
 
-> [**Kay v21.1 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
+> **Próxima tarea** · [Comparar tres perspectivas de la joyería en iPhone](JOYERIA_ABC.md). Se mantiene la estrategia por órdenes de v14. El control directo queda aparcado.
+
+[Laboratorio v21.1 archivado](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1)
 
 > [**Kay v20.5 · Joyería**](../tools/kay/heist.html) · Martillazo aprobado. Inicio directo con martillo y recogida del diamante. Escáner reservado para acciones específicas. Recogida hacia el abdomen aprobada en el laboratorio.
 
@@ -20,9 +22,9 @@ El detalle y criterios de salida están en [CONTINUIDAD.md](CONTINUIDAD.md).
 6. **Fase 5 — Casino y banco.** Extender el estándar validado, no generar todo antes de la prueba de joyería.
 7. **Fase 6 — Guarida, portada, persecución y pulido.** Validar iPhone real y versión PWA.
 
-## Fase 1.5 · Evaluar Kay v21.1
+## Prioridad inmediata · Escala y profundidad
 
-1. Validar en Safari horizontal el recorrido con controles táctiles y DualSense físico. Revisar el giro con cambio de dirección, la parada, los pies y la salida del atraco.
-2. Recoger la decisión de Venyi sobre el control directo. Sigue siendo experimental.
-3. Preparar por separado la reutilización de las animaciones aprobadas en las órdenes del juego. Comparar contra v14 y preservar guardados, inventario y colisiones.
-4. Validar la joyería completa a escala real antes de extender el sistema a Vega.
+1. Comparar la joyería v14 y la captura usada en el laboratorio para localizar los problemas de escala.
+2. Preparar las [tres propuestas visuales](JOYERIA_ABC.md) con Kay a escala de iPhone horizontal.
+3. Presentar resultados y esperar la elección de Venyi. La decisión sobre perspectiva sigue abierta.
+4. Tras la elección, planificar la validación de la joyería estratégica antes de ampliar la banda. Mantener aparcado el control directo.
