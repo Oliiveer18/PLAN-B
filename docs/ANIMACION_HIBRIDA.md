@@ -1,6 +1,6 @@
 # Fase 1.5 — Animación híbrida de Kay
 
-> [**Kay v21 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
+> [**Kay v21.1 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
 
 > [**Kay v20.5 · Joyería**](../tools/kay/heist.html) · Martillazo aprobado. Inicio directo con martillo y recogida del diamante. Escáner reservado para acciones específicas. Recogida hacia el abdomen aprobada en el laboratorio.
 
@@ -99,7 +99,12 @@ Se descarta la bandolera por su movimiento. En joyería el brazo de apoyo se dib
 ## v20.5 · Recogida hacia el abdomen
 El gesto termina contra el chaleco, sin interacción con el bolsillo. La gema se dibuja a tamaño constante detrás de Kay desde el pedestal hasta que queda oculta. La mano se retira vacía. Duración de 5 s. Aprobada visualmente en el laboratorio. Pendiente de integración en v14.
 
-## v21 · Control directo experimental
-Probar en horizontal. Joystick táctil izquierdo con carrera al extenderlo, arrastre en Apuntar y botón Robar. Mando estándar mediante Gamepad API en contexto seguro, stick izquierdo y R2 para correr, L2 o stick derecho para apuntar, cruz para robar o repetir. Teclado WASD o flechas, Mayús, Q y E. El apuntado es visual. La secuencia de cinco segundos se ejecuta al activar la vitrina, después se recupera el control para huir a la izquierda.
+## v21.1 · Control directo experimental
+Probar en horizontal. Joystick táctil izquierdo con carrera al extenderlo, arrastre en Apuntar y botón Robar. Mando estándar mediante Gamepad API en contexto seguro, stick izquierdo y pulsación L3 para correr, L2 o stick derecho para apuntar, cruz para robar o repetir. Teclado WASD o flechas, Mayús, Q y E. El apuntado es visual. La secuencia de cinco segundos se ejecuta al activar la vitrina, después se recupera el control para huir a la izquierda.
 
 Escenario recortado de la captura de joyería, con límites propios. No toca partidas ni activa control directo en v14. Se comparte la coreografía de jewelry.js y el apuntado de target.js con los laboratorios anteriores. Prueba en Chromium con mando simulado. Falta validar Safari en iPhone y DualSense físico, y decidir si conservar esta modalidad.
+
+### Controles v21.1
+El stick izquierdo desplaza y orienta en reposo del stick derecho. L2 mantiene la dirección cuando se centra el derecho. El stick derecho dirige la mira en 360 grados. También se puede arrastrar Apuntar con el segundo dedo. El desplazamiento continúa al invertir dirección y la fase de paso se invierte al retroceder. La referencia de giro v17.3 se conserva en su laboratorio. En la prueba libre se alternan perfil, frente y espalda con un margen angular para evitar cambios espurios. Las vistas verticales usan el atlas HD y pasos articulados simplificados. Falta validar visualmente cambios de vista y pasos laterales.
+
+L3 activa la carrera con el stick inclinado. Se mantiene al soltar el botón hasta parar, apuntar, interactuar o desconectar. R2 queda libre. Validar en el mando físico.

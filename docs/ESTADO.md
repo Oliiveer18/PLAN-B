@@ -1,6 +1,6 @@
 # Estado · 21 diciembre 2026 — Fase 1 · Kay HD modular · caída y recuperación
 
-> [**Kay v21 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
+> [**Kay v21.1 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
 
 > [**Kay v20.5 · Joyería**](../tools/kay/heist.html) · Martillazo aprobado. Inicio directo con martillo y recogida del diamante. Escáner reservado para acciones específicas. Recogida hacia el abdomen aprobada en el laboratorio.
 

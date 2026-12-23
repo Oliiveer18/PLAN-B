@@ -1,6 +1,6 @@
 # Roadmap visual vigente · 23/12/2026
 
-> [**Kay v21 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
+> [**Kay v21.1 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
 
 > [**Kay v20.5 · Joyería**](../tools/kay/heist.html) · Martillazo aprobado. Inicio directo con martillo y recogida del diamante. Escáner reservado para acciones específicas. Recogida hacia el abdomen aprobada en el laboratorio.
 
@@ -20,7 +20,7 @@ El detalle y criterios de salida están en [CONTINUIDAD.md](CONTINUIDAD.md).
 6. **Fase 5 — Casino y banco.** Extender el estándar validado, no generar todo antes de la prueba de joyería.
 7. **Fase 6 — Guarida, portada, persecución y pulido.** Validar iPhone real y versión PWA.
 
-## Fase 1.5 · Evaluar Kay v21
+## Fase 1.5 · Evaluar Kay v21.1
 
 1. Validar en Safari horizontal el recorrido con controles táctiles y DualSense físico. Revisar el giro con cambio de dirección, la parada, los pies y la salida del atraco.
 2. Recoger la decisión de Venyi sobre el control directo. Sigue siendo experimental.

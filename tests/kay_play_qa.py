@@ -28,7 +28,49 @@ def check(page, base):
         }
       }
       pad.buttons[7]={pressed:true};
+      function check(ok, label){if(!ok)throw Error(label)}
+      tick(1);
+      check(player.run===0,'R2 must not sprint');
+      pad.buttons[10]={pressed:true};
+      tick(1);
+      pad.buttons[10]={pressed:false};
+      tick(15);
+      check(player.run===1,'L3 click must latch');
+      pad.axes=[0,-1,0,0];
+      tick(1);
+      check(player.view==='back'&&player.y<267,'up');
+      pad.axes=[0,1,0,0];
+      tick(1);
+      check(player.view==='front'&&player.y===267,'immediate reversal');
+      pad.buttons[6]={pressed:true};
+      pad.axes=[-1,0,1,0];
+      const start=player.x;
+      tick(12);
+      check(player.x<start&&player.lookX===1&&!sprintLatch,'backpedal');
+      pad.axes=[-1,0,0,0];
+      tick(1);
+      check(player.lookX===1,'L2 heading lock');
+      for(const sign of [-1,1]){
+        pad.axes=[1,0,0,sign];
+        tick(1);
+        check(player.lookY===sign&&player.view===(sign<0?'back':'front'),'vertical aim');
+      }
+      pad.buttons[6]={pressed:false};
+      pad.axes=[1,0,0,0];
+      tick(1);
+      check(player.lookX===1,'resume movement heading');
+      pad.buttons[10]={pressed:true};
+      tick(15);
+      pad.axes=[0,0,0,0];
+      tick(15);
+      check(!sprintLatch&&player.run===0,'stop clears sprint');
+      restart();
+      pad.axes=[1,0,0,0];
+      pad.buttons[10]={pressed:false};
+      tick(1);
+      pad.buttons[10]={pressed:true};
       tick(145);
+      pad.buttons[10]={pressed:false};
       const states=[near(player)];
       pad.axes=[0,0,.8,-.4];
       tick(20);
@@ -40,6 +82,7 @@ def check(page, base):
       tick(310);
       states.push(player.state);
       pad.axes[0]=-1;
+      pad.buttons[10]={pressed:true};
       tick(190);
       states.push(player.state);
       pad=null;
@@ -65,7 +108,7 @@ def check(page, base):
     page.wait_for_function("player.state==='escape'")
     move(-40, "player.state==='done'")
     assert not errors, errors
-    print("Kay v21 OK · Chromium · simulated gamepad and touch")
+    print("Kay v21.1 OK · Chromium · simulated gamepad and touch")
 
 
 if __name__ == "__main__":

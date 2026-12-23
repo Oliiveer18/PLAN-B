@@ -1,7 +1,7 @@
 'use strict';
 // Local rehearsal only. No game state, inventory or save data is shared.
 const held=new Set(),sticks={move:[0,0],aim:[0,0]};
-let action=false,previous=false,connected=false;
+let sprintHeld=false,sprintLatch=false,touchAim=false,action=false,previous=false,connected=false;
 for(const name of Object.keys(sticks)){
   const el=$(name);
   let pointer=null;
@@ -16,11 +16,12 @@ for(const name of Object.keys(sticks)){
   }
   el.onpointerdown=e=>{
     pointer=e.pointerId;el.setPointerCapture(pointer);
-    if(name==='aim')sticks.aim=[0,.001];else drag(e);
+    if(name==='aim')touchAim=true;else drag(e);
   };
   el.onpointermove=drag;
   el.onlostpointercapture=e=>{
     if(pointer!==e.pointerId)return;
+    if(name==='aim')touchAim=false;
     pointer=null;sticks[name]=[0,0];
     if(name==='move')el.firstElementChild.style.transform='';
   };
@@ -32,7 +33,7 @@ onkeydown=e=>{
   if(!e.repeat&&['Space','KeyE'].includes(e.code))action=true;
 };
 onkeyup=e=>held.delete(e.code);
-onblur=()=>{held.clear();sticks.move=sticks.aim=[0,0];action=false};
+onblur=()=>{sprintLatch=false;touchAim=false;held.clear();sticks.move=sticks.aim=[0,0];action=false};
 function controls(){
   let pad;
   try{pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p?.connected&&p.mapping==='standard')}catch{}
@@ -46,14 +47,34 @@ function controls(){
   const y=sticks.move[1]||my||Number(down(13))-Number(down(12))||key('KeyS','ArrowDown')-key('KeyW','ArrowUp');
   const press=down(0),use=action||(press&&!previous);
   previous=press;action=false;
-  const run=down(7)||key('ShiftLeft','ShiftRight')||Math.hypot(...sticks.move)>.84;
-  return {x,y,use,run,aim:!!(ax||ay||down(6)||held.has('KeyQ')||sticks.aim.some(Boolean)),
-    dx:sticks.aim[0]||ax,dy:sticks.aim[1]||ay};
+
+  const [dx,dy]=touchAim?sticks.aim:[ax,ay];
+  const aim=!!(touchAim||down(6)||ax||ay||held.has('KeyQ'));
+  // Standard Gamepad mapping: left stick click is button 10.
+  if(!connected||aim||Math.hypot(mx,my)<=.18||!['approach','escape'].includes(player.state)){
+    sprintLatch=false;
+  }else if(down(10)&&!sprintHeld){
+    sprintLatch=true;
+  }
+  sprintHeld=down(10);
+  const run=sprintLatch||key('ShiftLeft','ShiftRight')||Math.hypot(...sticks.move)>.84;
+  return {x,y,use,run,aim,dx,dy};
+}
+function orient(p,x,y){
+  const length=Math.hypot(x,y);
+  if(length<=.18)return;
+  p.lookX=x/length;p.lookY=y/length;
+  // Hysteresis prevents noisy sticks from alternating views at a boundary.
+  const vertical=Math.abs(y)>Math.abs(x)*(p.view==='side'?1.55:1.28);
+  p.view=vertical?(y<0?'back':'front'):'side';
+  if(!vertical)p.face=Math.sign(x);
+  p.pitch=Math.atan2(p.lookY,Math.abs(p.lookX));
 }
 const stand=622,floor=267;
 let player;
 function restart(){
-  player={x:156,y:floor,face:1,turn:0,phase:0,weight:0,run:0,raise:0,
+  sprintLatch=false;
+  player={x:156,y:floor,face:1,view:"side",lookX:1,lookY:0,pitch:0,phase:0,weight:0,run:0,raise:0,
           state:'approach',timer:0};
 }
 restart();
@@ -74,31 +95,72 @@ function update(dt,input){
     if(u===1){p.state='rob';p.timer=0}
     return;
   }
-  if(input.use&&near(p)&&p.state==='approach')p.pending=true;
-  const direction=p.pending?1:Math.sign(Math.abs(input.dx)>.25?input.dx:Math.abs(input.x)>.15?input.x:0);
-  if(!p.turn&&direction&&direction!==p.face)p.turn=.001;
-  if(p.turn){
-    p.turn+=dt/.45;
-    if(p.turn>=1){p.turn=0;p.face*=-1;p.weight=0}
-    return;
+  if(input.use&&near(p)&&p.state==='approach'){
+    orient(p,1,0);
+    p.fromX=p.x;p.fromY=p.y;p.timer=0;p.state='align';return;
   }
-  if(p.pending){
-    p.pending=false;p.fromX=p.x;p.fromY=p.y;p.timer=0;p.state='align';return;
-  }
+  // With the trigger held, neutral aim preserves heading even while retreating.
+  if(input.aim)orient(p,input.dx,input.dy);
+  else orient(p,input.x,input.y);
   const length=Math.hypot(input.x,input.y);
   p.raise=clamp(p.raise+(input.aim?1:-1)*dt*6,0,1);
-  p.pitch=Math.atan2(input.dy,Math.max(.35,Math.abs(input.dx)));
-  const running=input.run&&!input.aim&&length>.15;
+
+  const running=input.run&&!input.aim&&length>.18;
   p.run=clamp(p.run+(running?1:-1)*dt*5,0,1);
   const speed=(123+116*p.run)*(1-.42*p.raise);
-  const stride=length>.15?speed*dt/Math.max(1,length):0;
+  const stride=length>.18?speed*dt/Math.max(1,length):0;
   const x=clamp(p.x+stride*input.x,76,stand);
   const y=clamp(p.y+stride*input.y,215,310);
   const travel=Math.hypot(x-p.x,y-p.y);
-  p.phase+=travel/(74+38*p.run);
+  const forward=(x-p.x)*p.lookX+(y-p.y)*p.lookY;
+  const direction=forward<-.1*travel?-1:1;
+  p.phase=(p.phase+1+direction*travel/(74+38*p.run))%1;
   p.weight=clamp(p.weight+(travel>0?1:-1)*dt*7,0,1);
   p.x=x;p.y=y;
   if(p.state==="escape"&&x<=108){p.state='done';p.timer=0}
+}
+// Keep the hands and weapon on the same torso while the feet alternate.
+function verticalBody(p){
+  const aiming=p.raise>.35;
+  const key=p.view+(aiming?'_aim':'_idle');
+  const {rect:[x,y,w,h],pivot:[cx,cy],sockets}=G.KAY_HD_ATLAS.sprites[key];
+  const wave=Math.sin(tau*p.phase)*p.weight;
+  const bob=Math.round(Math.abs(wave)*(2+3*p.run));
+  const split=cy-38;
+  const spread=aiming?1:1.3;
+  c.save();c.translate(90,140);
+  for(const side of [-1,1]){
+    const offset=side<0?0:cx,width=side<0?cx:w-cx;
+    const lift=Math.max(0,side*wave)*(7+9*p.run);
+    c.save();c.translate(0,-38+bob);
+    c.rotate(side*wave*.045*spread);
+    c.drawImage(atlas,x+offset,y+split,width,h-split,offset-cx,-1,width,39-lift-bob);
+    c.restore();
+  }
+  c.translate(0,bob);
+  function weapon(){
+    const [hx,hy]=sockets.hand;
+    c.save();c.translate(hx-cx,hy-cy);
+    if(p.view==='back'){c.translate(5,-3);c.rotate(Math.atan2(p.lookY,p.lookX))}
+    G.drawEquipmentSprite(c,'pistol',p.view,0,0,1,1);
+    c.restore();
+  }
+  if(aiming&&p.view==='back')weapon();
+  c.drawImage(atlas,x,y,w,split,-cx,-cy,w,split);
+  if(aiming&&p.view==='front')weapon();
+  c.restore();
+}
+function sight(p){
+  if(p.raise<.35)return;
+  out.save();
+  out.translate(82*p.lookX,-70+82*p.lookY);
+  out.strokeStyle='#18121f';out.lineWidth=3;
+  out.beginPath();out.arc(0,0,7,0,tau);
+  for(let i=0;i<4;i++){
+    out.moveTo(5,0);out.lineTo(11,0);out.rotate(Math.PI/2);
+  }
+  out.stroke();out.strokeStyle='#9cfff0';out.lineWidth=1.5;out.stroke();
+  out.restore();
 }
 function body(p,t){
   const r=skeleton(p.phase*74,p.weight,false,t);
@@ -118,10 +180,11 @@ function body(p,t){
     r.arms.mainAngle*=p.raise;r.arms.mainFlex*=p.raise;
   }
   c.clearRect(0,0,180,148);
-  if(p.turn)drawTurn(p.turn,p.face<0);
+  if(p.view!=='side')verticalBody(p);
   else hybrid(r,false,p.face<0,false);
   out.fillStyle='#23133177';out.beginPath();out.ellipse(0,0,33,6,0,0,tau);out.fill();
   out.drawImage(layer,-90,-140,180,148);
+  sight(p);
 }
 function draw(t){
   const p=player,rob=p.state==='rob',done=p.state==='done',loot=done||p.state==='escape';
@@ -145,7 +208,7 @@ function draw(t){
   $('pad').textContent=connected?'● Mando activo':'Pulsa ✕ en el mando';
   $('use').disabled=!can&&!done;
   $('use').textContent=done?'Repetir':'Robar';
-  $('hint').textContent=done?'✕ · Repetir':loot?'← Huye con el diamante':rob?'Joyería · '+Math.floor(100*p.timer/duration)+' %':can?'✕ / E · Robar':connected?'R2 · Correr   /   L2 · Apuntar':'Acércate a la vitrina →';
+  $('hint').textContent=done?'✕ · Repetir':loot?'← Huye con el diamante':rob?'Joyería · '+Math.floor(100*p.timer/duration)+' %':can?'✕ / E · Robar':connected?'L3 · Correr   /   L2 · Apuntar':'Acércate a la vitrina →';
 }
 Promise.all([ready,displays.decode()]).then(()=>{
   let last=performance.now();

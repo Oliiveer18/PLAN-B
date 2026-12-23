@@ -1,6 +1,6 @@
 # PLAN B — Documento maestro de continuidad
 
-> [**Kay v21 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
+> [**Kay v21.1 · Jugar en GitHub Pages**](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1) · Control directo experimental y opcional, pendiente de decisión. Juego v14 intacto.
 
 > [**Kay v20.5 · Joyería**](../tools/kay/heist.html) · Martillazo aprobado. Inicio directo con martillo y recogida del diamante. Escáner reservado para acciones específicas. Recogida hacia el abdomen aprobada en el laboratorio.
 
@@ -23,14 +23,14 @@
 
 ### Instrucción para la próxima sesión
 
-> Continúa PLAN B desde el último main de Oliiveer18/PLAN-B. Lee AGENTS.md, CONTINUIDAD.md y la documentación vigente enlazada. Retoma la evaluación de Kay v21 en la joyería. Conserva v14 y las animaciones aprobadas. Antes de integrar el control directo, comprueba la decisión de Venyi tras probarlo en iPhone con táctil y DualSense.
+> Continúa PLAN B desde el último main de Oliiveer18/PLAN-B. Lee AGENTS.md, CONTINUIDAD.md y la documentación vigente enlazada. Retoma la evaluación de Kay v21.1 en la joyería. Conserva v14 y las animaciones aprobadas. Antes de integrar el control directo, comprueba la decisión de Venyi tras probarlo en iPhone con táctil y DualSense.
 
-### Punto de reanudación · Kay v21
+### Punto de reanudación · Kay v21.1
 
 - **Decisión abierta.** El diseño original se basa en órdenes. Venyi quería probar el control individual antes de decidir si conservarlo. La aprobación de la recogida v20.5 no autoriza sustituir las órdenes. Si descarta el control, conservar las animaciones para las acciones autónomas.
 - **Referencias aprobadas.** Giro en reposo v17.3 de 450 ms, perfil de apuntado v19.2 y martillazo y recogida v20.5. La gema se oculta contra el abdomen. Se descartaron la bandolera móvil y el bolsillo cerrado. Mantener el brazo de apoyo detrás de la cadera. Evitar el barrido visual al detenerse y comprobar pies y rodillas en carrera y al girar.
-- **Alcance.** La [prueba v21](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html) usa un recorte estático, un pedestal y límites propios. No hay disparo, IA, guardado ni inventario real. El giro detiene el desplazamiento y la secuencia de robo bloquea el control cinco segundos. Revisar la respuesta al invertir dirección, el ajuste a la vitrina y la vuelta a la carrera. El desplazamiento libre usa rig.js con mezcla de marcha y carrera en play.js, no la trayectoria prefijada de motion.js.
-- **Prueba real pendiente.** Safari horizontal, comprobar zonas seguras, dos dedos, apuntado y precisión del joystick. Emparejar el DualSense, pulsar cruz, mover con stick izquierdo, correr con R2, apuntar con L2 o stick derecho, robar con cruz y regresar a la izquierda. Comprobar desconexión, reconexión y repetición. Registrar modelo, iOS y problemas observados. No atribuir resultados de Chromium a hardware real.
+- **Alcance.** La [prueba v21.1](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1) usa un recorte estático, un pedestal y límites propios. No hay disparo, IA, guardado ni inventario real. El giro responde sin pausa y la secuencia de robo bloquea el control cinco segundos. Revisar la respuesta al invertir dirección, el ajuste a la vitrina y la vuelta a la carrera. El desplazamiento libre usa rig.js con mezcla de marcha y carrera en play.js, no la trayectoria prefijada de motion.js.
+- **Prueba real pendiente.** Safari horizontal, comprobar zonas seguras, dos dedos, apuntado y precisión del joystick. Emparejar el DualSense, pulsar cruz, mover con stick izquierdo, correr pulsando L3, apuntar con L2 o stick derecho, robar con cruz y regresar a la izquierda. Comprobar desconexión, reconexión y repetición. Registrar modelo, iOS y problemas observados. No atribuir resultados de Chromium a hardware real.
 - **Verificación reproducible.** Desde la raíz ejecutar `bash tests/run_checks.sh` y, con Playwright para Python y Chromium, `python3 tests/kay_play_qa.py`. Esta última sirve el repositorio en un puerto local temporal, abre los laboratorios y prueba mando simulado y táctil a 844 × 390. Publicar las pruebas aprobadas para compartir en GitHub Pages y proporcionar el enlace directo. Evitar depender de archivos temporales de otra sesión.
 
 
