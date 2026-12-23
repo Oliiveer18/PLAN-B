@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLAN B · Kay 21</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{margin:0;background:#100f18;color:#fff4db;font:700 13px system-ui;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main{width:min(100vw,210dvh,1300px);position:relative}
+canvas{width:100%;display:block}
+header,footer{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:8px max(16px,env(safe-area-inset-left),env(safe-area-inset-right));background:linear-gradient(#110e1bef,transparent);gap:8px}
+b{color:#ffcb77;letter-spacing:2px}small{color:#80ead9}
+button,.stick{font:inherit;color:inherit;border:1px solid #fff6;background:#171224bc;border-radius:22px;padding:10px}
+footer{inset:auto 0 0;background:none;pointer-events:none;align-items:end}
+footer>*{pointer-events:auto}
+.stick{width:clamp(84px,24dvh,122px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 10px #fff1}
+i{border-radius:50%;width:48%;aspect-ratio:1;background:#fff2dcbd}
+#use{background:#ffcb77;color:#24172a;min-height:48px;min-width:80px}
+#use:disabled{opacity:.55}
+#aim{width:75px;height:75px;border-radius:50%}
+aside{display:flex;align-items:end;gap:12px}
+#hint{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#13111fe8;padding:8px 14px;border-radius:6px;color:#ffdc95}
+#pad{font-size:11px}
+@media(orientation:portrait){footer{top:105%;bottom:auto}header{top:-60px;flex-wrap:wrap}#hint{bottom:-160px}#pad{font-size:10px}}
+</style>
+<main>
+<canvas id="screen" width="1600" height="760"></canvas>
+<header><b>PLAN B <small>21</small></b><span id="goal">Cargando…</span><span id="pad"></span><button id="reset" aria-label="Reiniciar">↻</button></header>
+<div id="hint">Mueve el joystick · Estíralo para correr</div>
+<footer><div id="move" class="stick"><i></i></div><aside><button id="aim">Apuntar</button><button id="use" disabled>Robar</button></aside></footer>
+</main>
+<script src="../../js/display_variants_atlas.js"></script>
+<script>G.ART_SCALE=2</script>
+<script src="../../js/kay_hd_atlas.js"></script><script src="../../js/equipment.js"></script>
+<script src="../../js/sprites.js"></script><script src="rig.js"></script><script src="tailoring.js"></script><script src="sequence.js"></script><script src="motion.js"></script><script src="study.js"></script>
+<script src="jewelry.js"></script><script src="target.js"></script><script src="play.js"></script></html>

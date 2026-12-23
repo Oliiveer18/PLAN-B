@@ -22,7 +22,7 @@ function route(t){
   const phase=.25+96/74*(moving-fast)+228.8/112*fast;
   return {distance,phase,walk,run,aim:change(5.1,7.65,.55),speed:96*walk+132.8*run};
 }
-function sequence(t){
+function sequence(t,softRelease=false){
   const {distance,phase,walk,run,aim,speed}=route(t);
   const p=phase%1;
   const a=skeleton(p*74,1,false,t),b=sprint(p*112,1,t);
@@ -44,7 +44,7 @@ function sequence(t){
         if(route(mid).phase<phase-delta)lo=mid;else hi=mid;
       }
       const touch=route(hi);
-      ankle[0]=mix(ankle[0],touch.distance+mix(18.5,12,touch.run)-distance,lock);
+      ankle[0]=mix(ankle[0],touch.distance+mix(18.5,12,touch.run)-distance,softRelease?lock*(1-smooth((t-5.3)/.4)):lock);
     }
     // First and last stance have no full preceding/following cycle.
     if(t<1.2 && i===1)
