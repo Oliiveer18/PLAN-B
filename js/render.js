@@ -261,7 +261,7 @@
   /* ---------- clase Renderer ---------- */
   function Renderer(canvas) {
     this.disp = canvas; this.dctx = canvas.getContext('2d'); this.cv = mk(CW * RZ, CH * RZ); this.ctx = this.cv.getContext('2d'); this.ctx.imageSmoothingEnabled = false; this.ctx.setTransform(RZ, 0, 0, RZ, 0, 0);
-    this.camX = CW / 2; this.camY = CH / 2; this.mode = 'follow'; this.selId = null; this.vw = CW; this.vh = CH; this.camInit = false;
+    this.camX = CW / 2; this.camY = CH / 2; this.insets = { l: 0, t: 0, r: 0, b: 0 }; this.lupa = false; this.lupaBox = null; this.heistBox = null; this.mode = 'follow'; this.selId = null; this.vw = CW; this.vh = CH; this.camInit = false;
     this.scene = mk(CW * RZ, CH * RZ); this.sc = this.scene.getContext('2d'); this.sc.imageSmoothingEnabled = false; this.sc.setTransform(RZ, 0, 0, RZ, 0, 0);
     this.light = mk(CW * Z, CH * Z); this.lc = this.light.getContext('2d'); this.lc.setTransform(Z, 0, 0, Z, 0, 0);
     this.bloom = mk(CW >> 2, CH >> 2); this.bc = this.bloom.getContext('2d'); this.bloom2 = mk(CW >> 2, CH >> 2); this.b2c = this.bloom2.getContext('2d'); this.bloom3 = mk(CW >> 4, CH >> 4); this.b3c = this.bloom3.getContext('2d');
@@ -269,6 +269,15 @@
     gr.addColorStop(0, 'rgba(0,0,10,0)'); gr.addColorStop(1, 'rgba(0,0,10,.62)'); vg.fillStyle = gr; vg.fillRect(0, 0, CW, CH);
     this.rain = []; var rg = G.mulberry(9); for (var i = 0; i < 90; i++) this.rain.push({ x: rg() * CW, y: rg() * CH, v: 160 + rg() * 90, l: 4 + rg() * 5 });
     this.splash = []; this.static = null; this.sim = null; this.T = 0; this.lampCache = null;
+  }
+  /* encuadre del atraco entero: local, coche y acera, en unidades de mundo */
+  function heistBox(s) {
+    var x0 = W, x1 = 0, y0 = H, y1 = 0;
+    s.tiles.forEach(function (row, y) { for (var x = 0; x < row.length; x++) if (row[x] === '#' || row[x] === 'w') { x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); } });
+    var cx = s.car.x / TS, cy = s.car.y / TS;
+    x0 = Math.max(0, Math.min(x0 - .5, cx - 2)); x1 = Math.min(W, Math.max(x1 + .5, cx + 2));
+    y0 = Math.max(0, Math.min(y0 - .3, cy - 2)); y1 = Math.min(H, Math.max(y1 + 3, cy + 2));
+    return { x0: x0 * TS, y0: y0 * TS, x1: x1 * TS, y1: y1 * TS };
   }
   Renderer.prototype.setSim = function (s) {
     this.sim = s; this.depthPlants = []; this.visualSconces = [];
@@ -281,6 +290,7 @@
     }, this);
     this.static = G.renderStatic(s.T.tiles, s.T.theme, s.T.index + 3, usePlants);
     this.lampCache = null; this.lampT = 0;
+    this.heistBox = heistBox(s);
   };
 
   Renderer.prototype.visPoly = function (s, x, y, a0, fov, range, n) {
@@ -561,6 +571,12 @@
   Renderer.prototype.view = function (s) {
     var W = this.disp.width, H = this.disp.height, forceFit = !this.cover && (!s || s.phase === 'intro' || s.phase === 'chase' || (s.phase === 'done' && s.chase) || this.mode === 'all');
     var sc;
+    if (!forceFit && s && this.mode === 'heist' && this.heistBox) {
+      var b = this.heistBox, ins = this.insets, dpr = W / (this.disp.clientWidth || W);
+      sc = Math.min((W - (ins.l + ins.r) * dpr) / (b.x1 - b.x0), (H - (ins.t + ins.b) * dpr) / (b.y1 - b.y0));
+      this.vw = W / sc; this.vh = H / sc; this.sc2 = sc; this.camX = (b.x0 + b.x1) / 2 - (ins.l - ins.r) * dpr / 2 / sc; this.camY = (b.y0 + b.y1) / 2 - (ins.t - ins.b) * dpr / 2 / sc; this.camInit = false;
+      return { sc: sc, x0: this.camX - this.vw / 2, y0: this.camY - this.vh / 2, W: W, H: H };
+    }
     if (forceFit) sc = Math.min(W / CW, H / CH);
     else { var cm = Math.ceil(Math.max(W / CW, H / CH) / Z - 1e-6); sc = (cm + ((this.zoomK || 1) > 1 ? 1 : 0)) * Z; }
     var vw = W / sc, vh = H / sc; this.vw = vw; this.vh = vh; this.sc2 = sc;
@@ -580,13 +596,31 @@
   Renderer.prototype.blit = function (s) {
     if (!this.fit()) return; var v = this.view(s), g = this.dctx;
     g.fillStyle = '#05040c'; g.fillRect(0, 0, v.W, v.H);
+    this.lupaBox = null;
     var sx = Math.max(0, v.x0), sy = Math.max(0, v.y0), ex = Math.min(CW, v.x0 + this.vw), ey = Math.min(CH, v.y0 + this.vh);
     if (ex <= sx || ey <= sy) return;
-    g.imageSmoothingEnabled = false;
+    g.imageSmoothingEnabled = this.mode === 'heist' && v.sc < RZ;
     g.drawImage(this.cv, Math.round(sx * RZ), Math.round(sy * RZ), Math.round((ex - sx) * RZ), Math.round((ey - sy) * RZ), Math.round((sx - v.x0) * v.sc), Math.round((sy - v.y0) * v.sc), Math.round((ex - sx) * v.sc), Math.round((ey - sy) * v.sc));
+    this.drawLupa(s, v);
+  };
+  /* recuadro de cerca sobre el ladrón elegido; sólo en la vista del atraco */
+  Renderer.prototype.drawLupa = function (s, v) {
+    if (!this.lupa || this.mode !== 'heist' || !s || s.phase !== 'heist') return;
+    var id = this.selId, t = s.thieves.filter(function (t) { return t.id === id && t.state !== 'gone' && t.state !== 'inCar' && t.state !== 'arrested'; })[0];
+    if (!t) return;
+    var g = this.dctx, dpr = v.W / (this.disp.clientWidth || v.W), ins = this.insets;
+    var w = Math.round(Math.min(160 * dpr, v.W * .2)), h = Math.round(w * .66), pad = Math.round(6 * dpr);
+    var onRight = t.x > (this.heistBox.x0 + this.heistBox.x1) / 2;
+    var x = onRight ? Math.round(ins.l * dpr) + pad : v.W - Math.round(ins.r * dpr) - w - pad, y = Math.round(ins.t * dpr) + pad;
+    var sc = v.sc * 2.4, x0 = t.x - w / 2 / sc, y0 = t.y - h * .68 / sc;
+    this.lupaBox = { x: x, y: y, w: w, h: h, x0: x0, y0: y0, sc: sc };
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = '#05040c'; g.fillRect(x, y, w, h); g.imageSmoothingEnabled = false;
+    g.drawImage(this.cv, x - x0 * sc, y - y0 * sc, CW * sc, CH * sc); g.restore();
+    g.strokeStyle = '#38e8ff'; g.lineWidth = 2 * dpr; g.strokeRect(x, y, w, h);
   };
   Renderer.prototype.toWorld = function (clientX, clientY) {
-    var r = this.disp.getBoundingClientRect(), v = this.view(this.sim), px = (clientX - r.left) / r.width * this.disp.width, py = (clientY - r.top) / r.height * this.disp.height;
+    var r = this.disp.getBoundingClientRect(), v = this.view(this.sim), px = (clientX - r.left) / r.width * this.disp.width, py = (clientY - r.top) / r.height * this.disp.height, l = this.lupaBox;
+    if (l && this.mode === 'heist' && px >= l.x && px <= l.x + l.w && py >= l.y && py <= l.y + l.h) return [l.x0 + (px - l.x) / l.sc, l.y0 + (py - l.y) / l.sc];
     return [v.x0 + px / v.sc, v.y0 + py / v.sc];
   };
 

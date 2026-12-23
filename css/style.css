@@ -89,6 +89,7 @@ small{font-family:var(--px);font-size:8px;color:var(--dim);letter-spacing:.5px}
 .ctrls .main{display:flex;gap:8px;flex:1 1 100%}.ctrls .main .btn{flex:1;padding:14px 8px}
 .speed{display:flex;gap:6px;flex:1 1 auto}.speed .btn{flex:1}
 .ctrls .view{flex:none}
+.ctrls .lupa{display:none;flex:none}#game.heist .ctrls .lupa{display:block}.ctrls .lupa.on{color:#071018}
 .log{font-size:17px;color:var(--dim);height:44px;flex:none;background:#0a0818;padding:4px 10px;box-shadow:inset 0 0 0 2px #1a1540;overflow:hidden}
 .log div{padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.log .good{color:var(--green)}.log .bad{color:var(--red)}.log .warn{color:var(--gold)}
 .ordhint{color:var(--dim);font-size:16px;text-align:center;flex:none;margin-top:-2px}
@@ -107,6 +108,14 @@ small{font-family:var(--px);font-size:8px;color:var(--dim);letter-spacing:.5px}
   .speed{flex:none}.ctrls .view{width:100%}
   .log,.ordhint{display:none}
   .toast{bottom:10px}
+  /* vista del atraco entero: columnas más estrechas para dejar sitio al local */
+  #game.heist .crewrow{width:108px}
+  #game.heist .cm{grid-template-columns:22px 1fr;gap:4px;padding:4px}#game.heist .cm canvas{width:22px;height:27px}
+  #game.heist .cm .stt,#game.heist .cm .bag{font-size:13px}
+  #game.heist .ctrls{width:96px;gap:5px}#game.heist .ctrls .btn{font-size:7px;padding-left:2px;padding-right:2px}
+  #game.heist .ctrls .main{gap:5px}
+  #game.heist .speed{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  #game.heist .ctrls .lupa{width:100%}
 }
 @media (max-width:640px){.cm .nm{font-size:6px}}
 

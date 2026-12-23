@@ -1,6 +1,6 @@
 # ART_DIRECTION (resumen oficial)
 
-> **Próxima tarea** · Venyi elige dirección con [el atraco entero](JOYERIA_ATRACO_ENTERO.md). Se recomienda reencuadrar la vista actual y rehacer personajes; la recomendación C · 2.5D queda retirada. El juego sigue en v14 hasta esa elección.
+> **Próxima tarea** · Comparar a Vega HD a escala real antes de sustituir su sprite. «Vista: Atraco» y la lupa están en la rama de trabajo ([detalle](JOYERIA_ATRACO_ENTERO.md)), sin publicar en `main`.
 
 - Referencia de calidad: assets/ref/joyeria_referencia.png (imagen de IA: NO es un plano; se toma calidad y ambiente, no posiciones ni fallos como el rótulo JOYAS en medio de la acera).
 - Geometría legacy a 30 unidades de arte, render 60 px/casilla, nearest-neighbor. Kay HD nativo: 75 poses, altura de pie aproximada 124 px, silueta ligeramente más robusta, pelo oscuro, pañuelo rojo, ropa oscura y zapatillas claras. Conservar diseño canónico, pies y orientación.

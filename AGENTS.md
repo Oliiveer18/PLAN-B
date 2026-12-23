@@ -1,6 +1,6 @@
 # PLAN B — guía de continuidad para agentes
 
-> **Próxima tarea** · Venyi elige dirección con [el atraco entero](docs/JOYERIA_ATRACO_ENTERO.md). Se recomienda reencuadrar la vista actual y rehacer personajes; la recomendación C · 2.5D queda retirada. El juego sigue en v14 hasta esa elección.
+> **Próxima tarea** · Comparar a Vega HD a escala real antes de sustituir su sprite. «Vista: Atraco» y la lupa están en la rama de trabajo ([detalle](docs/JOYERIA_ATRACO_ENTERO.md)), sin publicar en `main`.
 
 
 Antes de trabajar, leer `docs/CONTINUIDAD.md`, `docs/ESTADO.md`, `docs/ROADMAP.md`, `docs/ART_DIRECTION.md`, `docs/ASSET_PIPELINE.md`. Esta documentación representa el estándar actual; los archivos históricos no deben prevalecer sobre ella.

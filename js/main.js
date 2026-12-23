@@ -182,9 +182,9 @@
     G.audio.init(); sfx('ui'); save.money -= cost; persist();
     sim = G.createSim({ target: save.target, style: save.style, seed: (Math.random() * 1e6) | 0, crew: save.crew.slice(), gear: JSON.parse(JSON.stringify(save.gear)), notoriety: save.notoriety, upgrades: save.upg });
     if (!rend) rend = new G.Renderer($('screen')); rend.setSim(sim);
-    resultShown = false; speed = 1; armed = false; selId = null; rend.selId = null; rend.camInit = false; rend.mode = 'follow'; rend.zoomK = 1; $('stage').classList.remove('armed'); T = 0; $('btnView').textContent = 'VISTA: SEGUIR';
+    resultShown = false; speed = 1; armed = false; selId = null; rend.selId = null; rend.camInit = false; rend.lupa = false; $('stage').classList.remove('armed'); T = 0;
     document.querySelectorAll('.speed .btn').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-sp') === '1'); });
-    buildCrewHud(); $('log').innerHTML = ''; show('game'); G.audio.music(true, .2);
+    buildCrewHud(); $('log').innerHTML = ''; show('game'); setView($('stage').clientWidth > $('stage').clientHeight * 1.3 ? 'heist' : 'follow'); G.audio.music(true, .2);
     logLine('Objetivo: ' + sim.T.name + ' · estilo ' + sim.style.name, 'warn');
   }
   function buildCrewHud() {
@@ -287,6 +287,18 @@
   }
 
   /* ================= entrada del jugador ================= */
+  var VIEWS = { heist: 'ATRACO', follow: 'SEGUIR', close: 'CERCA', all: 'TODO' }, view = 'follow';
+  function setView(v) {
+    view = v; rend.mode = v === 'close' ? 'follow' : v; rend.zoomK = v === 'close' ? 1.7 : 1; rend.camInit = false;
+    $('game').classList.toggle('heist', v === 'heist'); $('btnView').textContent = 'VISTA: ' + VIEWS[v]; $('btnLupa').classList.toggle('on', rend.lupa);
+  }
+  /* cuánto tapa el HUD por cada lado de la escena, en píxeles CSS (0 si va fuera de ella) */
+  function hudInsets() {
+    var st = $('stage').getBoundingClientRect();
+    function box(el) { var r = el.getBoundingClientRect(); return r.right > st.left && r.left < st.right && r.bottom > st.top && r.top < st.bottom ? r : null; }
+    var top = box(document.querySelector('#game .gtop')), crew = box($('crewRow')), ctr = box(document.querySelector('#game .ctrls'));
+    return { l: crew ? crew.right - st.left : 0, t: top ? top.bottom - st.top : 0, r: ctr ? st.right - ctr.left : 0, b: 0 };
+  }
   function selectThief(id) {
     selId = id; if (rend) rend.selId = id; sfx('ui');
     document.querySelectorAll('.cm').forEach(function (c) { c.classList.toggle('sel', !!id && c.id === 'cm_' + id); });
@@ -306,7 +318,8 @@
       if (!selId) { toast('Toca un ladrón para darle órdenes'); return; }
       var r = sim.order(selId, x, y); if (r) { var th = sim.thieves.filter(function (t) { return t.id === selId; })[0]; toast(th.name.toUpperCase() + ': ' + r); }
     });
-    $('btnView').onclick = function () { var cur = rend.mode === 'all' ? 'all' : (rend.zoomK > 1 ? 'close' : 'follow'), m = cur === 'follow' ? 'close' : cur === 'close' ? 'all' : 'follow'; rend.mode = m === 'all' ? 'all' : 'follow'; rend.zoomK = m === 'close' ? 1.7 : 1; $('btnView').textContent = 'VISTA: ' + (m === 'close' ? 'CERCA' : m === 'all' ? 'TODO' : 'SEGUIR'); sfx('ui'); };
+    $('btnView').onclick = function () { var order = ['heist', 'follow', 'close', 'all']; setView(order[(order.indexOf(view) + 1) % order.length]); sfx('ui'); };
+    $('btnLupa').onclick = function () { rend.lupa = !rend.lupa; $('btnLupa').classList.toggle('on', rend.lupa); sfx('ui'); };
     ['btnMute', 'btnMute2'].forEach(function (id) { $(id).onclick = function () { G.audio.init(); G.audio.setMute(!G.audio.muted); ['btnMute', 'btnMute2'].forEach(function (j) { $(j).textContent = G.audio.muted ? '✕' : '♪'; }); }; });
     document.addEventListener('keydown', function (e) { if (screen !== 'game' || !sim) return; if (e.key === ' ') { e.preventDefault(); $('btnPlanB').click(); } if (e.key === 'd' || e.key === 'D') $('btnDecoy').click(); });
   }
@@ -320,7 +333,7 @@
     } else if (screen === 'game' && sim) {
       var scale = speed * (sim.slowT > 0 ? .4 : 1), sdt = dt * scale, k = Math.max(1, Math.ceil(sdt / (1 / 30)));
       if (!resultShown && sdt > 0) for (var j = 0; j < k; j++) sim.update(sdt / k);
-      drain(); rend._dt = dt; rend.padL = (window.matchMedia && matchMedia('(orientation:landscape) and (max-height:540px)').matches) ? .17 : 0;
+      drain(); rend._dt = dt; if (view === 'heist') rend.insets = hudInsets(); rend.padL = (window.matchMedia && matchMedia('(orientation:landscape) and (max-height:540px)').matches) ? .17 : 0;
       if (sim.phase === 'chase' || (sim.phase === 'done' && sim.chase)) rend.drawChase(sim, T); else { rend.draw(sim, T); rend.present(sim, T); } rend.blit(sim);
       updateHud();
       if (sim.phase === 'done' && sim.result && !resultShown) { resultShown = true; setTimeout(showResult, 900); }
