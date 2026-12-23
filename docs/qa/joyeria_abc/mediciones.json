@@ -1,0 +1,71 @@
+{
+  "A": {
+    "name": "2D corregido",
+    "tileWidthPx": 30.8,
+    "tileDepthPx": 30.8,
+    "tileAreaPx2": 946,
+    "kayHeightPx": {
+      "back": 63.6,
+      "middle": 63.6,
+      "front": 63.6
+    },
+    "kayVisibleBehind": 100,
+    "kayVisibleFront": 100,
+    "gapNecklaceCases": {
+      "tilesBetweenArt": 0.6,
+      "screenPx": 18.4
+    },
+    "gapWatchCases": {
+      "tilesBetweenArt": 1.25,
+      "screenPx": 38.4
+    },
+    "smallestArtPx": 19.5,
+    "touchOverlaps": 2
+  },
+  "B": {
+    "name": "Isométrica",
+    "tileWidthPx": 27.5,
+    "tileDepthPx": 27.5,
+    "tileAreaPx2": 604,
+    "kayHeightPx": {
+      "back": 71.8,
+      "middle": 71.8,
+      "front": 71.8
+    },
+    "kayVisibleBehind": 86,
+    "kayVisibleFront": 91,
+    "gapNecklaceCases": {
+      "tilesBetweenArt": 0.6,
+      "screenPx": 16.5
+    },
+    "gapWatchCases": {
+      "tilesBetweenArt": 1.25,
+      "screenPx": 34.3
+    },
+    "smallestArtPx": 22,
+    "touchOverlaps": 6
+  },
+  "C": {
+    "name": "2.5D",
+    "tileWidthPx": 35.2,
+    "tileDepthPx": 22.7,
+    "tileAreaPx2": 818,
+    "kayHeightPx": {
+      "back": 67.6,
+      "middle": 72.7,
+      "front": 80.8
+    },
+    "kayVisibleBehind": 83,
+    "kayVisibleFront": 93,
+    "gapNecklaceCases": {
+      "tilesBetweenArt": 0.6,
+      "screenPx": 20.1
+    },
+    "gapWatchCases": {
+      "tilesBetweenArt": 1.25,
+      "screenPx": 46.3
+    },
+    "smallestArtPx": 22.4,
+    "touchOverlaps": 2
+  }
+}

@@ -1,6 +1,6 @@
 # Roadmap visual vigente · 23/12/2026
 
-> **Próxima tarea** · [Comparar tres perspectivas de la joyería en iPhone](JOYERIA_ABC.md). Se mantiene la estrategia por órdenes de v14. El control directo queda aparcado.
+> **Próxima tarea** · Venyi elige perspectiva: [resultado de la comparativa](JOYERIA_ABC_RESULTADOS.md). Se recomienda C · 2.5D. El juego sigue en v14 hasta esa elección.
 
 [Laboratorio v21.1 archivado](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1)
 
@@ -24,7 +24,7 @@ El detalle y criterios de salida están en [CONTINUIDAD.md](CONTINUIDAD.md).
 
 ## Prioridad inmediata · Escala y profundidad
 
-1. Comparar la joyería v14 y la captura usada en el laboratorio para localizar los problemas de escala.
-2. Preparar las [tres propuestas visuales](JOYERIA_ABC.md) con Kay a escala de iPhone horizontal.
-3. Presentar resultados y esperar la elección de Venyi. La decisión sobre perspectiva sigue abierta.
+1. Hecho (23/12): diagnóstico de escala y profundidad.
+2. Hecho (23/12): [tres propuestas](JOYERIA_ABC_RESULTADOS.md) a 844 × 390.
+3. Pendiente: elección de Venyi.
 4. Tras la elección, planificar la validación de la joyería estratégica antes de ampliar la banda. Mantener aparcado el control directo.

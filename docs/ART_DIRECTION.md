@@ -1,6 +1,6 @@
 # ART_DIRECTION (resumen oficial)
 
-> **Próxima tarea** · [Comparar tres perspectivas de la joyería en iPhone](JOYERIA_ABC.md). Se mantiene la estrategia por órdenes de v14. El control directo queda aparcado.
+> **Próxima tarea** · Venyi elige perspectiva: [resultado de la comparativa](JOYERIA_ABC_RESULTADOS.md). Se recomienda C · 2.5D. El juego sigue en v14 hasta esa elección.
 
 - Referencia de calidad: assets/ref/joyeria_referencia.png (imagen de IA: NO es un plano; se toma calidad y ambiente, no posiciones ni fallos como el rótulo JOYAS en medio de la acera).
 - Geometría legacy a 30 unidades de arte, render 60 px/casilla, nearest-neighbor. Kay HD nativo: 75 poses, altura de pie aproximada 124 px, silueta ligeramente más robusta, pelo oscuro, pañuelo rojo, ropa oscura y zapatillas claras. Conservar diseño canónico, pies y orientación.

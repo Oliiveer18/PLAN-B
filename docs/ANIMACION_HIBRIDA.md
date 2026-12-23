@@ -1,6 +1,6 @@
 # Fase 1.5 — Animación híbrida de Kay
 
-> **Próxima tarea** · [Comparar tres perspectivas de la joyería en iPhone](JOYERIA_ABC.md). Se mantiene la estrategia por órdenes de v14. El control directo queda aparcado.
+> **Próxima tarea** · Venyi elige perspectiva: [resultado de la comparativa](JOYERIA_ABC_RESULTADOS.md). Se recomienda C · 2.5D. El juego sigue en v14 hasta esa elección.
 
 [Laboratorio v21.1 archivado](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1)
 

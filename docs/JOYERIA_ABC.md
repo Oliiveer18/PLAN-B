@@ -1,6 +1,6 @@
 # Próxima tarea · Comparar tres perspectivas de la joyería
 
-**Estado** — Venyi aprobó hacer la comparación. Las tres propuestas están pendientes de producir y la perspectiva sigue sin elegir.
+**Estado** — comparación producida el 23/12/2026, ver [resultado](JOYERIA_ABC_RESULTADOS.md). No repetirla. La perspectiva sigue sin elegir: esperar a Venyi.
 
 ## Qué queremos resolver
 

@@ -1,6 +1,6 @@
 # PLAN B — Documento maestro de continuidad
 
-> **Próxima tarea** · [Comparar tres perspectivas de la joyería en iPhone](JOYERIA_ABC.md). Se mantiene la estrategia por órdenes de v14. El control directo queda aparcado.
+> **Próxima tarea** · Venyi elige perspectiva: [resultado de la comparativa](JOYERIA_ABC_RESULTADOS.md). Se recomienda C · 2.5D. El juego sigue en v14 hasta esa elección.
 
 [Laboratorio v21.1 archivado](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1)
 
@@ -25,11 +25,11 @@
 
 ### Instrucción para la próxima sesión
 
-> Continúa PLAN B desde el último main de Oliiveer18/PLAN-B. Lee AGENTS.md, CONTINUIDAD.md y los documentos vigentes enlazados. Ejecuta la comparación visual de [JOYERIA_ABC.md](JOYERIA_ABC.md). Presenta las tres opciones y espera la elección de Venyi antes de modificar el juego.
+> Continúa PLAN B desde el último main de Oliiveer18/PLAN-B. Lee AGENTS.md, CONTINUIDAD.md y los documentos vigentes enlazados. La comparación de la joyería ya está hecha ([resultado](JOYERIA_ABC_RESULTADOS.md)). Pide o recoge la elección de Venyi antes de modificar el juego.
 
 ### Punto de reanudación · Perspectiva y profundidad de la joyería
 
-- **Decisión tomada.** Priorizar las órdenes y la coordinación de personajes autónomos. Conservar v21.1 solo como experimento. Venyi observó cambios bruscos de pose, incoherencia del pañuelo y confusión sobre distancias en el suelo. La siguiente entrega es visual. Aún no se ha elegido entre 2D corregido, isométrica y 2.5D.
+- **Decisión tomada.** Priorizar las órdenes y la coordinación de personajes autónomos. Conservar v21.1 solo como experimento. Venyi observó cambios bruscos de pose, incoherencia del pañuelo y confusión sobre distancias en el suelo. La [comparativa visual](JOYERIA_ABC_RESULTADOS.md) está entregada en `tools/joyeria/` (QA: `node tests/joyeria_abc_qa.cjs`). Aún no se ha elegido entre 2D corregido, isométrica y 2.5D; se recomienda 2.5D. Hallazgo: v21.1 dibujaba a Kay a dos tercios de su escala.
 - **Referencias aprobadas.** Giro en reposo v17.3 de 450 ms, perfil de apuntado v19.2 y martillazo y recogida v20.5. La gema se oculta contra el abdomen. Se descartaron la bandolera móvil y el bolsillo cerrado. Mantener el brazo de apoyo detrás de la cadera. Evitar el barrido visual al detenerse y comprobar pies y rodillas en carrera y al girar.
 - **Alcance.** La [prueba v21.1](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1) usa un recorte estático, un pedestal y límites propios. No hay disparo, IA, guardado ni inventario real. El giro responde sin pausa y la secuencia de robo bloquea el control cinco segundos. Revisar la respuesta al invertir dirección, el ajuste a la vitrina y la vuelta a la carrera. El desplazamiento libre usa rig.js con mezcla de marcha y carrera en play.js, no la trayectoria prefijada de motion.js.
 - **Pruebas anteriores.** Chromium con mando simulado y táctil. Sin validación física de DualSense ni Safari en iPhone. Las pruebas del mando quedan fuera de la tarea de perspectiva.

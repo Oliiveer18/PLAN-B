@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLAN B · Tres perspectivas de la joyería</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e0c19;color:#fbf0d8;font:15px/1.45 system-ui,sans-serif;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+nav,.tools{display:flex;gap:6px;overflow-x:auto;padding:6px 10px;align-items:center}
+button{font:600 13px system-ui,sans-serif;color:inherit;background:#221c34;border:1px solid #ffffff2e;border-radius:18px;padding:7px 13px;white-space:nowrap}
+button.on{background:#ffcb77;color:#24172a;border-color:#ffcb77}
+section{display:none;padding:0 10px 20px}
+canvas,img.shot{display:block;width:100%;height:auto;border-radius:6px;background:#000}
+#stage{width:min(100%,844px);margin:0 auto;touch-action:manipulation}
+@media(max-height:500px){nav,.tools{padding:4px 8px}button{padding:5px 11px}}
+body[data-tab=all] #all,body[data-tab=one] #one,body[data-tab=ref] #ref,body[data-tab=why] #why{display:block}
+body:not([data-tab=all]):not([data-tab=one]) .tools{display:none}
+.views{display:grid;gap:14px;max-width:1500px;margin:auto}
+@media(min-width:1200px){.views{grid-template-columns:repeat(3,1fr)}}
+figure{margin:0}figcaption{padding:5px 2px}figcaption b{color:#ffcb77}
+h2{font-size:17px;color:#ffcb77;margin:18px 0 6px}
+p,ul,table{max-width:860px;margin-left:auto;margin-right:auto}
+h2,.wrap{max-width:860px;margin-left:auto;margin-right:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border:1px solid #ffffff24;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#221c34;color:#ffcb77}
+.note{color:#b9aecb;font-size:13px}
+a{color:#8fe9d9}
+#error{color:#ff8fa3;padding:12px}
+</style>
+<body data-tab="all">
+<nav>
+  <button data-tab="all">Las tres</button>
+  <button data-tab="A">A · 2D</button>
+  <button data-tab="B">B · Isométrica</button>
+  <button data-tab="C">C · 2.5D</button>
+  <button data-tab="ref">v14 actual</button>
+  <button data-tab="why">Recomendación</button>
+</nav>
+<div class="tools">
+  <button data-toggle="hud">HUD</button>
+  <button data-toggle="route">Delante / detrás</button>
+  <button data-toggle="foot">Huellas</button>
+  <button data-toggle="touch">Toque 44 pt</button>
+  <button data-toggle="walk">▶ Andar</button>
+</div>
+<div id="error" hidden></div>
+<section id="all">
+  <div class="views">
+    <figure data-open="A"><canvas id="miniA" width="1688" height="780"></canvas><figcaption><b>A · 2D corregido.</b> Cámara de v14, mármol en losas grandes, apoyos y orden de dibujo.</figcaption></figure>
+    <figure data-open="B"><canvas id="miniB" width="1688" height="780"></canvas><figcaption><b>B · Isométrica.</b> Ejes a 45°, muros del fondo a la vista y los cercanos recortados.</figcaption></figure>
+    <figure data-open="C"><canvas id="miniC" width="1688" height="780"></canvas><figcaption><b>C · 2.5D.</b> Cámara elevada fija a 40°, volumen y perspectiva; personajes en pixel art plano.</figcaption></figure>
+  </div>
+  <p class="note">Las tres son maquetas de una misma sala, con la misma planta, puertas, muebles, materiales y pose. Toca una para verla a pantalla completa. No son el juego y no tocan tu partida.</p>
+</section>
+<section id="one">
+  <canvas id="stage" width="2532" height="1170"></canvas>
+  <p class="note" style="text-align:center">Vista a 844 × 390. En horizontal, desliza hacia arriba para ocultar los botones. Toca un mueble o el suelo para probar la selección.</p>
+</section>
+<section id="ref">
+  <h2>Captura real de la joyería v14</h2>
+  <div class="wrap"><img class="shot" src="ref_v14.jpg" alt="Captura de la joyería v14 en vista de seguimiento"></div>
+  <p class="note">Juego sin cambios, ejecutado en Chromium a 844 × 390. No es una captura de iPhone.</p>
+  <h2>Captura real de la prueba v21.1</h2>
+  <div class="wrap"><img class="shot" src="ref_v21.jpg" alt="Captura de la prueba de control directo v21.1"></div>
+  <p class="note">Comparada con la v14, la prueba amplía el fondo unas tres veces y dibuja a Kay a dos tercios de su tamaño respecto a la casilla: 1,4 casillas de alto en lugar de 2,1.</p>
+</section>
+<section id="why">
+<h2>Mediciones</h2>
+  <table id="metrics"></table>
+<div class="wrap">
+  <h2>Recomendación: C · 2.5D, con validación previa</h2>
+  <p>C es la que mejor responde a las cuatro preguntas a la vez. El mueble tiene tapa, costado y sombra, así que se ve dónde apoya. El suelo se escorza y da fondo. Al pasar por detrás, el mostrador le tapa parte de las piernas (se ve el 83 % de Kay). Los ejes siguen rectos: arriba es el fondo y a la derecha es la derecha, igual que en las órdenes de v14, y los dibujos actuales de frente, perfil y espalda de Kay siguen sirviendo.</p>
+  <p><b>Lo que C no resuelve y habría que cerrar antes de integrarla:</b> cada casilla mide 23 pt en el eje de profundidad (31 en A), así que ordenar un destino en el suelo pide más precisión. Las zonas táctiles se solapan en 2 parejas, igual que en A. Cada mueble necesita tapa y costado dibujados (los de esta maqueta salen de recortes del propio sprite y no son arte final). Hace falta WebGL y medir el rendimiento en el iPhone.</p>
+  <p><b>Si prefieres avanzar ya y con poco riesgo, elige A.</b> Con la escala de suelo, las sombras y las huellas corregidas mejora mucho sin tocar motor, controles ni colisiones. Su límite: detrás y delante se distinguen poco, porque arrimado al mostrador Kay sigue visible al 100 %: el mueble queda por debajo de sus pies.</p>
+  <p><b>B no la recomiendo.</b> Kay se ve algo más grande, pero la casilla es la más pequeña, hay 6 parejas de zonas táctiles solapadas y los personajes necesitarían dibujos en diagonal que hoy no existen. En la maqueta Kay camina de perfil sobre un suelo en diagonal, y se nota.</p>
+  <h2>Coste de cada opción</h2>
+</div>
+<table>
+  <tr><th></th><th>A · 2D</th><th>B · Isométrica</th><th>C · 2.5D</th></tr>
+  <tr><td>Legibilidad</td><td>Mapa claro y distancias iguales en ambos ejes. Poca sensación de fondo.</td><td>Volumen claro. Las diagonales complican contar casillas y orientarse.</td><td>Volumen y profundidad claros. El fondo se comprime.</td></tr>
+  <tr><td>Reutilización de arte</td><td>Casi total: sprites de Kay y vitrinas tal cual. Nuevo: suelo y paredes.</td><td>Baja: Kay y la banda en diagonales, muebles por caras, paredes.</td><td>Alta en personajes. Muebles con tapa y costado nuevos, paredes y suelo.</td></tr>
+  <tr><td>Colisiones y lógica</td><td>Sin cambios.</td><td>Sin cambios en la rejilla. Cambian orientación de sprites y orden de dibujo.</td><td>Sin cambios en la rejilla. Cambian cámara y orden de dibujo.</td></tr>
+  <tr><td>Interacción táctil</td><td>La actual.</td><td>Hay que rehacer toque a casilla y resolver solapes.</td><td>Hay que rehacer toque a casilla (ya funciona en la maqueta).</td></tr>
+  <tr><td>Rendimiento móvil</td><td>Canvas 2D actual.</td><td>Canvas 2D es viable (transformaciones afines). Sin medir.</td><td>WebGL o muebles prerenderizados. Sin medir.</td></tr>
+  <tr><td>Trabajo relativo</td><td>Bajo</td><td>Alto</td><td>Medio-alto</td></tr>
+</table>
+<div class="wrap">
+  <h2>Qué pasaba en la prueba v21.1 y qué pasa en v14</h2>
+  <ul>
+    <li><b>Solo en la prueba:</b> Kay dibujado a dos tercios de su escala respecto al suelo, sobre una captura ampliada. Es un error de la prueba, no de la joyería.</li>
+    <li><b>En v14:</b> cada casilla de mármol repite el mismo brillo diagonal y bisel, así que el suelo se lee como azulejo en relieve y no ayuda a medir.</li>
+    <li><b>En v14:</b> la vitrina de collar mide 1,4 casillas de ancho sobre una huella de 1. Entre dos vitrinas separadas por una casilla libre solo se ven 0,6, y parece que no se cabe. Sucede en las tres maquetas: hay que estrecharla elija lo que elija.</li>
+  </ul>
+  <p class="note">Maquetas renderizadas en Chromium a 844 × 390. No prueban fluidez ni tacto en un iPhone. No se ha elegido motor ni se ha cambiado el juego.</p>
+</div>
+</section>
+<script src="../../js/kay_hd_atlas.js"></script>
+<script src="../../js/vitrina_hd_atlas.js"></script>
+<script src="../../js/display_variants_atlas.js"></script>
+<script src="../../js/props_atlas.js"></script>
+<script src="room.js"></script><script src="view.js"></script><script src="page.js"></script>
+</body>
+</html>
