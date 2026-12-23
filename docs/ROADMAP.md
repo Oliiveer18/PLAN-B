@@ -1,6 +1,6 @@
 # Roadmap visual vigente · 23/12/2026
 
-> **Próxima tarea** · Venyi elige perspectiva: [resultado de la comparativa](JOYERIA_ABC_RESULTADOS.md). Se recomienda C · 2.5D. El juego sigue en v14 hasta esa elección.
+> **Próxima tarea** · Venyi elige dirección con [el atraco entero](JOYERIA_ATRACO_ENTERO.md). Se recomienda reencuadrar la vista actual y rehacer personajes; la recomendación C · 2.5D queda retirada. El juego sigue en v14 hasta esa elección.
 
 [Laboratorio v21.1 archivado](https://oliiveer18.github.io/PLAN-B/tools/kay/play.html?v=21.1)
 

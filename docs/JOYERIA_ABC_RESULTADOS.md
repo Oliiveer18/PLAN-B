@@ -1,5 +1,7 @@
 # Comparativa de perspectiva de la joyería · resultado
 
+> **Corregido el 23/12/2026** · Esta comparativa usa una sala de 13 × 8 con Kay solo. Con [el atraco entero](JOYERIA_ATRACO_ENTERO.md), la recomendación de C queda retirada.
+
 **Fecha** — 23/12/2026. **Estado** — tres propuestas producidas. La elección de Venyi está pendiente. El juego sigue en v14.
 
 - Comparativa interactiva: [tools/joyeria/](../tools/joyeria/index.html). Tras publicar `main`: https://oliiveer18.github.io/PLAN-B/tools/joyeria/

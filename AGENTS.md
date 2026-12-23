@@ -1,6 +1,6 @@
 # PLAN B — guía de continuidad para agentes
 
-> **Próxima tarea** · Venyi elige perspectiva: [resultado de la comparativa](docs/JOYERIA_ABC_RESULTADOS.md). Se recomienda C · 2.5D. El juego sigue en v14 hasta esa elección.
+> **Próxima tarea** · Venyi elige dirección con [el atraco entero](docs/JOYERIA_ATRACO_ENTERO.md). Se recomienda reencuadrar la vista actual y rehacer personajes; la recomendación C · 2.5D queda retirada. El juego sigue en v14 hasta esa elección.
 
 
 Antes de trabajar, leer `docs/CONTINUIDAD.md`, `docs/ESTADO.md`, `docs/ROADMAP.md`, `docs/ART_DIRECTION.md`, `docs/ASSET_PIPELINE.md`. Esta documentación representa el estándar actual; los archivos históricos no deben prevalecer sobre ella.

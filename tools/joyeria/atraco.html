@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PLAN B · El atraco entero</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0914;color:#ece8f6;font:14px/1.45 system-ui,sans-serif;padding:10px}
+main{max-width:844px;margin:0 auto}
+h1{font-size:17px;margin:2px 0 8px}
+p{margin:8px 0;color:#bdb6d4}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+button{font:600 12px system-ui,sans-serif;color:#ece8f6;background:#1c1830;border:1px solid #3a3358;border-radius:8px;padding:8px 11px;cursor:pointer}
+button.on{background:#38e8ff;color:#071018;border-color:#38e8ff}
+#stage{position:relative;width:100%;max-width:844px;aspect-ratio:844/390;background:#05040c;border-radius:10px;overflow:hidden;container-type:inline-size}
+canvas#view{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+#oldhud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hud{position:absolute;inset:0;pointer-events:none;font-size:max(9px,1.3cqw)}
+#top{position:absolute;left:0;right:0;top:0;height:8.7%;display:flex;align-items:center;gap:2.4cqw;padding:0 1.4cqw;background:linear-gradient(#05040cee,#05040c99);white-space:nowrap}
+#top b{letter-spacing:.06em}
+#alarm{margin-left:auto;color:#7dff6a;font-weight:700}
+#alarm.hot{color:#ff4d6a}
+#dock{position:absolute;left:1cqw;bottom:1.5%;display:flex;gap:.8cqw;pointer-events:auto}
+#dock button{width:14cqw;height:11.5cqw;max-height:46px;padding:.3cqw .7cqw;text-align:left;font-size:max(9px,1.25cqw);line-height:1.2;background:#15112aee;border-left:4px solid var(--c)}
+#dock button.on{background:#203a55;color:#fff;border-color:#38e8ff;border-left-color:var(--c)}
+#dock span{display:block;color:#a9a2c4;font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dock i{display:block;height:3px;margin-top:3px;background:#7dff6a;border-radius:2px}
+#side{position:absolute;right:.8cqw;top:12%;display:flex;flex-direction:column;gap:1cqw;pointer-events:auto}
+#side button{width:7.2cqw;height:7.2cqw;min-width:40px;min-height:40px;padding:0;font-size:max(8px,1.1cqw);background:#15112aee}
+#side #bPlan{background:#7a1830}
+#side button.on{background:#38e8ff;color:#071018}
+#info{font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+td,th{border-bottom:1px solid #2c2746;padding:5px 6px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+</style></head><body><main>
+<h1>El atraco entero, con tu mapa y tu simulación</h1>
+<div class="row" id="tabs">
+  <button data-v="hoy">1 · Hoy (Vista: Todo)</button>
+  <button data-v="encuadre" class="on">2 · Hoy, reencuadrado</button>
+  <button data-v="maqueta">3 · Maqueta 2,5D</button>
+</div>
+<div id="stage">
+  <canvas id="view"></canvas>
+  <img id="oldhud" src="hud_v14.png" alt="" hidden>
+  <div id="hud">
+    <div id="top"><b>JOYERÍA</b><span id="clock"></span><span id="take"></span><span id="people"></span><span id="alarm"></span></div>
+    <div id="dock"></div>
+    <div id="side"><button id="bDecoy">Señuelo</button><button id="bPlan">PLAN B</button><button id="bLupa">Lupa</button></div>
+  </div>
+</div>
+<div class="row">
+  <button id="bPlay">⏸ Pausa</button>
+  <button data-t="6">Entrada</button>
+  <button data-t="16">Dentro</button>
+  <button data-t="alarm">Alarma y policía</button>
+</div>
+<p id="info">Toca un ladrón (abajo o en la sala) y luego un punto o una vitrina: la orden la ejecuta la simulación real del juego.</p>
+<table id="metrics"></table>
+<p>La vista 1 es el dibujo real del juego, con una captura fija de su HUD (sus textos no se actualizan). La 3 es un boceto de volumen: sin lluvia, lámparas ni mobiliario de calle. Vega, Brisa, Tano, empleados y policías salen con sus sprites actuales.</p>
+</main>
+<script src="../../js/data.js"></script>
+<script src="../../js/sim.js"></script>
+<script src="../../js/visual_config.js"></script>
+<script src="../../js/kay_atlas.js"></script>
+<script src="../../js/kay_hd_atlas.js"></script>
+<script src="../../js/vitrina_hd_atlas.js"></script>
+<script src="../../js/props_atlas.js"></script>
+<script src="../../js/display_variants_atlas.js"></script>
+<script src="../../js/equipment.js"></script>
+<script src="../../js/sprites.js"></script>
+<script src="../../js/art.js"></script>
+<script src="../../js/deco.js"></script>
+<script src="../../js/scenes.js"></script>
+<script src="../../js/render.js"></script>
+<script src="atraco.js"></script>
+</body></html>
